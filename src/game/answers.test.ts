@@ -1,0 +1,131 @@
+import { describe, expect, it } from 'vitest'
+import { COUNTRIES, COUNTRY_COUNT } from '../data/countries.ts'
+import { countryEntries, matchTable, normalizeAnswer } from './answers.ts'
+import { CHAPTERS, dailyChapter, isUnlocked, unlockedChapterCount } from './expeditions.ts'
+import { PERFECT_CHAPTER, RARITY_LEVELS, distanceKilometers } from './scoring.ts'
+
+const COUNTRY_TABLE = countryEntries()
+
+describe('country database', () => {
+  it('contains the 197-country set', () => {
+    expect(COUNTRY_COUNT).toBe(197)
+    expect(new Set(COUNTRIES.map((country) => country.id)).size).toBe(197)
+    expect(COUNTRIES.some((country) => country.id === 'PSE')).toBe(true)
+    expect(COUNTRIES.some((country) => country.id === 'VAT')).toBe(true)
+    expect(COUNTRIES.some((country) => country.id === 'TWN')).toBe(true)
+    expect(COUNTRIES.some((country) => country.id === 'UNK')).toBe(true)
+  })
+
+  it('recognizes every common name exactly', () => {
+    for (const country of COUNTRIES) {
+      if (country.id === 'COG') continue
+      const match = matchTable(country.name, COUNTRY_TABLE)
+      expect(match.ok && match.id).toBe(country.id)
+      if (match.ok) expect(match.corrected).toBe(false)
+    }
+    expect(matchTable('Congo-Brazzaville', COUNTRY_TABLE)).toMatchObject({ ok: true, id: 'COG' })
+    expect(matchTable('Republic of the Congo', COUNTRY_TABLE)).toMatchObject({ ok: true, id: 'COG' })
+  })
+})
+
+describe('answer matching', () => {
+  it('normalizes case, accents, punctuation, and a leading the', () => {
+    expect(normalizeAnswer("  Côte d'Ivoire!! ")).toBe('cote d ivoire')
+    expect(normalizeAnswer('The Gambia')).toBe('gambia')
+    const ivory = matchTable("cote d'ivoire", COUNTRY_TABLE)
+    expect(ivory.ok && ivory.id).toBe('CIV')
+    const gambia = matchTable('the gambia', COUNTRY_TABLE)
+    expect(gambia.ok && gambia.id).toBe('GMB')
+  })
+
+  it('accepts aliases and rejects ambiguous names', () => {
+    expect(matchTable('USA', COUNTRY_TABLE)).toMatchObject({ ok: true, id: 'USA', corrected: false })
+    expect(matchTable('UK', COUNTRY_TABLE)).toMatchObject({ ok: true, id: 'GBR', corrected: false })
+    expect(matchTable('Congo', COUNTRY_TABLE)).toMatchObject({ ok: false, reason: 'ambiguous' })
+    expect(matchTable('Korea', COUNTRY_TABLE)).toMatchObject({ ok: false, reason: 'ambiguous' })
+    expect(matchTable('DR Congo', COUNTRY_TABLE)).toMatchObject({ ok: true, id: 'COD', corrected: false })
+  })
+
+  it('accepts one clear slip on a long name and leaves short names exact', () => {
+    expect(matchTable('Frnace', COUNTRY_TABLE)).toMatchObject({ ok: true, id: 'FRA', corrected: true })
+    expect(matchTable('Germny', COUNTRY_TABLE)).toMatchObject({ ok: true, id: 'DEU', corrected: true })
+    expect(matchTable('Mali', COUNTRY_TABLE)).toMatchObject({ ok: true, id: 'MLI', corrected: false })
+    expect(matchTable('Maly', COUNTRY_TABLE).ok).toBe(false)
+    expect(matchTable('zzzzland', COUNTRY_TABLE).ok).toBe(false)
+  })
+
+  it('does not retarget a spelled country just because another answer fits', () => {
+    const africa = CHAPTERS[0].legs[0]
+    const mali = matchTable('Mali', africa.answers)
+    const brazil = matchTable('Brazil', africa.answers)
+    expect(mali).toMatchObject({ ok: true, id: 'MLI' })
+    expect(brazil.ok).toBe(false)
+  })
+})
+
+describe('expeditions', () => {
+  it('gives every leg several sourced answers and a 700-point ceiling', () => {
+    expect(PERFECT_CHAPTER).toBe(700)
+    expect(RARITY_LEVELS.map((level) => level.points)).toEqual([10, 30, 60, 85, 100])
+    expect(RARITY_LEVELS.map((level) => distanceKilometers(level.points))).toEqual([500, 1500, 3000, 4250, 5000])
+    for (const chapter of CHAPTERS) {
+      expect(chapter.legs).toHaveLength(7)
+      for (const leg of chapter.legs) {
+        expect(leg.answers.length).toBeGreaterThan(1)
+        expect(leg.answers.some((answer) => answer.id === leg.exampleId)).toBe(true)
+        const terrarum = leg.answers.filter((answer) => answer.tier === 4)
+        expect(terrarum.length).toBeGreaterThan(0)
+        for (const answer of terrarum) {
+          const country = COUNTRIES.find((item) => item.id === answer.countryId)
+          expect(country).toBeTruthy()
+          if (!country) continue
+          const samePlace = country.capital != null && country.capital.toLowerCase() === country.name.toLowerCase()
+          const capitalPrompt = leg.prompt.toLowerCase().includes('capital')
+          if (capitalPrompt && !samePlace) {
+            expect(answer.note).toContain(country.id === 'COG' ? 'Republic of the Congo' : country.name)
+          } else {
+            expect(answer.note.toLowerCase()).not.toContain('capital of')
+            expect(answer.note.length).toBeGreaterThan(30)
+          }
+        }
+        for (const answer of leg.answers) {
+          expect(answer.points).toBe(RARITY_LEVELS[answer.tier].points)
+          expect(COUNTRIES.some((country) => country.id === answer.countryId)).toBe(true)
+        }
+      }
+    }
+  })
+
+  it('reserves terrarum and odyssey for the rarest answers in each prompt', () => {
+    for (const chapter of CHAPTERS) {
+      for (const leg of chapter.legs) {
+        const count = leg.answers.length
+        const terrarum = leg.answers.filter((answer) => answer.tier === 4).length
+        const odyssey = leg.answers.filter((answer) => answer.tier === 3).length
+        const terrarumCount = count >= 45 ? 2 : 1
+        const odysseyWanted = count >= 45 ? 6 : count >= 30 ? 4 : count >= 16 ? 3 : count >= 8 ? 2 : 1
+        expect(terrarum).toBe(terrarumCount)
+        expect(odyssey).toBe(Math.max(0, Math.min(count - terrarumCount - 1, odysseyWanted)))
+        expect(chapter.title).not.toBe('Long coast')
+      }
+    }
+  })
+
+  it('keeps the same seven prompts until midnight Eastern', () => {
+    const lateEvening = dailyChapter(new Date('2026-12-06T04:30:00Z'))
+    const justBefore = dailyChapter(new Date('2026-12-06T04:59:00Z'))
+    const midnight = dailyChapter(new Date('2026-12-06T05:00:00Z'))
+    const afternoon = dailyChapter(new Date('2026-12-06T17:00:00Z'))
+    expect(lateEvening.id).toBe(justBefore.id)
+    expect(midnight.id).toBe(afternoon.id)
+    expect(midnight.id).not.toBe(lateEvening.id)
+    expect(lateEvening.legs).toHaveLength(7)
+  })
+
+  it('keeps the first expedition open on the first unlock day and locks the rest', () => {
+    expect(unlockedChapterCount('2026-12-05')).toBe(1)
+    expect(isUnlocked(CHAPTERS[0], '2026-12-05')).toBe(true)
+    expect(isUnlocked(CHAPTERS[1], '2026-12-05')).toBe(false)
+    expect(unlockedChapterCount('2026-12-06')).toBe(2)
+  })
+})

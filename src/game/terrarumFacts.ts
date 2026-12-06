@@ -1,0 +1,28 @@
+// One historical note per country that can land in the Terrarum tier.
+// Capital prompts use the country name instead of these lines.
+export const TERRARUM_FACTS: Record<string, string> = {
+  ATG: 'In 2017 Hurricane Irma emptied Barbuda, and the whole island was evacuated to Antigua.',
+  BTN: 'Television reached Bhutan only in 1999, when the king lifted a ban on it.',
+  CAN: 'The last spike of the Canadian Pacific Railway was driven in 1885, linking the country by rail.',
+  COM: 'Since independence in 1975, the Comoros has been shaken by a long series of coups.',
+  EST: 'During the Singing Revolution, Estonian song festivals became protests that helped end Soviet rule in 1991.',
+  GNQ: 'Equatorial Guinea is the only sovereign country in Africa where Spanish is an official language.',
+  KAZ: 'Yuri Gagarin launched from the Baikonur Cosmodrome in Kazakhstan, which Russia still leases.',
+  KGZ: 'In April 2010 protesters in Bishkek overthrew Kyrgyzstan’s president.',
+  KNA: 'In 1998 Nevis voted on leaving Saint Kitts, and the referendum fell short of the two-thirds required.',
+  LIE: 'Liechtenstein was the last country in Europe to grant women the vote, in a 1984 referendum.',
+  LUX: 'The 1867 Treaty of London forced Luxembourg to tear down its fortress and stay neutral.',
+  MCO: 'Tradition says François Grimaldi seized Monaco’s fortress in 1297 dressed as a monk. His family still rules.',
+  NRU: 'Phosphate mining briefly made Nauru one of the richest countries per person, until the deposits ran out.',
+  SGP: 'Singapore became independent in 1965 when Malaysia expelled it from the federation.',
+  SMR: 'By tradition San Marino was founded in 301, which would make it the oldest surviving republic.',
+  STP: 'Portuguese sailors found São Tomé and Príncipe uninhabited around 1470.',
+  SUR: 'In 1980 a military coup led by Dési Bouterse overthrew Suriname’s government.',
+  SWZ: 'In 2018, at the 50th anniversary of independence, the king renamed Swaziland to Eswatini.',
+  SYC: 'In 1977, a year after independence, a coup replaced the Seychelles’ first president.',
+  TUV: 'Tuvalu licenses its internet domain, .tv, and that deal supplies a large share of the country’s income.',
+  TWN: 'In 1949 the Republic of China government moved to Taiwan after losing the civil war on the mainland.',
+  UNK: 'Kosovo declared independence from Serbia on 17 February 2008.',
+  URY: 'Uruguay hosted and won the first FIFA World Cup, in 1930.',
+  VAT: 'The Lateran Treaty of 1929 created Vatican City as an independent state inside Rome.',
+}
