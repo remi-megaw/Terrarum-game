@@ -74,12 +74,43 @@ function rankPopulation(country: Country) {
   return country.population ?? RANK_POPULATION[country.id] ?? Number.POSITIVE_INFINITY
 }
 
+// Shift on a log10 population scale. 1 point is a tenfold population change.
+// Negative: easier to name than population suggests. Positive: harder.
+// Obscure but populated countries get a shift large enough to leave the low tiers.
+const RECALL: Record<string, number> = {
+  USA: -1.6, CHN: -1.6, IND: -1.6, RUS: -1.4, BRA: -1.5, GBR: -1.5, FRA: -1.5, DEU: -1.5,
+  JPN: -1.5, ITA: -1.4, ESP: -1.4, CAN: -1.4, MEX: -1.4, AUS: -1.4,
+  ARG: -1.1, KOR: -1.1, EGY: -1.2, TUR: -1.1, ZAF: -1.1, NGA: -1.0, IDN: -1.0, SAU: -1.0,
+  POL: -1.1, NLD: -1.1, SWE: -1.1, NOR: -1.1, GRC: -1.2, IRL: -1.2, PRT: -1.1, CHE: -1.2,
+  THA: -1.0, VNM: -1.0, PHL: -0.9, PAK: -0.8, BGD: -0.8, COL: -0.9, PER: -0.9, CHL: -0.9,
+  NZL: -1.1, UKR: -1.0, ISR: -1.1, IRN: -1.0, IRQ: -0.9, MAR: -1.0, KEN: -1.0, CUB: -1.2,
+  BEL: -1.2, AUT: -1.1, DNK: -1.1, FIN: -1.0, CZE: -0.9, HUN: -0.9, ROU: -0.8, MYS: -0.8,
+  SGP: -1.3, ARE: -1.0, GHA: -0.7, ETH: -0.6, DZA: -0.7, VEN: -0.7, ECU: -0.6, CRI: -0.8,
+  PAN: -0.7, JAM: -0.9, ISL: -1.2, LUX: -1.3, MCO: -1.4, QAT: -0.9, KWT: -0.7, HRV: -0.8,
+  SRB: -0.7, BGR: -0.8, BLR: -0.6, LBN: -0.8, LBY: -0.6, AZE: -0.5, DOM: -0.5, BOL: -0.6,
+  URY: -0.5, PRY: -0.3, BHR: -0.6, ALB: -0.5, BRN: -0.4,
+  CAF: 1.35, BFA: 1.4, BEN: 1.4, BDI: 1.35, LBR: 1.35, GNB: 0.75, DJI: 0.7, GAB: 0.9,
+  TCD: 1.4, NER: 1.35, MLI: 1.25, TGO: 1.45, GIN: 1.2, SLE: 1.35, MWI: 1.3, GNQ: 0.85,
+  GMB: 0.55, COG: 0.9, COD: 0.35, CMR: 0.7, CIV: 0.55, SEN: 0.4, MOZ: 0.95, ZMB: 0.9,
+  ZWE: 0.45, KHM: 0.35, LAO: 0.7, MMR: 0.4, NPL: 0.25, MNG: 0.55, KAZ: 0.45, UZB: 0.5,
+  TKM: 0.7, TJK: 0.7, KGZ: 0.7, GEO: 0.4, ARM: 0.45, MDA: 0.6, SVK: 0.45, SVN: 0.35,
+  LTU: 0.4, LVA: 0.45, EST: 0.4, BIH: 0.15, MKD: 0.65, MNE: 0.45, GTM: 0.4, HND: 0.55,
+  NIC: 0.5, SLV: 0.45, HTI: 0.2, PNG: 0.6, SUR: 0.7, GUY: 0.7, BLZ: 0.25, RWA: 0.2,
+  MDG: 0.25, SWZ: 0.7, LSO: 0.75, ERI: 0.7, COM: 0.65, CPV: 0.55, MUS: 0.15, SYC: 0.35,
+  NAM: 0.15, BWA: 0.1, BTN: 0.15,
+}
+
+function recallDifficulty(country: Country) {
+  const population = Math.max(rankPopulation(country), 500)
+  return -Math.log10(population) + (RECALL[country.id] ?? 0)
+}
+
 function assignTiers(countries: readonly Country[]) {
   const ranked = [...countries].sort(
-    (a, b) => rankPopulation(b) - rankPopulation(a) || a.name.localeCompare(b.name),
+    (a, b) => recallDifficulty(a) - recallDifficulty(b) || a.name.localeCompare(b.name),
   )
   const count = ranked.length
-  const terrarumCount = count >= 45 ? 2 : 1
+  const terrarumCount = count >= 85 ? 2 : 1
   const odysseyRoom = count - terrarumCount - 1
   const odysseyWanted = count >= 45 ? 6 : count >= 30 ? 4 : count >= 16 ? 3 : count >= 8 ? 2 : 1
   const odysseyCount = Math.max(0, Math.min(odysseyRoom, odysseyWanted))

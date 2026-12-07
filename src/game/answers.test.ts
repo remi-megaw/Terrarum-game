@@ -105,11 +105,15 @@ describe('expeditions', () => {
         const count = leg.answers.length
         const terrarum = leg.answers.filter((answer) => answer.tier === 4).length
         const odyssey = leg.answers.filter((answer) => answer.tier === 3).length
-        const terrarumCount = count >= 45 ? 2 : 1
+        const terrarumCount = count >= 85 ? 2 : 1
         const odysseyWanted = count >= 45 ? 6 : count >= 30 ? 4 : count >= 16 ? 3 : count >= 8 ? 2 : 1
         expect(terrarum).toBe(terrarumCount)
         expect(odyssey).toBe(Math.max(0, Math.min(count - terrarumCount - 1, odysseyWanted)))
         expect(chapter.title).not.toBe('Long coast')
+        if (leg.id === 'letter-b') {
+          const central = leg.answers.find((answer) => answer.id === 'CAF')
+          expect(central?.tier).toBeGreaterThanOrEqual(3)
+        }
       }
     }
   })
