@@ -1,4 +1,18 @@
 import { COUNTRIES, type Country } from '../data/countries.ts'
+import {
+  CARIBBEAN,
+  EQUATOR,
+  FLAG_ANIMAL,
+  FLAG_GREEN_YELLOW,
+  FLAG_STAR,
+  FLAG_TWO_COLORS,
+  ISLAND,
+  LARGER_THAN_FRANCE,
+  MEDITERRANEAN,
+  SMALLER_THAN_NEW_JERSEY,
+  SOUTHEAST_ASIA,
+  SOUTHERN,
+} from '../data/traits.ts'
 import { rarityByIndex } from './scoring.ts'
 import { TERRARUM_FACTS } from './terrarumFacts.ts'
 
@@ -50,9 +64,19 @@ type Recipe = {
 
 const populationText = new Intl.NumberFormat('en-US')
 
+const RANK_POPULATION: Record<string, number> = {
+  VAT: 800,
+  UNK: 1_600_000,
+  TWN: 23_000_000,
+}
+
+function rankPopulation(country: Country) {
+  return country.population ?? RANK_POPULATION[country.id] ?? Number.POSITIVE_INFINITY
+}
+
 function assignTiers(countries: readonly Country[]) {
   const ranked = [...countries].sort(
-    (a, b) => (b.population ?? -1) - (a.population ?? -1) || a.name.localeCompare(b.name),
+    (a, b) => rankPopulation(b) - rankPopulation(a) || a.name.localeCompare(b.name),
   )
   const count = ranked.length
   const terrarumCount = count >= 45 ? 2 : 1
@@ -80,18 +104,43 @@ function borders(country: Country, id: string) {
   return country.borders.some((border) => border.id === id)
 }
 
-function hasLetter(country: Country, letters: string) {
-  const name = country.name.toLowerCase()
-  return [...letters].some((letter) => name.includes(letter))
+function lettersOf(value: string) {
+  return value
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/[^a-z]/gi, '')
+    .toLowerCase()
+}
+
+function wordsOf(value: string) {
+  return value
+    .replace(/[-’']/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean)
+}
+
+function named(country: Country) {
+  return lettersOf(country.name)
+}
+
+function capitalOf(country: Country) {
+  return country.capital ? lettersOf(country.capital) : ''
 }
 
 function territoryAside(prompt: string) {
   const text = prompt.toLowerCase()
-  if (text.includes('north america')) return 'Central America and the Caribbean count. Territories do not.'
-  if (text.includes('land border with france')) return 'Overseas territories count.'
-  if (/^name a country in (africa|asia|europe|oceania|south america)\b/.test(text)) return 'Territories do not count.'
+  if (text.includes('caribbean')) return 'Island states only. Belize, Guyana, and Suriname are not in this set.'
+  if (text.includes('southeast asia')) return 'Timor-Leste counts. Territories do not.'
+  if (text.includes('mainland africa')) return 'Island countries such as Madagascar do not count.'
+  if (text.includes('oceania') || text.includes('south america')) return 'Territories do not count.'
   return undefined
 }
+
+function currencyHas(country: Country, word: string) {
+  return (country.currency ?? '').toLowerCase().includes(word)
+}
+
+const AFRICAN_ISLANDS = new Set(['MDG', 'COM', 'SYC', 'MUS', 'CPV', 'STP'])
 
 function populationFact(country: Country) {
   return `${country.name} had a recorded population of ${populationText.format(country.population ?? 0)} in ${country.populationYear} (World Bank).`
@@ -112,7 +161,7 @@ function terrarumNote(country: Country, kind: Recipe['kind']) {
 
 function buildLeg(recipe: Recipe): LegPrompt {
   const picked = COUNTRIES.filter(recipe.pick)
-  if (picked.length < 2) throw new Error(`${recipe.id} needs at least two answers`)
+  if (picked.length < 10) throw new Error(`${recipe.id} has only ${picked.length} answers`)
   const tiers = assignTiers(picked)
   const answers: TableAnswer[] = picked.map((country) => {
     const tier = tiers.get(country.id) ?? 0
@@ -147,25 +196,161 @@ function buildLeg(recipe: Recipe): LegPrompt {
 
 const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
   {
-    title: 'First expedition',
+    title: 'Island roads',
     legs: [
       {
-        id: 'africa',
-        prompt: 'Name a country in Africa.',
-        clue: 'Any country on the African continent counts.',
-        scope: 'The 54 African countries in the 197-country list. Territories outside that list do not.',
+        id: 'ends-a',
+        prompt: 'Name a country that ends in A.',
+        clue: 'The last letter of the English name.',
+        scope: 'The common English name. Spaces and hyphens are ignored.',
         kind: 'country',
-        pick: (country) => country.continent === 'Africa',
-        fact: (country) => `${country.name} is a country in Africa.`,
+        pick: (country) => named(country).endsWith('a'),
+        fact: (country) => `${country.name} ends with the letter A.`,
       },
       {
-        id: 'europe-capital',
-        prompt: 'Name a European capital.',
-        clue: 'Type the city, not the country.',
-        scope: 'Capitals of European countries in the 197-country list. The globe marks that country.',
-        kind: 'capital',
-        pick: (country) => country.continent === 'Europe' && country.capital != null,
-        fact: (country) => `${country.capital} is the capital of ${country.name}.`,
+        id: 'flag-star',
+        prompt: 'Name a country with a star on its flag.',
+        clue: 'A star is drawn on the flag itself.',
+        scope: 'Includes the Southern Cross and the Star of David. A star only in a sports kit does not count.',
+        kind: 'country',
+        pick: (country) => FLAG_STAR.has(country.id),
+        fact: (country) => `${country.name} has a star on its flag.`,
+      },
+      {
+        id: 'island',
+        prompt: 'Name an island country.',
+        clue: 'The whole country sits on islands.',
+        scope: 'Australia is left out, because it is a continental country. Territories are not separate answers.',
+        kind: 'country',
+        pick: (country) => ISLAND.has(country.id),
+        fact: (country) => `${country.name} is an island country.`,
+      },
+      {
+        id: 'over-50m',
+        prompt: 'Name a country with a population over 50 million.',
+        clue: 'A large recorded population.',
+        scope: 'World Bank population over 50,000,000. Countries missing from that series are not accepted here.',
+        kind: 'country',
+        pick: (country) => country.population != null && country.population > 50_000_000,
+        fact: populationFact,
+      },
+      {
+        id: 'oceania',
+        prompt: 'Name a country in Oceania.',
+        clue: 'Pacific and Australasian countries.',
+        scope: 'Countries classified as Oceania. Islands that are not separate countries do not count.',
+        kind: 'country',
+        pick: (country) => country.continent === 'Oceania',
+        fact: (country) => `${country.name} is a country in Oceania.`,
+      },
+      {
+        id: 'one-neighbor',
+        prompt: 'Name a country that borders exactly one other country.',
+        clue: 'One land neighbor. Sea borders do not count.',
+        scope: 'Countries with exactly one recorded land border.',
+        kind: 'country',
+        pick: (country) => country.borders.length === 1,
+        fact: (country) => `${country.name} shares a land border with exactly one country.`,
+      },
+      {
+        id: 'french',
+        prompt: 'Name a country where French is an official language.',
+        clue: 'French has to be listed as an official language.',
+        scope: 'Official languages stored for each country. A widely spoken language that is not official does not count.',
+        kind: 'country',
+        pick: (country) => hasLanguage(country, 'French'),
+        fact: (country) => `French is an official language of ${country.name}.`,
+      },
+    ],
+  },
+  {
+    title: 'Close reading',
+    legs: [
+      {
+        id: 'six-letters',
+        prompt: 'Name a country with exactly six letters.',
+        clue: 'Count letters in the English name.',
+        scope: 'Spaces, hyphens, and accents are not counted. The common English name is the one that matters.',
+        kind: 'country',
+        pick: (country) => named(country).length === 6,
+        fact: (country) => `${country.name} has six letters in its English name.`,
+      },
+      {
+        id: 'flag-green-yellow',
+        prompt: 'Name a country with green and yellow on its flag.',
+        clue: 'Both colors have to appear. Gold counts as yellow.',
+        scope: 'Other colors may appear too. The flag has to include green and yellow.',
+        kind: 'country',
+        pick: (country) => FLAG_GREEN_YELLOW.has(country.id),
+        fact: (country) => `${country.name}'s flag uses both green and yellow.`,
+      },
+      {
+        id: 'mediterranean',
+        prompt: 'Name a country that borders the Mediterranean Sea.',
+        clue: 'A coastline on that sea.',
+        scope: 'Sovereign countries with a Mediterranean coast. Territories are not separate answers.',
+        kind: 'country',
+        pick: (country) => MEDITERRANEAN.has(country.id),
+        fact: (country) => `${country.name} has a Mediterranean coastline.`,
+      },
+      {
+        id: 'smaller-nj',
+        prompt: 'Name a country smaller than New Jersey by land area.',
+        clue: 'Land, not ocean territory.',
+        scope: 'Land area clearly under New Jersey, about 22,600 square kilometers. Close calls are left out.',
+        kind: 'country',
+        pick: (country) => SMALLER_THAN_NEW_JERSEY.has(country.id),
+        fact: (country) => `${country.name} has less land area than New Jersey.`,
+      },
+      {
+        id: 'caribbean',
+        prompt: 'Name a country in the Caribbean.',
+        clue: 'An island state of the Caribbean.',
+        scope: 'The sovereign island countries of the Caribbean.',
+        kind: 'country',
+        pick: (country) => CARIBBEAN.has(country.id),
+        fact: (country) => `${country.name} is a Caribbean country.`,
+      },
+      {
+        id: 'borders-china',
+        prompt: 'Name a country that borders China.',
+        clue: 'A land neighbor of China.',
+        scope: 'Countries whose recorded land borders include China. China itself does not.',
+        kind: 'country',
+        pick: (country) => borders(country, 'CHN'),
+        fact: (country) => `${country.name} shares a land border with China.`,
+      },
+      {
+        id: 'arabic',
+        prompt: 'Name a country where Arabic is an official language.',
+        clue: 'Arabic has to be listed as official.',
+        scope: 'Official languages stored for each country.',
+        kind: 'country',
+        pick: (country) => hasLanguage(country, 'Arabic'),
+        fact: (country) => `Arabic is an official language of ${country.name}.`,
+      },
+    ],
+  },
+  {
+    title: 'Farther out',
+    legs: [
+      {
+        id: 'letter-b',
+        prompt: 'Name a country that contains the letter B.',
+        clue: 'Look at the English country name.',
+        scope: 'The common English name, not a translation.',
+        kind: 'country',
+        pick: (country) => named(country).includes('b'),
+        fact: (country) => `${country.name} contains the letter B.`,
+      },
+      {
+        id: 'flag-animal',
+        prompt: 'Name a country with an animal on its flag.',
+        clue: 'A creature drawn on the flag.',
+        scope: 'Animals in the coat of arms on the flag count. A national animal that is not drawn there does not.',
+        kind: 'country',
+        pick: (country) => FLAG_ANIMAL.has(country.id),
+        fact: (country) => `${country.name} has an animal on its flag.`,
       },
       {
         id: 'landlocked',
@@ -177,92 +362,6 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
         fact: (country) => `${country.name} is landlocked.`,
       },
       {
-        id: 'french',
-        prompt: 'Name a country where French is an official language.',
-        clue: 'French has to be listed as an official language.',
-        scope: 'Official languages stored for each country. A widely spoken language that is not official does not count.',
-        kind: 'country',
-        pick: (country) => hasLanguage(country, 'French'),
-        fact: (country) => `French is an official language of ${country.name}.`,
-      },
-      {
-        id: 'letters-jkv',
-        prompt: 'Name a country whose English name contains J, K, or V.',
-        clue: 'Look at the English country name.',
-        scope: 'The common English name, not the official name or a translation.',
-        kind: 'country',
-        pick: (country) => hasLetter(country, 'jkv'),
-        fact: (country) => `${country.name} contains J, K, or V in its English name.`,
-      },
-      {
-        id: 'borders-germany',
-        prompt: 'Name a country that shares a land border with Germany.',
-        clue: 'A neighbor on land. Sea borders do not count.',
-        scope: 'Countries whose recorded land borders include Germany. Germany itself does not.',
-        kind: 'country',
-        pick: (country) => borders(country, 'DEU'),
-        fact: (country) => `${country.name} shares a land border with Germany.`,
-      },
-      {
-        id: 'oceania',
-        prompt: 'Name a country in Oceania.',
-        clue: 'The Pacific and Australasian countries in the list.',
-        scope: 'Countries classified as Oceania. Islands that are not separate countries do not count.',
-        kind: 'country',
-        pick: (country) => country.continent === 'Oceania',
-        fact: (country) => `${country.name} is a country in Oceania.`,
-      },
-    ],
-  },
-  {
-    title: 'Capital letters',
-    legs: [
-      {
-        id: 'europe',
-        prompt: 'Name a country in Europe.',
-        clue: 'Any European country in the list.',
-        scope: 'Countries classified as Europe.',
-        kind: 'country',
-        pick: (country) => country.continent === 'Europe',
-        fact: (country) => `${country.name} is a country in Europe.`,
-      },
-      {
-        id: 'asia-capital',
-        prompt: 'Name an Asian capital.',
-        clue: 'Type the city.',
-        scope: 'Capitals of Asian countries in the list.',
-        kind: 'capital',
-        pick: (country) => country.continent === 'Asia' && country.capital != null,
-        fact: (country) => `${country.capital} is the capital of ${country.name}.`,
-      },
-      {
-        id: 'arabic',
-        prompt: 'Name a country where Arabic is an official language.',
-        clue: 'Arabic has to be listed as official.',
-        scope: 'Official languages stored for each country.',
-        kind: 'country',
-        pick: (country) => hasLanguage(country, 'Arabic'),
-        fact: (country) => `Arabic is an official language of ${country.name}.`,
-      },
-      {
-        id: 'borders-brazil',
-        prompt: 'Name a country that shares a land border with Brazil.',
-        clue: 'A land neighbor of Brazil.',
-        scope: 'Countries whose recorded land borders include Brazil.',
-        kind: 'country',
-        pick: (country) => borders(country, 'BRA'),
-        fact: (country) => `${country.name} shares a land border with Brazil.`,
-      },
-      {
-        id: 'letter-y',
-        prompt: 'Name a country whose English name contains Y.',
-        clue: 'Look at the common English name.',
-        scope: 'The common English name only.',
-        kind: 'country',
-        pick: (country) => hasLetter(country, 'y'),
-        fact: (country) => `${country.name} contains Y in its English name.`,
-      },
-      {
         id: 'under-1m',
         prompt: 'Name a country with a population under one million.',
         clue: 'A small recorded population.',
@@ -272,21 +371,75 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
         fact: populationFact,
       },
       {
-        id: 'north-america',
-        prompt: 'Name a country in North America.',
-        clue: 'Includes Central America and the Caribbean.',
-        scope: 'Countries classified as North America in this list.',
+        id: 'mainland-africa',
+        prompt: 'Name a country in mainland Africa.',
+        clue: 'On the African continent, not an island state.',
+        scope: 'African countries except Cape Verde, Comoros, Madagascar, Mauritius, São Tomé and Príncipe, and Seychelles.',
         kind: 'country',
-        pick: (country) => country.continent === 'North America',
-        fact: (country) => `${country.name} is a country in North America.`,
+        pick: (country) => country.continent === 'Africa' && !AFRICAN_ISLANDS.has(country.id),
+        fact: (country) => `${country.name} is a country on the African mainland.`,
+      },
+      {
+        id: 'five-neighbors',
+        prompt: 'Name a country that borders at least five countries.',
+        clue: 'Five or more land neighbors.',
+        scope: 'Countries with at least five recorded land borders.',
+        kind: 'country',
+        pick: (country) => country.borders.length >= 5,
+        fact: (country) => `${country.name} shares land borders with ${country.borders.length} countries.`,
+      },
+      {
+        id: 'capital-b',
+        prompt: 'Name a country whose capital begins with B.',
+        clue: 'Type the country, not the city.',
+        scope: 'The English name of the capital starts with B.',
+        kind: 'country',
+        pick: (country) => capitalOf(country).startsWith('b'),
+        fact: (country) => `${country.capital} is the capital of ${country.name}.`,
       },
     ],
   },
   {
-    title: 'Border country',
+    title: 'Scale',
     legs: [
       {
-        id: 'south-america-2',
+        id: 'two-words',
+        prompt: 'Name a country that contains two words.',
+        clue: 'The English name has two words.',
+        scope: 'A hyphen counts as a word break. "And" counts as its own word, so three-word names do not.',
+        kind: 'country',
+        pick: (country) => wordsOf(country.name).length === 2,
+        fact: (country) => `${country.name} is a two-word country name.`,
+      },
+      {
+        id: 'flag-two-colors',
+        prompt: 'Name a country whose flag contains exactly two colors.',
+        clue: 'Two colors in all, emblem included.',
+        scope: 'An emblem counts only when it introduces another color. Shades of the same color count as one.',
+        kind: 'country',
+        pick: (country) => FLAG_TWO_COLORS.has(country.id),
+        fact: (country) => `${country.name}'s flag uses exactly two colors.`,
+      },
+      {
+        id: 'southern',
+        prompt: 'Name a country entirely within the Southern Hemisphere.',
+        clue: 'All of its land is south of the equator.',
+        scope: 'Countries the equator crosses do not count, even if most of the land is south of it.',
+        kind: 'country',
+        pick: (country) => SOUTHERN.has(country.id),
+        fact: (country) => `${country.name} lies entirely south of the equator.`,
+      },
+      {
+        id: 'larger-france',
+        prompt: 'Name a country larger than France by land area.',
+        clue: 'Land area, compared with metropolitan France.',
+        scope: 'Clearly larger than about 552,000 square kilometers. Close calls are left out.',
+        kind: 'country',
+        pick: (country) => LARGER_THAN_FRANCE.has(country.id),
+        fact: (country) => `${country.name} has more land area than metropolitan France.`,
+      },
+      {
+        id: 'south-america',
         prompt: 'Name a country in South America.',
         clue: 'The continent, not a territory.',
         scope: 'Countries classified as South America.',
@@ -295,81 +448,13 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
         fact: (country) => `${country.name} is a country in South America.`,
       },
       {
-        id: 'na-capital',
-        prompt: 'Name a North American capital.',
-        clue: 'Type the city. Central America and the Caribbean count.',
-        scope: 'Capitals of countries classified as North America.',
-        kind: 'capital',
-        pick: (country) => country.continent === 'North America' && country.capital != null,
-        fact: (country) => `${country.capital} is the capital of ${country.name}.`,
-      },
-      {
-        id: 'portuguese',
-        prompt: 'Name a country where Portuguese is an official language.',
-        clue: 'Portuguese has to be official.',
-        scope: 'Official languages stored for each country.',
+        id: 'no-land-border',
+        prompt: 'Name a country with no land border.',
+        clue: 'It does not touch another country on land.',
+        scope: 'Countries with no recorded land border. Sea neighbors do not count as a border here.',
         kind: 'country',
-        pick: (country) => hasLanguage(country, 'Portuguese'),
-        fact: (country) => `Portuguese is an official language of ${country.name}.`,
-      },
-      {
-        id: 'borders-russia',
-        prompt: 'Name a country that shares a land border with Russia.',
-        clue: 'A land neighbor of Russia.',
-        scope: 'Countries whose recorded land borders include Russia.',
-        kind: 'country',
-        pick: (country) => borders(country, 'RUS'),
-        fact: (country) => `${country.name} shares a land border with Russia.`,
-      },
-      {
-        id: 'letter-x',
-        prompt: 'Name a country whose English name contains X.',
-        clue: 'Very few English country names use X.',
-        scope: 'The common English name only.',
-        kind: 'country',
-        pick: (country) => hasLetter(country, 'x'),
-        fact: (country) => `${country.name} contains X in its English name.`,
-      },
-      {
-        id: 'landlocked-europe',
-        prompt: 'Name a landlocked country in Europe.',
-        clue: 'European, and no ocean coast.',
-        scope: 'European countries marked landlocked.',
-        kind: 'country',
-        pick: (country) => country.continent === 'Europe' && country.landlocked,
-        fact: (country) => `${country.name} is a landlocked country in Europe.`,
-      },
-      {
-        id: 'oceania-capital',
-        prompt: 'Name a capital in Oceania.',
-        clue: 'Type the city.',
-        scope: 'Capitals of countries classified as Oceania.',
-        kind: 'capital',
-        pick: (country) => country.continent === 'Oceania' && country.capital != null,
-        fact: (country) => `${country.capital} is the capital of ${country.name}.`,
-      },
-    ],
-  },
-  {
-    title: 'Smaller places',
-    legs: [
-      {
-        id: 'north-america-2',
-        prompt: 'Name a country in North America.',
-        clue: 'Central America and the Caribbean count.',
-        scope: 'Countries classified as North America.',
-        kind: 'country',
-        pick: (country) => country.continent === 'North America',
-        fact: (country) => `${country.name} is a country in North America.`,
-      },
-      {
-        id: 'sa-capital',
-        prompt: 'Name a South American capital.',
-        clue: 'Type the city.',
-        scope: 'Capitals of South American countries.',
-        kind: 'capital',
-        pick: (country) => country.continent === 'South America' && country.capital != null,
-        fact: (country) => `${country.capital} is the capital of ${country.name}.`,
+        pick: (country) => country.borders.length === 0,
+        fact: (country) => `${country.name} has no land border with another country.`,
       },
       {
         id: 'english',
@@ -380,246 +465,209 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
         pick: (country) => hasLanguage(country, 'English'),
         fact: (country) => `English is an official language of ${country.name}.`,
       },
+    ],
+  },
+  {
+    title: 'Narrow maps',
+    legs: [
       {
-        id: 'borders-india',
-        prompt: 'Name a country that shares a land border with India.',
-        clue: 'A land neighbor of India.',
-        scope: 'Countries whose recorded land borders include India.',
+        id: 'no-e',
+        prompt: 'Name a country that does not contain the letter E.',
+        clue: 'The English name has no E.',
+        scope: 'The common English name. Accents are ignored, so an é still counts as E.',
         kind: 'country',
-        pick: (country) => borders(country, 'IND'),
-        fact: (country) => `${country.name} shares a land border with India.`,
+        pick: (country) => !named(country).includes('e'),
+        fact: (country) => `${country.name} has no letter E in its English name.`,
       },
       {
-        id: 'letter-q',
-        prompt: 'Name a country whose English name contains Q.',
-        clue: 'Q is uncommon in English country names.',
-        scope: 'The common English name only.',
+        id: 'equator',
+        prompt: 'Name a country located along the equator.',
+        clue: 'The equator crosses its territory.',
+        scope: 'Countries the equator runs through. Being nearby is not enough.',
         kind: 'country',
-        pick: (country) => hasLetter(country, 'q'),
-        fact: (country) => `${country.name} contains Q in its English name.`,
+        pick: (country) => EQUATOR.has(country.id),
+        fact: (country) => `The equator crosses ${country.name}.`,
       },
       {
-        id: 'under-10m',
-        prompt: 'Name a country with a population under 10 million.',
-        clue: 'Recorded population, not a current estimate you have to recall.',
-        scope: 'World Bank population under 10,000,000. Countries missing from that series are not accepted here.',
+        id: 'southeast-asia',
+        prompt: 'Name a country in Southeast Asia.',
+        clue: 'The region, not all of Asia.',
+        scope: 'The sovereign states of Southeast Asia, including Timor-Leste.',
         kind: 'country',
-        pick: (country) => country.population != null && country.population < 10_000_000,
+        pick: (country) => SOUTHEAST_ASIA.has(country.id),
+        fact: (country) => `${country.name} is a country in Southeast Asia.`,
+      },
+      {
+        id: 'under-100k',
+        prompt: 'Name a country with a population under 100,000.',
+        clue: 'One of the smallest recorded populations.',
+        scope: 'World Bank population under 100,000. Countries missing from that series are not accepted here.',
+        kind: 'country',
+        pick: (country) => country.population != null && country.population < 100_000,
         fact: populationFact,
       },
       {
-        id: 'africa-2',
-        prompt: 'Name a country in Africa.',
-        clue: 'Any African country in the list.',
-        scope: 'Countries classified as Africa.',
+        id: 'seven-neighbors',
+        prompt: 'Name a country that borders at least seven countries.',
+        clue: 'Seven or more land neighbors.',
+        scope: 'Countries with at least seven recorded land borders.',
         kind: 'country',
-        pick: (country) => country.continent === 'Africa',
-        fact: (country) => `${country.name} is a country in Africa.`,
+        pick: (country) => country.borders.length >= 7,
+        fact: (country) => `${country.name} shares land borders with ${country.borders.length} countries.`,
+      },
+      {
+        id: 'three-languages',
+        prompt: 'Name a country with at least three official languages.',
+        clue: 'Three or more are official.',
+        scope: 'Official languages stored for each country. Widely spoken languages that are not official do not count.',
+        kind: 'country',
+        pick: (country) => country.languages.length >= 3,
+        fact: (country) => `${country.name} lists ${country.languages.length} official languages.`,
+      },
+      {
+        id: 'capital-two-words',
+        prompt: 'Name a country whose capital contains two words.',
+        clue: 'Type the country. The city name has two words.',
+        scope: 'The English name of the capital. A hyphen counts as a word break.',
+        kind: 'country',
+        pick: (country) => country.capital != null && wordsOf(country.capital).length === 2,
+        fact: (country) => `${country.capital} is the capital of ${country.name}.`,
       },
     ],
   },
   {
-    title: 'Official tongues',
+    title: 'Marks and money',
     legs: [
       {
-        id: 'oceania-2',
-        prompt: 'Name a country in Oceania.',
-        clue: 'Pacific and Australasian countries.',
-        scope: 'Countries classified as Oceania.',
+        id: 'no-a',
+        prompt: 'Name a country that does not contain the letter A.',
+        clue: 'The English name has no A.',
+        scope: 'The common English name. An accented á still counts as A.',
         kind: 'country',
-        pick: (country) => country.continent === 'Oceania',
-        fact: (country) => `${country.name} is a country in Oceania.`,
+        pick: (country) => !named(country).includes('a'),
+        fact: (country) => `${country.name} has no letter A in its English name.`,
       },
       {
-        id: 'landlocked-capital',
-        prompt: 'Name the capital of a landlocked country.',
-        clue: 'Type the city. The country has no ocean coast.',
-        scope: 'Capitals of countries marked landlocked.',
-        kind: 'capital',
-        pick: (country) => country.landlocked && country.capital != null,
-        fact: (country) => `${country.capital} is the capital of landlocked ${country.name}.`,
-      },
-      {
-        id: 'german',
-        prompt: 'Name a country where German is an official language.',
-        clue: 'German has to be official.',
-        scope: 'Official languages stored for each country.',
+        id: 'franc',
+        prompt: 'Name a country that uses a currency called the franc.',
+        clue: 'The currency’s name includes “franc.”',
+        scope: 'Includes the CFA franc and other francs, not only the Swiss franc.',
         kind: 'country',
-        pick: (country) => hasLanguage(country, 'German'),
-        fact: (country) => `German is an official language of ${country.name}.`,
+        pick: (country) => currencyHas(country, 'franc'),
+        fact: (country) => `${country.name} uses the ${country.currency}.`,
       },
       {
-        id: 'borders-france',
-        prompt: 'Name a country that shares a land border with France.',
-        clue: 'A land neighbor of France.',
-        scope: 'Countries whose recorded land borders include France. Overseas borders follow that same list.',
+        id: 'euro',
+        prompt: 'Name a country that uses the euro.',
+        clue: 'The euro is its official currency.',
+        scope: 'Countries recorded as using the euro. A country that only accepts euros informally does not count.',
         kind: 'country',
-        pick: (country) => borders(country, 'FRA'),
-        fact: (country) => `${country.name} shares a land border with France.`,
+        pick: (country) => currencyHas(country, 'euro'),
+        fact: (country) => `${country.name} uses the euro.`,
       },
       {
-        id: 'letter-w',
-        prompt: 'Name a country whose English name contains W.',
-        clue: 'The common English name.',
-        scope: 'The common English name only.',
+        id: 'dollar',
+        prompt: 'Name a country that uses a currency called the dollar.',
+        clue: 'The currency’s name includes “dollar.”',
+        scope: 'Any official currency called a dollar, not only the US dollar.',
         kind: 'country',
-        pick: (country) => hasLetter(country, 'w'),
-        fact: (country) => `${country.name} contains W in its English name.`,
+        pick: (country) => currencyHas(country, 'dollar'),
+        fact: (country) => `${country.name} uses the ${country.currency}.`,
       },
       {
-        id: 'asia-over-20',
-        prompt: 'Name an Asian country with a population over 20 million.',
-        clue: 'Asia, and a large recorded population.',
-        scope: 'Asian countries with a World Bank population over 20,000,000.',
+        id: 'capital-same-letter',
+        prompt: 'Name a country whose capital begins with the same letter as the country.',
+        clue: 'Type the country. The city starts with the same letter.',
+        scope: 'The first letter of the common English names, ignoring “the.”',
         kind: 'country',
-        pick: (country) => country.continent === 'Asia' && country.population != null && country.population > 20_000_000,
-        fact: populationFact,
+        pick: (country) => capitalOf(country).length > 0 && capitalOf(country)[0] === named(country)[0],
+        fact: (country) => `${country.capital} and ${country.name} begin with the same letter.`,
       },
       {
-        id: 'europe-2',
-        prompt: 'Name a country in Europe.',
-        clue: 'Any European country in the list.',
-        scope: 'Countries classified as Europe.',
+        id: 'capital-ends-a',
+        prompt: 'Name a country whose capital ends in A.',
+        clue: 'Type the country. The city ends in A.',
+        scope: 'The last letter of the capital’s English name.',
         kind: 'country',
-        pick: (country) => country.continent === 'Europe',
-        fact: (country) => `${country.name} is a country in Europe.`,
-      },
-    ],
-  },
-  {
-    title: 'Inland',
-    legs: [
-      {
-        id: 'landlocked-africa',
-        prompt: 'Name a landlocked country in Africa.',
-        clue: 'African, and no ocean coast.',
-        scope: 'African countries marked landlocked.',
-        kind: 'country',
-        pick: (country) => country.continent === 'Africa' && country.landlocked,
-        fact: (country) => `${country.name} is a landlocked country in Africa.`,
-      },
-      {
-        id: 'china-neighbor-capital',
-        prompt: 'Name the capital of a country that borders China.',
-        clue: 'Type the city of a land neighbor.',
-        scope: 'Capitals of countries whose recorded land borders include China.',
-        kind: 'capital',
-        pick: (country) => borders(country, 'CHN') && country.capital != null,
-        fact: (country) => `${country.capital} is the capital of ${country.name}, which borders China.`,
-      },
-      {
-        id: 'dutch',
-        prompt: 'Name a country where Dutch is an official language.',
-        clue: 'Dutch has to be official.',
-        scope: 'Official languages stored for each country.',
-        kind: 'country',
-        pick: (country) => hasLanguage(country, 'Dutch'),
-        fact: (country) => `Dutch is an official language of ${country.name}.`,
-      },
-      {
-        id: 'letter-b',
-        prompt: 'Name a country whose English name contains B.',
-        clue: 'The common English name.',
-        scope: 'The common English name only.',
-        kind: 'country',
-        pick: (country) => hasLetter(country, 'b'),
-        fact: (country) => `${country.name} contains B in its English name.`,
-      },
-      {
-        id: 'borders-usa',
-        prompt: 'Name a country that shares a land border with the United States.',
-        clue: 'Only land neighbors.',
-        scope: 'Countries whose recorded land borders include the United States.',
-        kind: 'country',
-        pick: (country) => borders(country, 'USA'),
-        fact: (country) => `${country.name} shares a land border with the United States.`,
-      },
-      {
-        id: 'french-africa',
-        prompt: 'Name an African country where French is an official language.',
-        clue: 'Both conditions have to hold.',
-        scope: 'African countries that list French as an official language.',
-        kind: 'country',
-        pick: (country) => country.continent === 'Africa' && hasLanguage(country, 'French'),
-        fact: (country) => `French is an official language of ${country.name}.`,
-      },
-      {
-        id: 'letter-c-europe',
-        prompt: 'Name a European country whose English name contains C.',
-        clue: 'Europe, and the letter C.',
-        scope: 'European countries whose common English name contains C.',
-        kind: 'country',
-        pick: (country) => country.continent === 'Europe' && hasLetter(country, 'c'),
-        fact: (country) => `${country.name} is a European country whose English name contains C.`,
-      },
-    ],
-  },
-  {
-    title: 'Wide names',
-    legs: [
-      {
-        id: 'spanish-sa',
-        prompt: 'Name a South American country where Spanish is an official language.',
-        clue: 'South America, and Spanish is official.',
-        scope: 'South American countries that list Spanish as an official language.',
-        kind: 'country',
-        pick: (country) => country.continent === 'South America' && hasLanguage(country, 'Spanish'),
-        fact: (country) => `Spanish is an official language of ${country.name}.`,
-      },
-      {
-        id: 'capital-letter-a',
-        prompt: 'Name a capital whose English name contains A.',
-        clue: 'Type the city. The letter is in the capital’s name.',
-        scope: 'Capitals whose common English spelling contains A.',
-        kind: 'capital',
-        pick: (country) => country.capital != null && country.capital.toLowerCase().includes('a'),
+        pick: (country) => capitalOf(country).endsWith('a'),
         fact: (country) => `${country.capital} is the capital of ${country.name}.`,
       },
       {
-        id: 'russian',
-        prompt: 'Name a country where Russian is an official language.',
-        clue: 'Russian has to be official.',
+        id: 'spanish',
+        prompt: 'Name a country where Spanish is an official language.',
+        clue: 'Spanish has to be listed as official.',
         scope: 'Official languages stored for each country.',
         kind: 'country',
-        pick: (country) => hasLanguage(country, 'Russian'),
-        fact: (country) => `Russian is an official language of ${country.name}.`,
+        pick: (country) => hasLanguage(country, 'Spanish'),
+        fact: (country) => `Spanish is an official language of ${country.name}.`,
+      },
+    ],
+  },
+  {
+    title: 'How it is spelled',
+    legs: [
+      {
+        id: 'starts-vowel',
+        prompt: 'Name a country that starts with a vowel.',
+        clue: 'A, E, I, O, or U.',
+        scope: 'The first letter of the common English name.',
+        kind: 'country',
+        pick: (country) => 'aeiou'.includes(named(country)[0] ?? ''),
+        fact: (country) => `${country.name} starts with a vowel.`,
       },
       {
-        id: 'landlocked-asia',
-        prompt: 'Name a landlocked country in Asia.',
-        clue: 'Asian, and no ocean coast.',
-        scope: 'Asian countries marked landlocked.',
+        id: 'eight-letters',
+        prompt: 'Name a country with exactly eight letters.',
+        clue: 'Count letters in the English name.',
+        scope: 'Spaces, hyphens, and accents are not counted.',
         kind: 'country',
-        pick: (country) => country.continent === 'Asia' && country.landlocked,
-        fact: (country) => `${country.name} is a landlocked country in Asia.`,
+        pick: (country) => named(country).length === 8,
+        fact: (country) => `${country.name} has eight letters in its English name.`,
       },
       {
-        id: 'letter-o',
-        prompt: 'Name a country whose English name contains O.',
-        clue: 'The common English name.',
-        scope: 'The common English name only.',
+        id: 'capital-five',
+        prompt: 'Name a country whose capital contains exactly five letters.',
+        clue: 'Type the country. The city has five letters.',
+        scope: 'Letters in the capital’s English name. Spaces and hyphens are not counted.',
         kind: 'country',
-        pick: (country) => hasLetter(country, 'o'),
-        fact: (country) => `${country.name} contains O in its English name.`,
+        pick: (country) => capitalOf(country).length === 5,
+        fact: (country) => `${country.capital} is the capital of ${country.name}.`,
       },
       {
-        id: 'english-asia',
-        prompt: 'Name an Asian country where English is an official language.',
-        clue: 'Both conditions have to hold.',
-        scope: 'Asian countries that list English as an official language.',
+        id: 'capital-longer',
+        prompt: 'Name a country whose capital has a longer name than the country.',
+        clue: 'The city name is longer, letter for letter.',
+        scope: 'Letters only. Spaces, hyphens, and accents are not counted.',
         kind: 'country',
-        pick: (country) => country.continent === 'Asia' && hasLanguage(country, 'English'),
-        fact: (country) => `English is an official language of ${country.name}.`,
+        pick: (country) => capitalOf(country).length > named(country).length,
+        fact: (country) => `${country.capital} is a longer name than ${country.name}.`,
       },
       {
-        id: 'europe-under-5',
-        prompt: 'Name a European country with a population under 5 million.',
-        clue: 'Europe, and a smaller recorded population.',
-        scope: 'European countries with a World Bank population under 5,000,000.',
+        id: 'two-languages',
+        prompt: 'Name a country with exactly two official languages.',
+        clue: 'Two are official, not one and not three.',
+        scope: 'Official languages stored for each country.',
         kind: 'country',
-        pick: (country) =>
-          country.continent === 'Europe' && country.population != null && country.population < 5_000_000,
-        fact: populationFact,
+        pick: (country) => country.languages.length === 2,
+        fact: (country) => `${country.name} lists ${country.languages.join(' and ')} as official languages.`,
+      },
+      {
+        id: 'letter-z',
+        prompt: 'Name a country that contains the letter Z.',
+        clue: 'Z is uncommon in English country names.',
+        scope: 'The common English name.',
+        kind: 'country',
+        pick: (country) => named(country).includes('z'),
+        fact: (country) => `${country.name} contains the letter Z.`,
+      },
+      {
+        id: 'two-neighbors',
+        prompt: 'Name a country that borders exactly two countries.',
+        clue: 'Two land neighbors, no more.',
+        scope: 'Countries with exactly two recorded land borders.',
+        kind: 'country',
+        pick: (country) => country.borders.length === 2,
+        fact: (country) => `${country.name} shares land borders with exactly two countries.`,
       },
     ],
   },

@@ -55,7 +55,9 @@ describe('answer matching', () => {
   })
 
   it('does not retarget a spelled country just because another answer fits', () => {
-    const africa = CHAPTERS[0].legs[0]
+    const africa = CHAPTERS.flatMap((chapter) => chapter.legs).find((leg) => leg.id === 'mainland-africa')
+    expect(africa).toBeTruthy()
+    if (!africa) return
     const mali = matchTable('Mali', africa.answers)
     const brazil = matchTable('Brazil', africa.answers)
     expect(mali).toMatchObject({ ok: true, id: 'MLI' })
@@ -71,7 +73,7 @@ describe('expeditions', () => {
     for (const chapter of CHAPTERS) {
       expect(chapter.legs).toHaveLength(7)
       for (const leg of chapter.legs) {
-        expect(leg.answers.length).toBeGreaterThan(1)
+        expect(leg.answers.length).toBeGreaterThanOrEqual(10)
         expect(leg.answers.some((answer) => answer.id === leg.exampleId)).toBe(true)
         const terrarum = leg.answers.filter((answer) => answer.tier === 4)
         expect(terrarum.length).toBeGreaterThan(0)
@@ -80,7 +82,8 @@ describe('expeditions', () => {
           expect(country).toBeTruthy()
           if (!country) continue
           const samePlace = country.capital != null && country.capital.toLowerCase() === country.name.toLowerCase()
-          const capitalPrompt = leg.prompt.toLowerCase().includes('capital')
+          const capitalPrompt =
+            leg.prompt.toLowerCase().includes('capital') && !leg.prompt.toLowerCase().startsWith('name a country')
           if (capitalPrompt && !samePlace) {
             expect(answer.note).toContain(country.id === 'COG' ? 'Republic of the Congo' : country.name)
           } else {

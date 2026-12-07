@@ -150,7 +150,7 @@ export default function App() {
             locked={game.phase === 'reveal' && !game.revealReady}
             showControls={entered}
             rush={game.rush}
-            marker={game.marker}
+            marker={entered ? game.marker : null}
             onRushDone={game.onRushDone}
           />
           <div className="play-column">

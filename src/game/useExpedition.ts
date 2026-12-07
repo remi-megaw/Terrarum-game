@@ -269,6 +269,7 @@ export function useExpedition(audio: ToneAudio) {
     setScore(0)
     setResults([])
     setRush(null)
+    setMarker(null)
   }, [])
 
   const best = Math.max(0, ...Object.values(scores).map((item) => item.best))
