@@ -3,10 +3,10 @@ import * as THREE from 'three'
 import { createFleet } from '../earth/craft.ts'
 import { paintCityLights } from '../earth/cityLights.ts'
 import { paintEquirectCanvas } from '../earth/paintEarth.ts'
-import { ICONS, type Sprite } from '../data/sprites.ts'
 import type { ThemeName } from '../types.ts'
+import { paintCountryHighlight } from '../earth/countryHighlight.ts'
 
-export type GeoPoint = { lat: number; lon: number }
+export type GeoPoint = { lat: number; lon: number; countryId: string }
 
 export type Rush = { token: number; tier: number }
 
@@ -28,38 +28,8 @@ const SPIN = [3, 6, 10, 16, 28]
 const RUSH_SECONDS = [0.85, 1.05, 1.2, 1.4, 2.5]
 const ORBIT_ZOOM = 13.4
 
-function latLonVector(lat: number, lon: number, radius = 1) {
-  const theta = ((90 - lat) * Math.PI) / 180
-  const phi = ((lon + 180) * Math.PI) / 180
-  const ring = Math.sin(theta) * radius
-  return new THREE.Vector3(-ring * Math.cos(phi), Math.cos(theta) * radius, ring * Math.sin(phi))
-}
-
 function yawForLon(lon: number) {
   return -Math.PI / 2 - (lon * Math.PI) / 180
-}
-
-function spriteTexture(sprite: Sprite) {
-  const canvas = document.createElement('canvas')
-  const width = sprite.rows[0]?.length ?? 1
-  canvas.width = width
-  canvas.height = sprite.rows.length
-  const ctx = canvas.getContext('2d')
-  if (!ctx) return new THREE.CanvasTexture(canvas)
-  sprite.rows.forEach((row, y) => {
-    for (let x = 0; x < row.length; x += 1) {
-      const color = sprite.palette[row[x]]
-      if (!color || color.startsWith('var(')) continue
-      ctx.fillStyle = color
-      ctx.fillRect(x, y, 1, 1)
-    }
-  })
-  const texture = new THREE.CanvasTexture(canvas)
-  texture.magFilter = THREE.NearestFilter
-  texture.minFilter = THREE.NearestFilter
-  texture.colorSpace = THREE.SRGBColorSpace
-  texture.needsUpdate = true
-  return texture
 }
 
 export function EarthGlobe({
@@ -142,9 +112,19 @@ export function EarthGlobe({
     craftScene.add(craftAmbient, craftSun)
     const fleet = createFleet(craftScene)
 
+    let baseMap = paintEquirectCanvas(propsRef.current.theme)
+    const composite = document.createElement('canvas')
+    composite.width = baseMap.width
+    composite.height = baseMap.height
+    const compositeCtx = composite.getContext('2d')
+    earthTexture.image = baseMap
+
     const paintTheme = (next: ThemeName) => {
-      earthTexture.image = paintEquirectCanvas(next)
-      earthTexture.needsUpdate = true
+      baseMap = paintEquirectCanvas(next)
+      if (earthTexture.image !== composite) {
+        earthTexture.image = baseMap
+        earthTexture.needsUpdate = true
+      }
       const night = next === 'night'
       lights.visible = night
       atmosphereMaterial.color.set(night ? 0x9eb0d4 : 0x9fd4ee)
@@ -159,15 +139,10 @@ export function EarthGlobe({
     applyTheme.current = paintTheme
     paintTheme(propsRef.current.theme)
 
-    const markerMaterial = new THREE.SpriteMaterial({
-      map: spriteTexture(ICONS.logo),
-      transparent: true,
-      depthTest: true,
-    })
-    const markerSprite = new THREE.Sprite(markerMaterial)
-    markerSprite.scale.set(0.07, 0.07, 1)
-    markerSprite.visible = false
-    globe.add(markerSprite)
+    const highlightCanvas = document.createElement('canvas')
+    highlightCanvas.width = baseMap.width
+    highlightCanvas.height = baseMap.height
+    let shownCountry = ''
 
     globe.rotation.y = yawForLon(HOME_LON)
     let targetPitch = 0
@@ -189,15 +164,28 @@ export function EarthGlobe({
     let pinchDistance = 0
     let dragging = false
 
-    const placeMarker = (point: GeoPoint | null, now: number) => {
+    const placeMarker = (point: GeoPoint | null, now: number, animate: boolean) => {
+      if (!compositeCtx) return
       if (!point) {
-        markerSprite.visible = false
+        if (shownCountry) {
+          shownCountry = ''
+          earthTexture.image = baseMap
+          earthTexture.needsUpdate = true
+        }
         return
       }
-      markerSprite.position.copy(latLonVector(point.lat, point.lon, 1.045))
-      const throb = 0.07 + Math.sin(now / 170) * 0.024
-      markerSprite.scale.set(throb, throb, 1)
-      markerSprite.visible = true
+      if (shownCountry !== point.countryId) {
+        paintCountryHighlight(highlightCanvas, point.countryId)
+        shownCountry = point.countryId
+      }
+      const alpha = animate ? 0.72 + Math.sin(now / 170) * 0.24 : 0.9
+      compositeCtx.globalAlpha = 1
+      compositeCtx.drawImage(baseMap, 0, 0)
+      compositeCtx.globalAlpha = alpha
+      compositeCtx.drawImage(highlightCanvas, 0, 0)
+      compositeCtx.globalAlpha = 1
+      if (earthTexture.image !== composite) earthTexture.image = composite
+      earthTexture.needsUpdate = true
     }
 
     const resize = () => {
@@ -273,7 +261,7 @@ export function EarthGlobe({
       const dt = Math.min(0.05, (now - last) / 1000)
       last = now
       const props = propsRef.current
-      placeMarker(props.marker, now)
+      placeMarker(props.marker, now, props.animate)
 
       if (props.rush && props.rush.token !== rushToken && props.rush.token !== finishedToken) {
         rushToken = props.rush.token
@@ -375,7 +363,6 @@ export function EarthGlobe({
       lightsMaterial.dispose()
       fleet.dispose()
       craftRenderer.dispose()
-      markerMaterial.map?.dispose()
       geometry.dispose()
       material.dispose()
       atmosphereMaterial.dispose()

@@ -203,7 +203,7 @@ export function useExpedition(audio: ToneAudio) {
       setExample(null)
       setFeedback(null)
       setRevealReady(false)
-      setMarker({ lat: answer.lat, lon: answer.lon })
+      setMarker({ lat: answer.lat, lon: answer.lon, countryId: answer.countryId })
       setRush({ token: lookToken.current, tier: answer.tier })
       lookToken.current += 1
       setPhase('reveal')
@@ -246,6 +246,7 @@ export function useExpedition(audio: ToneAudio) {
     if (phaseRef.current !== 'reveal' || !revealReady) return
     if (legRef.current >= LEGS_PER_CHAPTER - 1) {
       setRush(null)
+      setMarker(null)
       setPhase('results')
       audioRef.current.complete()
       return
@@ -260,6 +261,7 @@ export function useExpedition(audio: ToneAudio) {
     setExample(null)
     setScopeOpen(false)
     setRush(null)
+    setMarker(null)
     setRevealReady(true)
     setPhase('countdown')
   }, [revealReady])
