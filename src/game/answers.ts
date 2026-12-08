@@ -10,6 +10,10 @@ export type TableMatch =
   | { ok: true; id: string; corrected: boolean }
   | { ok: false; reason: 'empty' | 'unknown' | 'ambiguous' }
 
+const WORD_ABBREVIATIONS: Record<string, string> = {
+  st: 'saint',
+}
+
 export function normalizeAnswer(value: string) {
   const flat = value
     .normalize('NFD')
@@ -20,6 +24,13 @@ export function normalizeAnswer(value: string) {
     .trim()
     .replace(/\s+/g, ' ')
   return flat.replace(/^the /, '')
+}
+
+function expandAbbreviations(value: string) {
+  return value
+    .split(' ')
+    .map((word) => WORD_ABBREVIATIONS[word] ?? word)
+    .join(' ')
 }
 
 const AMBIGUOUS = new Set<string>(['congo', 'korea'])
@@ -60,7 +71,9 @@ function damerau(left: string, right: string) {
 }
 
 export function matchTable(raw: string, entries: readonly TableEntry[]): TableMatch {
-  const key = normalizeAnswer(raw)
+  const typed = normalizeAnswer(raw)
+  const key = expandAbbreviations(typed)
+  const abbreviated = key !== typed
   if (!key) return { ok: false, reason: 'empty' }
   if (AMBIGUOUS.has(key)) return { ok: false, reason: 'ambiguous' }
 
@@ -71,7 +84,7 @@ export function matchTable(raw: string, entries: readonly TableEntry[]): TableMa
     }
   }
   if (exactIds.size > 1) return { ok: false, reason: 'ambiguous' }
-  if (exactIds.size === 1) return { ok: true, id: [...exactIds][0], corrected: false }
+  if (exactIds.size === 1) return { ok: true, id: [...exactIds][0], corrected: abbreviated }
   if (key.length < 6) return { ok: false, reason: 'unknown' }
 
   let winner: string | null = null

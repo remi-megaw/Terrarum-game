@@ -46,6 +46,18 @@ describe('answer matching', () => {
     expect(matchTable('DR Congo', COUNTRY_TABLE)).toMatchObject({ ok: true, id: 'COD', corrected: false })
   })
 
+  it('expands st to saint and marks the answer corrected', () => {
+    expect(matchTable('st lucia', COUNTRY_TABLE)).toMatchObject({ ok: true, id: 'LCA', corrected: true })
+    expect(matchTable('St. Lucia', COUNTRY_TABLE)).toMatchObject({ ok: true, id: 'LCA', corrected: true })
+    expect(matchTable('Saint Lucia', COUNTRY_TABLE)).toMatchObject({ ok: true, id: 'LCA', corrected: false })
+    expect(matchTable('st kitts and nevis', COUNTRY_TABLE)).toMatchObject({ ok: true, id: 'KNA', corrected: true })
+    expect(matchTable('st vincent and the grenadines', COUNTRY_TABLE)).toMatchObject({
+      ok: true,
+      id: 'VCT',
+      corrected: true,
+    })
+  })
+
   it('accepts one clear slip on a long name and leaves short names exact', () => {
     expect(matchTable('Frnace', COUNTRY_TABLE)).toMatchObject({ ok: true, id: 'FRA', corrected: true })
     expect(matchTable('Germny', COUNTRY_TABLE)).toMatchObject({ ok: true, id: 'DEU', corrected: true })
@@ -115,7 +127,19 @@ describe('expeditions', () => {
           expect(central?.tier).toBeGreaterThanOrEqual(3)
         }
       }
+      const terrarumIds = chapter.legs.flatMap((leg) =>
+        leg.answers.filter((answer) => answer.tier === 4).map((answer) => answer.countryId),
+      )
+      expect(new Set(terrarumIds).size).toBe(terrarumIds.length)
     }
+  })
+
+  it('counts The Gambia as a two-word country', () => {
+    const leg = CHAPTERS.flatMap((chapter) => chapter.legs).find((item) => item.id === 'two-words')
+    const gambia = leg?.answers.find((answer) => answer.id === 'GMB')
+    expect(gambia?.label).toBe('The Gambia')
+    expect(matchTable('The Gambia', leg?.answers ?? [])).toEqual({ ok: true, id: 'GMB', corrected: false })
+    expect(matchTable('Gambia', leg?.answers ?? []).ok).toBe(true)
   })
 
   it('keeps the same seven prompts until midnight Eastern', () => {

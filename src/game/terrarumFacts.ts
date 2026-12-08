@@ -20,6 +20,7 @@ export const TERRARUM_FACTS: Record<string, string> = {
   KNA: 'In 1998 Nevis voted on leaving Saint Kitts, and the referendum fell short of the two-thirds required.',
   LIE: 'Liechtenstein was the last country in Europe to grant women the vote, in a 1984 referendum.',
   LUX: 'The 1867 Treaty of London forced Luxembourg to tear down its fortress and stay neutral.',
+  MHL: 'The Marshall Islands became independent in 1986. From 1946 to 1958 the United States tested nuclear weapons at Bikini and Enewetak.',
   MCO: 'Tradition says François Grimaldi seized Monaco’s fortress in 1297 dressed as a monk. His family still rules.',
   MMR: 'In 1989 the military renamed Burma to Myanmar. The army has held power for most of the years since 1962.',
   MKD: 'In 2018 North Macedonia took that name in the Prespa agreement, settling a long dispute with Greece.',

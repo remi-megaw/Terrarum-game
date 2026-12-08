@@ -178,7 +178,10 @@ function populationFact(country: Country) {
 }
 
 function displayName(country: Country) {
-  return country.id === 'COG' ? 'Republic of the Congo' : country.name
+  if (country.id === 'GMB') return 'The Gambia'
+  if (country.id === 'BHS') return 'The Bahamas'
+  if (country.id === 'COG') return 'Republic of the Congo'
+  return country.name
 }
 
 function terrarumNote(country: Country, kind: Recipe['kind']) {
@@ -437,10 +440,10 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
         id: 'two-words',
         prompt: 'Name a country that contains two words.',
         clue: 'The English name has two words.',
-        scope: 'A hyphen counts as a word break. "And" counts as its own word, so three-word names do not.',
+        scope: 'A hyphen counts as a word break. A leading "The" counts, so The Gambia and The Bahamas count. Three-word names do not.',
         kind: 'country',
-        pick: (country) => wordsOf(country.name).length === 2,
-        fact: (country) => `${country.name} is a two-word country name.`,
+        pick: (country) => wordsOf(displayName(country)).length === 2,
+        fact: (country) => `${displayName(country)} is a two-word country name.`,
       },
       {
         id: 'flag-two-colors',
@@ -704,11 +707,58 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
   },
 ]
 
+function withTier(answer: TableAnswer, tier: 0 | 1 | 2 | 3 | 4): TableAnswer {
+  const rarity = rarityByIndex(tier)
+  const country = COUNTRIES.find((item) => item.id === answer.countryId)
+  return {
+    ...answer,
+    tier,
+    points: rarity.points,
+    rarityName: rarity.name,
+    note: tier === 4 && country ? terrarumNote(country, 'country') : '',
+  }
+}
+
+function diversifyTerrarum(legs: readonly LegPrompt[]) {
+  const claimed = new Set<string>()
+  return legs.map((leg) => {
+    const hardestFirst = [...leg.answers].sort((a, b) => {
+      const left = COUNTRIES.find((country) => country.id === a.countryId)
+      const right = COUNTRIES.find((country) => country.id === b.countryId)
+      return (right && left ? recallDifficulty(right) - recallDifficulty(left) : 0) || a.label.localeCompare(b.label)
+    })
+    const slotCount = hardestFirst.filter((answer) => answer.tier === 4).length
+    const chosen: TableAnswer[] = []
+    for (const answer of hardestFirst) {
+      if (chosen.length >= slotCount) break
+      if (claimed.has(answer.countryId)) continue
+      chosen.push(answer)
+    }
+    for (const answer of chosen) claimed.add(answer.countryId)
+    const chosenIds = new Set(chosen.map((answer) => answer.countryId))
+    const displaced = hardestFirst.filter((answer) => answer.tier === 4 && !chosenIds.has(answer.countryId))
+    const replacements = chosen.filter((answer) => answer.tier !== 4)
+    const tierById = new Map<string, 0 | 1 | 2 | 3 | 4>()
+    for (let index = 0; index < replacements.length; index += 1) {
+      tierById.set(displaced[index].countryId, replacements[index].tier)
+      tierById.set(replacements[index].countryId, 4)
+    }
+    if (tierById.size === 0) return leg
+    return {
+      ...leg,
+      answers: leg.answers.map((answer) => {
+        const tier = tierById.get(answer.countryId)
+        return tier == null ? answer : withTier(answer, tier)
+      }),
+    }
+  })
+}
+
 export const CHAPTERS: readonly Chapter[] = CHAPTER_RECIPES.map((chapter, index) => ({
   id: `chapter-${index + 1}`,
   number: index + 1,
   title: chapter.title,
-  legs: chapter.legs.map(buildLeg),
+  legs: diversifyTerrarum(chapter.legs.map(buildLeg)),
 }))
 
 export function chapterById(id: string) {
