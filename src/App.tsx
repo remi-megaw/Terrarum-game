@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import { createToneAudio } from './audio/tones.ts'
 import { AnswerField } from './components/AnswerField.tsx'
 import { CountdownBar } from './components/CountdownBar.tsx'
@@ -106,6 +107,7 @@ export default function App() {
           achievements={game.achievements}
           onClose={closePassport}
         />
+        <Analytics />
       </>
     )
   }
@@ -255,6 +257,7 @@ export default function App() {
 
         {entered && game.phase !== 'results' ? <RarityScale /> : null}
       </div>
+      <Analytics />
     </>
   )
 }
