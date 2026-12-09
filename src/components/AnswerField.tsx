@@ -18,6 +18,7 @@ export function AnswerField({
   onSubmit,
 }: AnswerFieldProps) {
   const inputRef = useRef<HTMLInputElement>(null)
+  const openedAt = useRef(shakeKey)
   const [value, setValue] = useState('')
   const [invalid, setInvalid] = useState(false)
   const [shake, setShake] = useState(false)
@@ -29,7 +30,8 @@ export function AnswerField({
   }, [shake])
 
   useEffect(() => {
-    if (shakeKey === 0) return
+    if (shakeKey === openedAt.current) return
+    openedAt.current = shakeKey
     setInvalid(true)
     setShake(false)
     inputRef.current?.focus()

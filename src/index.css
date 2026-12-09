@@ -679,6 +679,45 @@ body[data-motion='off'] .cloud {
   gap: clamp(8px, 1.6vh, 16px);
 }
 
+.shell[data-screen='play'] .stage {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  align-items: stretch;
+  overflow: auto;
+}
+
+.shell[data-screen='play'] .earth-slot {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  width: min(520px, 100%);
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  aspect-ratio: auto;
+  align-self: stretch;
+  overflow: hidden;
+}
+
+.earth-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.shell[data-screen='play'] .earth-frame {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: auto;
+}
+
+.shell[data-screen='play'] .play-column {
+  padding-bottom: 4px;
+}
+
 .progress {
   display: flex;
   flex-direction: column;
@@ -1366,8 +1405,18 @@ body[data-theme='night'] .passport-list li[data-earned='yes'] {
   }
 
   .earth-slot,
-  .shell[data-screen='start'] .earth-slot {
+  .shell[data-screen='start'] .earth-slot,
+  .shell[data-screen='play'] .earth-slot {
+    display: block;
     width: min(72vw, 38dvh, 280px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .shell[data-screen='play'] .earth-frame {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
   }
 }
 

@@ -383,23 +383,25 @@ export function EarthGlobe({
 
   return (
     <div className="earth-slot">
-      <div className="earth">
-        <canvas ref={canvasRef} aria-label="Rotating pixel Earth. Drag to turn, scroll or pinch to zoom." />
-      </div>
-      <canvas ref={craftRef} className="craft-layer" aria-hidden="true" />
-      {showControls ? (
-        <div className="earth-controls">
-          <button type="button" className="pixel-button earth-button" data-earth="in" aria-label="Zoom in" disabled={locked}>
-            +
-          </button>
-          <button type="button" className="pixel-button earth-button" data-earth="out" aria-label="Zoom out" disabled={locked}>
-            -
-          </button>
-          <button type="button" className="pixel-button earth-button" data-earth="reset" aria-label="Reset view" disabled={locked}>
-            O
-          </button>
+      <div className="earth-frame">
+        <div className="earth">
+          <canvas ref={canvasRef} aria-label="Rotating pixel Earth. Drag to turn, scroll or pinch to zoom." />
         </div>
-      ) : null}
+        <canvas ref={craftRef} className="craft-layer" aria-hidden="true" />
+        {showControls ? (
+          <div className="earth-controls">
+            <button type="button" className="pixel-button earth-button" data-earth="in" aria-label="Zoom in" disabled={locked}>
+              +
+            </button>
+            <button type="button" className="pixel-button earth-button" data-earth="out" aria-label="Zoom out" disabled={locked}>
+              -
+            </button>
+            <button type="button" className="pixel-button earth-button" data-earth="reset" aria-label="Reset view" disabled={locked}>
+              O
+            </button>
+          </div>
+        ) : null}
+      </div>
     </div>
   )
 }
