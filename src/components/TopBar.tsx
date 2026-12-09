@@ -16,6 +16,7 @@ type TopBarProps = {
   onToggleTheme: () => void
   onVolume: (volume: number) => void
   onOpenPassport: () => void
+  onHome: () => void
 }
 
 export function TopBar({
@@ -30,6 +31,7 @@ export function TopBar({
   onToggleTheme,
   onVolume,
   onOpenPassport,
+  onHome,
 }: TopBarProps) {
   const compact = useMedia(COMPACT_QUERY)
   const menuId = useId()
@@ -55,10 +57,12 @@ export function TopBar({
   return (
     <header className="topbar">
       <div className="panel brand-panel">
-        <div className="logo-lockup">
-          <PixelSprite sprite={ICONS.logo} scale={compact ? 3 : 4} className="logo-mark" />
-          <h1 className="logo">TERRARUM</h1>
-        </div>
+        <h1>
+          <button type="button" className="logo-home" onClick={onHome}>
+            <PixelSprite sprite={ICONS.logo} scale={compact ? 3 : 4} className="logo-mark" />
+            <span className="logo">TERRARUM</span>
+          </button>
+        </h1>
         <p className="slogan">Think rarer. Travel farther.</p>
       </div>
 

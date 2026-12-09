@@ -188,19 +188,26 @@ export function EarthGlobe({
       earthTexture.needsUpdate = true
     }
 
+    let appliedWidth = 0
+    let appliedHeight = 0
     const resize = () => {
-      const width = canvas.clientWidth || 300
-      const height = canvas.clientHeight || 300
+      const width = Math.round(canvas.clientWidth || 300)
+      const height = Math.round(canvas.clientHeight || 300)
+      if (width === appliedWidth && height === appliedHeight) return
+      appliedWidth = width
+      appliedHeight = height
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
       renderer.setSize(width, height, false)
       camera.aspect = width / Math.max(1, height)
       camera.updateProjectionMatrix()
-      const craftWidth = craftCanvas.clientWidth || width
-      const craftHeight = craftCanvas.clientHeight || height
+      const craftWidth = Math.round(craftCanvas.clientWidth || width)
+      const craftHeight = Math.round(craftCanvas.clientHeight || height)
       craftRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
       craftRenderer.setSize(craftWidth, craftHeight, false)
       craftCamera.aspect = craftWidth / Math.max(1, craftHeight)
       craftCamera.updateProjectionMatrix()
+      renderer.render(scene, camera)
+      craftRenderer.render(craftScene, craftCamera)
     }
     resize()
     const observer = new ResizeObserver(resize)

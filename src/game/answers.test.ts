@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { COUNTRIES, COUNTRY_COUNT } from '../data/countries.ts'
 import { countryEntries, matchTable, normalizeAnswer } from './answers.ts'
-import { CHAPTERS, dailyChapter, isUnlocked, unlockedChapterCount } from './expeditions.ts'
+import { archiveCalendar, CHAPTERS, dailyChapter, isUnlocked, previousDays, unlockedChapterCount } from './expeditions.ts'
 import { PERFECT_CHAPTER, RARITY_LEVELS, distanceKilometers } from './scoring.ts'
 
 const COUNTRY_TABLE = countryEntries()
@@ -164,6 +164,29 @@ describe('expeditions', () => {
     expect(midnight.id).toBe(afternoon.id)
     expect(midnight.id).not.toBe(lateEvening.id)
     expect(lateEvening.legs).toHaveLength(7)
+  })
+
+  it('builds a month calendar with playable days through today', () => {
+    const [month] = archiveCalendar('2026-12-09')
+    expect(month.label).toBe('December 2026')
+    expect(month.cells.slice(0, 2)).toEqual([null, null])
+    const byDate = new Map(month.cells.filter((cell) => cell).map((cell) => [cell!.date, cell!]))
+    expect(byDate.get('2026-12-01')?.state).toBe('before')
+    expect(byDate.get('2026-12-05')).toMatchObject({ state: 'open', chapterId: 'chapter-1' })
+    expect(byDate.get('2026-12-08')).toMatchObject({ state: 'open', chapterId: 'chapter-4' })
+    expect(byDate.get('2026-12-09')?.state).toBe('today')
+    expect(byDate.get('2026-12-10')?.state).toBe('ahead')
+    expect(byDate.get('2026-12-10')?.chapterId).toBeNull()
+  })
+
+  it('lists earlier days and leaves today out of the archive', () => {
+    expect(previousDays('2026-12-05')).toEqual([])
+    expect(previousDays('2026-12-09').map((day) => [day.date, day.chapterId, day.title])).toEqual([
+      ['2026-12-08', 'chapter-4', 'Scale'],
+      ['2026-12-07', 'chapter-3', 'Farther out'],
+      ['2026-12-06', 'chapter-2', 'Close reading'],
+      ['2026-12-05', 'chapter-1', 'Island roads'],
+    ])
   })
 
   it('keeps the first expedition open on the first unlock day and locks the rest', () => {

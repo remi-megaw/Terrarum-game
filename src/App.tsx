@@ -9,7 +9,7 @@ import { QuestionPrompt } from './components/QuestionPrompt.tsx'
 import { RarityScale } from './components/RarityScale.tsx'
 import { SkyBackground } from './components/SkyBackground.tsx'
 import { TopBar } from './components/TopBar.tsx'
-import { CHAPTERS, dailyChapter, unlockedChapterCount } from './game/expeditions.ts'
+import { archiveCalendar, CHAPTERS, dailyChapter, easternDate, unlockedChapterCount, type CalendarDay } from './game/expeditions.ts'
 import { RARITY_LEVELS, PERFECT_CHAPTER, distanceKilometers, voyageStanding } from './game/scoring.ts'
 import { loadSave, writeSave } from './game/storage.ts'
 import { useExpedition, type Award } from './game/useExpedition.ts'
@@ -25,6 +25,8 @@ export default function App() {
   const [musicVolume, setMusicVolume] = useState(stored.current.musicVolume)
   const [passportOpen, setPassportOpen] = useState(false)
   const [entered, setEntered] = useState(false)
+  const [archiveOpen, setArchiveOpen] = useState(false)
+  const [journeyDate, setJourneyDate] = useState<string | null>(null)
   const [theme, setTheme] = useState<ThemeName>(() => (localStorage.getItem('terrarum-theme') === 'night' ? 'night' : 'day'))
   const motionOn = !usePrefersReducedMotion()
   const game = useExpedition(audio.current)
@@ -71,14 +73,25 @@ export default function App() {
   }, [])
 
   const playing = entered && (game.phase === 'countdown' || game.phase === 'question' || game.phase === 'reveal')
-  const begin = () => {
+  const begin = (chapterId = dailyChapter().id, date: string | null = null) => {
     audio.current.unlock()
     audio.current.depart()
     audio.current.startMusic()
     audio.current.settle()
+    setArchiveOpen(false)
+    setJourneyDate(date)
     setEntered(true)
-    game.setOut(dailyChapter().id)
+    game.setOut(chapterId, date)
   }
+  const goHome = () => {
+    setArchiveOpen(false)
+    setJourneyDate(null)
+    setPassportOpen(false)
+    setEntered(false)
+    game.backToCamp()
+  }
+  const today = easternDate()
+  const months = archiveCalendar(today)
   const openCount = unlockedChapterCount(game.today)
   const picked = CHAPTERS.find((chapter) => chapter.id === game.pickedId) ?? CHAPTERS[openCount - 1]
   const score = game.score
@@ -131,6 +144,7 @@ export default function App() {
           }}
           onToggleTheme={() => setTheme((current) => (current === 'day' ? 'night' : 'day'))}
           onOpenPassport={() => setPassportOpen(true)}
+          onHome={goHome}
         />
 
         <main className="stage">
@@ -155,14 +169,32 @@ export default function App() {
           />
           <div className="play-column">
             {!entered ? (
-              <div className="journey journey-start">
-                <button type="button" className="pixel-button begin" data-sound="own" onClick={begin}>
-                  BEGIN JOURNEY
-                </button>
-                <button type="button" className="pixel-button passport-launch" onClick={() => setPassportOpen(true)}>
-                  PASSPORT
-                </button>
-              </div>
+              <>
+                <div className="journey journey-start">
+                  <button type="button" className="pixel-button begin" data-sound="own" onClick={() => begin()}>
+                    BEGIN JOURNEY
+                  </button>
+                  <button type="button" className="pixel-button passport-launch" onClick={() => setPassportOpen(true)}>
+                    PASSPORT
+                  </button>
+                  <button
+                    type="button"
+                    className="pixel-button archive-launch"
+                    aria-pressed={archiveOpen}
+                    onClick={() => setArchiveOpen((open) => !open)}
+                  >
+                    ARCHIVE
+                  </button>
+                </div>
+                {archiveOpen ? (
+                  <ArchiveCalendar
+                    months={months}
+                    completed={game.completedDays}
+                    onPlay={(day) => begin(day.chapterId ?? dailyChapter().id, day.date === today ? null : day.date)}
+                    onClose={() => setArchiveOpen(false)}
+                  />
+                ) : null}
+              </>
             ) : null}
             {entered ? (
             <div className="journey journey-play">
@@ -204,12 +236,16 @@ export default function App() {
                 score={game.score}
                 results={game.results}
                 legs={game.chapter.legs}
-                onAgain={() => game.setOut(dailyChapter().id)}
+                heading={journeyDate ? formatJourneyDate(journeyDate) : "Today's Journey"}
+                archiveOpen={archiveOpen}
+                months={months}
+                completed={game.completedDays}
+                onAgain={() => game.setOut(game.chapter.id, journeyDate)}
                 onPassport={() => setPassportOpen(true)}
-                onHome={() => {
-                  setEntered(false)
-                  game.backToCamp()
-                }}
+                onArchive={() => setArchiveOpen(true)}
+                onPlayArchive={(day) => begin(day.chapterId ?? dailyChapter().id, day.date === today ? null : day.date)}
+                onCloseArchive={() => setArchiveOpen(false)}
+                onHome={goHome}
               />
             ) : null}
             </div>
@@ -329,25 +365,119 @@ function FlightTable({
   )
 }
 
+function formatJourneyDate(iso: string) {
+  const [year, month, day] = iso.split('-').map(Number)
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(Date.UTC(year, month - 1, day)))
+}
+
+function ArchiveCalendar({
+  months,
+  completed,
+  onPlay,
+  onClose,
+}: {
+  months: ReturnType<typeof archiveCalendar>
+  completed: readonly string[]
+  onPlay: (day: CalendarDay) => void
+  onClose: () => void
+}) {
+  const done = new Set(completed)
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
+
+  return (
+    <div className="archive-calendar">
+      {months.map((month) => (
+        <section key={month.id}>
+          <h2>{month.label}</h2>
+          <div className="cal-weekdays" aria-hidden="true">
+            {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((name) => (
+              <span key={name}>{name}</span>
+            ))}
+          </div>
+          <div className="cal-grid">
+            {month.cells.map((cell, index) => {
+              if (!cell || !cell.chapterId) {
+                return (
+                  <span key={cell?.date ?? `blank-${index}`} className="cal-day" data-state={cell ? cell.state : 'blank'}>
+                    {cell?.day ?? ''}
+                  </span>
+                )
+              }
+              const finished = done.has(cell.date)
+              return (
+                <button
+                  key={cell.date}
+                  type="button"
+                  className="cal-day"
+                  data-state={cell.state}
+                  data-done={finished ? 'yes' : 'no'}
+                  aria-label={`${formatJourneyDate(cell.date)}, ${finished ? 'finished' : 'not finished'}`}
+                  onClick={() => onPlay(cell)}
+                >
+                  <span>{cell.day}</span>
+                  <span className="cal-mark">{finished ? '✓' : ''}</span>
+                </button>
+              )
+            })}
+          </div>
+        </section>
+      ))}
+      <p className="cal-legend">
+        <span data-done="yes">Finished</span>
+        <span data-done="no">Not finished</span>
+      </p>
+      <div className="row-actions">
+        <button type="button" className="pixel-button" onClick={onClose}>
+          BACK
+        </button>
+      </div>
+    </div>
+  )
+}
+
 function Results({
   score,
   results,
   legs,
+  heading,
+  archiveOpen,
+  months,
+  completed,
   onAgain,
   onPassport,
+  onArchive,
+  onPlayArchive,
+  onCloseArchive,
   onHome,
 }: {
   score: number
   results: ReturnType<typeof useExpedition>['results']
   legs: ReturnType<typeof useExpedition>['chapter']['legs']
+  heading: string
+  archiveOpen: boolean
+  months: ReturnType<typeof archiveCalendar>
+  completed: readonly string[]
   onAgain: () => void
   onPassport: () => void
+  onArchive: () => void
+  onPlayArchive: (day: CalendarDay) => void
+  onCloseArchive: () => void
   onHome: () => void
 }) {
   return (
     <>
       <p className="question-panel">
-        Today&apos;s Journey
+        {heading}
         <br />
         Score {score}/{PERFECT_CHAPTER}
         <br />
@@ -378,17 +508,29 @@ function Results({
           )
         })}
       </ul>
-      <div className="row-actions journey-end">
-        <button type="button" className="pixel-button" onClick={onHome}>
-          RETURN TO ORBIT
-        </button>
-        <button type="button" className="pixel-button" onClick={onAgain}>
-          PLAY JOURNEY AGAIN
-        </button>
-        <button type="button" className="pixel-button" onClick={onPassport}>
-          PASSPORT
-        </button>
-      </div>
+      {archiveOpen ? (
+        <ArchiveCalendar
+          months={months}
+          completed={completed}
+          onPlay={onPlayArchive}
+          onClose={onCloseArchive}
+        />
+      ) : (
+        <div className="row-actions journey-end">
+          <button type="button" className="pixel-button" onClick={onHome}>
+            RETURN TO ORBIT
+          </button>
+          <button type="button" className="pixel-button" onClick={onAgain}>
+            PLAY JOURNEY AGAIN
+          </button>
+          <button type="button" className="pixel-button" onClick={onArchive}>
+            ARCHIVE
+          </button>
+          <button type="button" className="pixel-button" onClick={onPassport}>
+            PASSPORT
+          </button>
+        </div>
+      )}
     </>
   )
 }

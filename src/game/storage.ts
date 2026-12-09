@@ -33,6 +33,7 @@ export type SaveData = {
   discovered: string[]
   achievements: string[]
   chapters: Record<string, ChapterScore>
+  completedDays: string[]
   run: RunSave | null
 }
 
@@ -51,6 +52,7 @@ function empty(): SaveData {
     discovered: [],
     achievements: [],
     chapters: {},
+    completedDays: [],
     run: null,
   }
 }
@@ -68,6 +70,7 @@ export function loadSave(): SaveData {
         musicVolume: musicLevel(parsed.musicVolume),
         achievements: parsed.achievements ?? [],
         chapters: parsed.chapters ?? {},
+        completedDays: parsed.completedDays ?? [],
         run: parsed.run ?? null,
       }
       return memory

@@ -806,3 +806,82 @@ export function unlockedChapterCount(today = utcDate()) {
 export function isUnlocked(chapter: Chapter, today = utcDate()) {
   return chapter.number <= unlockedChapterCount(today)
 }
+
+export type ArchiveDay = {
+  date: string
+  chapterId: string
+  title: string
+}
+
+export type CalendarDay = {
+  date: string
+  day: number
+  chapterId: string | null
+  state: 'before' | 'open' | 'today' | 'ahead'
+}
+
+export type CalendarMonth = {
+  id: string
+  label: string
+  cells: (CalendarDay | null)[]
+}
+
+export function archiveCalendar(today = easternDate()): readonly CalendarMonth[] {
+  const startMonth = FIRST_UNLOCK.slice(0, 7)
+  const endMonth = today < FIRST_UNLOCK ? startMonth : today.slice(0, 7)
+  const months: CalendarMonth[] = []
+  let year = Number(startMonth.slice(0, 4))
+  let month = Number(startMonth.slice(5, 7))
+  const endKey = endMonth
+  while (`${year}-${String(month).padStart(2, '0')}` <= endKey) {
+    months.push(calendarMonth(year, month, today))
+    month += 1
+    if (month === 13) {
+      month = 1
+      year += 1
+    }
+  }
+  return months
+}
+
+function calendarMonth(year: number, month: number, today: string): CalendarMonth {
+  const key = `${year}-${String(month).padStart(2, '0')}`
+  const first = `${key}-01`
+  const count = new Date(Date.UTC(year, month, 0)).getUTCDate()
+  const lead = new Date(`${first}T00:00:00Z`).getUTCDay()
+  const cells: (CalendarDay | null)[] = Array.from({ length: lead }, () => null)
+  for (let day = 1; day <= count; day += 1) {
+    const date = `${key}-${String(day).padStart(2, '0')}`
+    const elapsed = dayNumber(date) - dayNumber(FIRST_UNLOCK)
+    const state = date > today ? 'ahead' : date === today ? 'today' : elapsed < 0 ? 'before' : 'open'
+    cells.push({
+      date,
+      day,
+      chapterId: elapsed >= 0 && date <= today ? CHAPTERS[elapsed % CHAPTERS.length].id : null,
+      state,
+    })
+  }
+  while (cells.length % 7 !== 0) cells.push(null)
+  return {
+    id: key,
+    label: new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+      new Date(`${first}T00:00:00Z`),
+    ),
+    cells,
+  }
+}
+
+export function previousDays(today = easternDate()): readonly ArchiveDay[] {
+  const elapsed = dayNumber(today) - dayNumber(FIRST_UNLOCK)
+  if (elapsed <= 0) return []
+  const days: ArchiveDay[] = []
+  for (let index = elapsed - 1; index >= 0; index -= 1) {
+    const chapter = CHAPTERS[index % CHAPTERS.length]
+    days.push({
+      date: chapterUnlockDate(index),
+      chapterId: chapter.id,
+      title: chapter.title,
+    })
+  }
+  return days
+}

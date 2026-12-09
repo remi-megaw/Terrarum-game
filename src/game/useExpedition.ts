@@ -9,6 +9,7 @@ import {
   DEPARTURE_SECONDS,
   LEG_SECONDS,
   LEGS_PER_CHAPTER,
+  easternDate,
   utcDate,
 } from './expeditions.ts'
 import { rarityByIndex } from './scoring.ts'
@@ -72,6 +73,8 @@ export function useExpedition(audio: ToneAudio) {
   const [discovered, setDiscovered] = useState<string[]>(saveRef.current.discovered)
   const [scores] = useState<Record<string, ChapterScore>>({})
   const [pickedId, setPickedId] = useState(CHAPTERS[0].id)
+  const [completedDays, setCompletedDays] = useState<string[]>(saveRef.current.completedDays ?? [])
+  const journeyDateRef = useRef<string | null>(null)
 
   const phaseRef = useRef(phase)
   phaseRef.current = phase
@@ -220,7 +223,8 @@ export function useExpedition(audio: ToneAudio) {
     setRevealReady(true)
   }, [])
 
-  const setOut = useCallback((id: string) => {
+  const setOut = useCallback((id: string, date?: string | null) => {
+    journeyDateRef.current = date ?? null
     const next = chapterById(id)
     busy.current = false
     expiredId.current = ''
@@ -245,6 +249,15 @@ export function useExpedition(audio: ToneAudio) {
   const pressOn = useCallback(() => {
     if (phaseRef.current !== 'reveal' || !revealReady) return
     if (legRef.current >= LEGS_PER_CHAPTER - 1) {
+      const date = journeyDateRef.current ?? easternDate()
+      setCompletedDays((current) => {
+        if (current.includes(date)) return current
+        const next = [...current, date]
+        persist((save) => {
+          save.completedDays = next
+        })
+        return next
+      })
       setRush(null)
       setMarker(null)
       setPhase('results')
@@ -264,7 +277,7 @@ export function useExpedition(audio: ToneAudio) {
     setMarker(null)
     setRevealReady(true)
     setPhase('countdown')
-  }, [revealReady])
+  }, [persist, revealReady])
 
   const backToCamp = useCallback(() => {
     setPhase('camp')
@@ -308,6 +321,7 @@ export function useExpedition(audio: ToneAudio) {
     today,
     pickedId,
     setPickedId,
+    completedDays,
     submit,
     onRushDone,
     setOut,
