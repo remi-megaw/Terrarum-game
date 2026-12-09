@@ -134,6 +134,19 @@ describe('expeditions', () => {
     }
   })
 
+  it('mentions territories in prompt hints and does not name a country', () => {
+    for (const chapter of CHAPTERS) {
+      for (const leg of chapter.legs) {
+        if (!leg.aside) continue
+        expect(leg.aside).toBe('Territories do not count.')
+        expect(leg.aside).not.toMatch(/Timor-Leste|Belize|Madagascar|Gambia|Bahamas/)
+      }
+    }
+    const southeast = CHAPTERS.flatMap((chapter) => chapter.legs).find((leg) => leg.id === 'southeast-asia')
+    expect(southeast?.aside).toBe('Territories do not count.')
+    expect(southeast?.scope).not.toContain('Timor-Leste')
+  })
+
   it('counts The Gambia as a two-word country', () => {
     const leg = CHAPTERS.flatMap((chapter) => chapter.legs).find((item) => item.id === 'two-words')
     const gambia = leg?.answers.find((answer) => answer.id === 'GMB')

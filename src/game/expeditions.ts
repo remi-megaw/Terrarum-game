@@ -160,10 +160,15 @@ function capitalOf(country: Country) {
 
 function territoryAside(prompt: string) {
   const text = prompt.toLowerCase()
-  if (text.includes('caribbean')) return 'Island states only. Belize, Guyana, and Suriname are not in this set.'
-  if (text.includes('southeast asia')) return 'Timor-Leste counts. Territories do not.'
-  if (text.includes('mainland africa')) return 'Island countries such as Madagascar do not count.'
-  if (text.includes('oceania') || text.includes('south america')) return 'Territories do not count.'
+  if (
+    text.includes('caribbean') ||
+    text.includes('southeast asia') ||
+    text.includes('oceania') ||
+    text.includes('south america') ||
+    text.includes('mediterranean')
+  ) {
+    return 'Territories do not count.'
+  }
   return undefined
 }
 
@@ -254,7 +259,7 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
         id: 'island',
         prompt: 'Name an island country.',
         clue: 'The whole country sits on islands.',
-        scope: 'Australia is left out, because it is a continental country. Territories are not separate answers.',
+        scope: 'The whole country sits on islands. Territories are not separate answers.',
         kind: 'country',
         pick: (country) => ISLAND.has(country.id),
         fact: (country) => `${country.name} is an island country.`,
@@ -408,7 +413,7 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
         id: 'mainland-africa',
         prompt: 'Name a country in mainland Africa.',
         clue: 'On the African continent, not an island state.',
-        scope: 'African countries except Cape Verde, Comoros, Madagascar, Mauritius, São Tomé and Príncipe, and Seychelles.',
+        scope: 'Countries on the African continent. Island states are separate from this set.',
         kind: 'country',
         pick: (country) => country.continent === 'Africa' && !AFRICAN_ISLANDS.has(country.id),
         fact: (country) => `${country.name} is a country on the African mainland.`,
@@ -440,7 +445,7 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
         id: 'two-words',
         prompt: 'Name a country that contains two words.',
         clue: 'The English name has two words.',
-        scope: 'A hyphen counts as a word break. A leading "The" counts, so The Gambia and The Bahamas count. Three-word names do not.',
+        scope: 'A hyphen counts as a word break. A leading "The" counts as a word. Three-word names do not.',
         kind: 'country',
         pick: (country) => wordsOf(displayName(country)).length === 2,
         fact: (country) => `${displayName(country)} is a two-word country name.`,
@@ -526,7 +531,7 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
         id: 'southeast-asia',
         prompt: 'Name a country in Southeast Asia.',
         clue: 'The region, not all of Asia.',
-        scope: 'The sovereign states of Southeast Asia, including Timor-Leste.',
+        scope: 'The sovereign states of Southeast Asia. Territories are not separate answers.',
         kind: 'country',
         pick: (country) => SOUTHEAST_ASIA.has(country.id),
         fact: (country) => `${country.name} is a country in Southeast Asia.`,
