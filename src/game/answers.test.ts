@@ -93,15 +93,14 @@ describe('expeditions', () => {
           const country = COUNTRIES.find((item) => item.id === answer.countryId)
           expect(country).toBeTruthy()
           if (!country) continue
-          const samePlace = country.capital != null && country.capital.toLowerCase() === country.name.toLowerCase()
-          const capitalPrompt =
-            leg.prompt.toLowerCase().includes('capital') && !leg.prompt.toLowerCase().startsWith('name a country')
-          if (capitalPrompt && !samePlace) {
-            expect(answer.note).toContain(country.id === 'COG' ? 'Republic of the Congo' : country.name)
+          const aboutCapital = leg.prompt.toLowerCase().includes('capital')
+          if (aboutCapital && country.capital) {
+            expect(answer.note).toContain(country.capital)
+            expect(answer.note.toLowerCase()).toContain('capital')
           } else {
             expect(answer.note.toLowerCase()).not.toContain('capital of')
-            expect(answer.note.length).toBeGreaterThan(30)
           }
+          expect(answer.note.length).toBeGreaterThan(30)
         }
         for (const answer of leg.answers) {
           expect(answer.points).toBe(RARITY_LEVELS[answer.tier].points)
@@ -187,6 +186,25 @@ describe('expeditions', () => {
       ['2026-12-06', 'chapter-2', 'Close reading'],
       ['2026-12-05', 'chapter-1', 'Island roads'],
     ])
+  })
+
+  it('does not repeat an earlier prompt on tomorrow’s journey', () => {
+    const seen = new Set(CHAPTERS.slice(0, 5).flatMap((chapter) => chapter.legs.map((leg) => leg.id)))
+    const tomorrow = dailyChapter(new Date('2026-12-10T17:00:00-05:00'))
+    expect(tomorrow.legs.map((leg) => leg.prompt)).toEqual([
+      'Name a country in Europe.',
+      'Name a country with a population over 10 million.',
+      'Name a country that borders Russia.',
+      'Name a country with exactly two official languages.',
+      'Name a country that contains the letter Y.',
+      'Name a country whose capital contains exactly four letters.',
+      'Name a country that uses the euro.',
+    ])
+    expect(tomorrow.legs.every((leg) => !seen.has(leg.id))).toBe(true)
+    const terrarumIds = tomorrow.legs.flatMap((leg) =>
+      leg.answers.filter((answer) => answer.tier === 4).map((answer) => answer.countryId),
+    )
+    expect(new Set(terrarumIds).size).toBe(terrarumIds.length)
   })
 
   it('keeps the first expedition open on the first unlock day and locks the rest', () => {

@@ -189,13 +189,16 @@ function displayName(country: Country) {
   return country.name
 }
 
-function terrarumNote(country: Country, kind: Recipe['kind']) {
+function terrarumNote(country: Country, aboutCapital: boolean) {
   const capital = country.capital
-  const samePlace = capital != null && capital.toLowerCase() === country.name.toLowerCase()
-  if (kind === 'capital' && capital && !samePlace) return `${capital} is the capital of ${displayName(country)}.`
   const fact = TERRARUM_FACTS[country.id]
   if (!fact) throw new Error(`${country.id} needs a Terrarum fact`)
-  return fact
+  if (!aboutCapital || !capital) return fact
+  const samePlace = capital.toLowerCase() === country.name.toLowerCase()
+  const lead = samePlace
+    ? `${capital} is the capital.`
+    : `${capital} is the capital of ${displayName(country)}.`
+  return `${lead} ${fact}`
 }
 
 function buildLeg(recipe: Recipe): LegPrompt {
@@ -218,7 +221,7 @@ function buildLeg(recipe: Recipe): LegPrompt {
       lon: country.lon,
       countryId: country.id,
       fact: recipe.fact(country),
-      note: tier === 4 ? terrarumNote(country, recipe.kind) : '',
+      note: tier === 4 ? terrarumNote(country, recipe.prompt.toLowerCase().includes('capital')) : '',
     }
   })
   const example = answers.find((answer) => answer.tier === 2) ?? answers[Math.floor(answers.length / 2)]
@@ -710,9 +713,131 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
       },
     ],
   },
+  {
+    title: 'Further questions',
+    legs: [
+      {
+        id: 'europe',
+        prompt: 'Name a country in Europe.',
+        clue: 'The continent.',
+        scope: 'Countries classified as Europe.',
+        kind: 'country',
+        pick: (country) => country.continent === 'Europe',
+        fact: (country) => `${country.name} is a country in Europe.`,
+      },
+      {
+        id: 'asia',
+        prompt: 'Name a country in Asia.',
+        clue: 'The continent.',
+        scope: 'Countries classified as Asia.',
+        kind: 'country',
+        pick: (country) => country.continent === 'Asia',
+        fact: (country) => `${country.name} is a country in Asia.`,
+      },
+      {
+        id: 'north-america',
+        prompt: 'Name a country in North America.',
+        clue: 'The continent.',
+        scope: 'Countries classified as North America.',
+        kind: 'country',
+        pick: (country) => country.continent === 'North America',
+        fact: (country) => `${country.name} is a country in North America.`,
+      },
+      {
+        id: 'northern',
+        prompt: 'Name a country entirely in the Northern Hemisphere.',
+        clue: 'All of its land is north of the equator.',
+        scope: 'Countries the equator crosses do not count.',
+        kind: 'country',
+        pick: (country) => !EQUATOR.has(country.id) && !SOUTHERN.has(country.id),
+        fact: (country) => `${country.name} lies entirely north of the equator.`,
+      },
+      {
+        id: 'coastline',
+        prompt: 'Name a country with a sea coast.',
+        clue: 'It meets the ocean.',
+        scope: 'Landlocked countries are not in this set.',
+        kind: 'country',
+        pick: (country) => !country.landlocked,
+        fact: (country) => `${country.name} has a sea coast.`,
+      },
+      {
+        id: 'pop-over-10m',
+        prompt: 'Name a country with a population over 10 million.',
+        clue: 'A recorded population above that line.',
+        scope: 'World Bank population over 10,000,000. Countries missing from that series are not accepted here.',
+        kind: 'country',
+        pick: (country) => country.population != null && country.population > 10_000_000,
+        fact: populationFact,
+      },
+      {
+        id: 'borders-russia',
+        prompt: 'Name a country that borders Russia.',
+        clue: 'A land neighbor of Russia.',
+        scope: 'Countries whose recorded land borders include Russia.',
+        kind: 'country',
+        pick: (country) => borders(country, 'RUS'),
+        fact: (country) => `${country.name} shares a land border with Russia.`,
+      },
+      {
+        id: 'three-neighbors',
+        prompt: 'Name a country that borders exactly three countries.',
+        clue: 'Three land neighbors, no more.',
+        scope: 'Countries with exactly three recorded land borders.',
+        kind: 'country',
+        pick: (country) => country.borders.length === 3,
+        fact: (country) => `${country.name} shares land borders with exactly three countries.`,
+      },
+      {
+        id: 'four-neighbors',
+        prompt: 'Name a country that borders exactly four countries.',
+        clue: 'Four land neighbors, no more.',
+        scope: 'Countries with exactly four recorded land borders.',
+        kind: 'country',
+        pick: (country) => country.borders.length === 4,
+        fact: (country) => `${country.name} shares land borders with exactly four countries.`,
+      },
+      {
+        id: 'letter-y',
+        prompt: 'Name a country that contains the letter Y.',
+        clue: 'Y in the English name.',
+        scope: 'The common English name.',
+        kind: 'country',
+        pick: (country) => named(country).includes('y'),
+        fact: (country) => `${country.name} contains the letter Y.`,
+      },
+      {
+        id: 'starts-s',
+        prompt: 'Name a country that starts with S.',
+        clue: 'The first letter of the English name.',
+        scope: 'The common English name.',
+        kind: 'country',
+        pick: (country) => named(country).startsWith('s'),
+        fact: (country) => `${country.name} starts with S.`,
+      },
+      {
+        id: 'capital-four',
+        prompt: 'Name a country whose capital contains exactly four letters.',
+        clue: 'Type the country. The city has four letters.',
+        scope: 'Letters in the capital’s English name. Spaces and hyphens are not counted.',
+        kind: 'country',
+        pick: (country) => capitalOf(country).length === 4,
+        fact: (country) => `${country.capital} is the capital of ${country.name}.`,
+      },
+      {
+        id: 'capital-starts-m',
+        prompt: 'Name a country whose capital begins with M.',
+        clue: 'Type the country. The city starts with M.',
+        scope: 'The first letter of the capital’s English name.',
+        kind: 'country',
+        pick: (country) => capitalOf(country).startsWith('m'),
+        fact: (country) => `${country.capital} is the capital of ${country.name}.`,
+      },
+    ],
+  },
 ]
 
-function withTier(answer: TableAnswer, tier: 0 | 1 | 2 | 3 | 4): TableAnswer {
+function withTier(answer: TableAnswer, tier: 0 | 1 | 2 | 3 | 4, aboutCapital: boolean): TableAnswer {
   const rarity = rarityByIndex(tier)
   const country = COUNTRIES.find((item) => item.id === answer.countryId)
   return {
@@ -720,7 +845,7 @@ function withTier(answer: TableAnswer, tier: 0 | 1 | 2 | 3 | 4): TableAnswer {
     tier,
     points: rarity.points,
     rarityName: rarity.name,
-    note: tier === 4 && country ? terrarumNote(country, 'country') : '',
+    note: tier === 4 && country ? terrarumNote(country, aboutCapital) : '',
   }
 }
 
@@ -749,22 +874,60 @@ function diversifyTerrarum(legs: readonly LegPrompt[]) {
       tierById.set(replacements[index].countryId, 4)
     }
     if (tierById.size === 0) return leg
+    const aboutCapital = leg.prompt.toLowerCase().includes('capital')
     return {
       ...leg,
       answers: leg.answers.map((answer) => {
         const tier = tierById.get(answer.countryId)
-        return tier == null ? answer : withTier(answer, tier)
+        return tier == null ? answer : withTier(answer, tier, aboutCapital)
       }),
     }
   })
 }
 
-export const CHAPTERS: readonly Chapter[] = CHAPTER_RECIPES.map((chapter, index) => ({
-  id: `chapter-${index + 1}`,
-  number: index + 1,
-  title: chapter.title,
-  legs: diversifyTerrarum(chapter.legs.map(buildLeg)),
-}))
+const HISTORICAL_DAYS = 5
+
+const MIXED_DAYS: readonly (readonly string[])[] = [
+  ['europe', 'pop-over-10m', 'borders-russia', 'two-languages', 'letter-y', 'capital-four', 'euro'],
+  ['asia', 'northern', 'three-neighbors', 'starts-s', 'capital-starts-m', 'dollar', 'eight-letters'],
+  ['north-america', 'coastline', 'four-neighbors', 'spanish', 'no-a', 'capital-ends-a', 'franc'],
+]
+
+const recipeById = new Map(CHAPTER_RECIPES.flatMap((chapter) => chapter.legs).map((recipe) => [recipe.id, recipe]))
+
+function recipesFor(ids: readonly string[]) {
+  const used = new Set<string>()
+  return ids.map((id) => {
+    const recipe = recipeById.get(id)
+    if (!recipe || used.has(id)) throw new Error(`Mixed day cannot use ${id}`)
+    used.add(id)
+    return recipe
+  })
+}
+
+const historicalIds = new Set(
+  CHAPTER_RECIPES.slice(0, HISTORICAL_DAYS).flatMap((chapter) => chapter.legs.map((recipe) => recipe.id)),
+)
+const mixedRecipes = MIXED_DAYS.map(recipesFor)
+const mixedIds = mixedRecipes.flat().map((recipe) => recipe.id)
+if (new Set(mixedIds).size !== mixedIds.length) throw new Error('A prompt is repeated in the upcoming days')
+for (const id of mixedIds) {
+  if (historicalIds.has(id)) throw new Error(`${id} already appeared on an earlier day`)
+}
+
+function chapterFrom(index: number, title: string, recipes: readonly Recipe[]): Chapter {
+  return {
+    id: `chapter-${index + 1}`,
+    number: index + 1,
+    title,
+    legs: diversifyTerrarum(recipes.map(buildLeg)),
+  }
+}
+
+export const CHAPTERS: readonly Chapter[] = [
+  ...CHAPTER_RECIPES.slice(0, HISTORICAL_DAYS).map((chapter, index) => chapterFrom(index, chapter.title, chapter.legs)),
+  ...mixedRecipes.map((recipes, index) => chapterFrom(HISTORICAL_DAYS + index, 'Journey', recipes)),
+]
 
 export function chapterById(id: string) {
   return CHAPTERS.find((chapter) => chapter.id === id) ?? CHAPTERS[0]
@@ -783,10 +946,15 @@ export function easternDate(now = new Date()) {
   }).format(now)
 }
 
+function chapterForElapsed(elapsed: number) {
+  if (elapsed < HISTORICAL_DAYS) return CHAPTERS[Math.max(0, elapsed)]
+  const mixedIndex = (elapsed - HISTORICAL_DAYS) % MIXED_DAYS.length
+  return CHAPTERS[HISTORICAL_DAYS + mixedIndex]
+}
+
 export function dailyChapter(now = new Date()) {
   const elapsed = dayNumber(easternDate(now)) - dayNumber(FIRST_UNLOCK)
-  if (elapsed <= 0) return CHAPTERS[0]
-  return CHAPTERS[elapsed % CHAPTERS.length]
+  return chapterForElapsed(elapsed)
 }
 
 function dayNumber(iso: string) {
@@ -857,7 +1025,7 @@ function calendarMonth(year: number, month: number, today: string): CalendarMont
     cells.push({
       date,
       day,
-      chapterId: elapsed >= 0 && date <= today ? CHAPTERS[elapsed % CHAPTERS.length].id : null,
+      chapterId: elapsed >= 0 && date <= today ? chapterForElapsed(elapsed).id : null,
       state,
     })
   }
@@ -876,7 +1044,7 @@ export function previousDays(today = easternDate()): readonly ArchiveDay[] {
   if (elapsed <= 0) return []
   const days: ArchiveDay[] = []
   for (let index = elapsed - 1; index >= 0; index -= 1) {
-    const chapter = CHAPTERS[index % CHAPTERS.length]
+    const chapter = chapterForElapsed(index)
     days.push({
       date: chapterUnlockDate(index),
       chapterId: chapter.id,
