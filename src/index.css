@@ -1224,17 +1224,21 @@ body[data-motion='off'] .is-shaking {
 
 .passport-block {
   width: min(960px, 100%);
+  padding: 12px;
   text-align: left;
+  background: rgba(18, 16, 22, 0.88);
+  border: 2px solid var(--line);
+  color: #f3ecdf;
 }
 
 .passport-block h2 {
   margin-bottom: 8px;
-  color: #241810;
+  color: #f2c14e;
 }
 
 .passport-flags,
 .passport-list li {
-  color: #241810;
+  color: #f3ecdf;
 }
 
 .results,
@@ -1275,22 +1279,11 @@ body[data-motion='off'] .is-shaking {
 }
 
 .passport-list li[data-earned='yes'] {
-  color: #8a3d14;
+  color: #f2c14e;
 }
 
 .passport-list li[data-earned='no'] {
-  color: #241810;
-}
-
-body[data-theme='night'] .passport-block h2,
-body[data-theme='night'] .passport-flags,
-body[data-theme='night'] .passport-list li,
-body[data-theme='night'] .passport-list li[data-earned='no'] {
-  color: #f6efe4;
-}
-
-body[data-theme='night'] .passport-list li[data-earned='yes'] {
-  color: #f2c14e;
+  color: #8a7d72;
 }
 
 .sky-text {
