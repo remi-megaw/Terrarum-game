@@ -84,6 +84,15 @@ export const SMALLER_THAN_NEW_JERSEY = setOf('smaller-than-nj', [
   'KWT', 'FJI', 'SVN', 'SLV',
 ])
 
+/**
+ * Ruled by the Mongol Empire or held as a vassal. Raids that were not kept are left out,
+ * including Hungary, Poland, India, Vietnam, and Japan.
+ */
+export const MONGOL_EMPIRE = setOf('mongol-empire', [
+  'MNG', 'CHN', 'PRK', 'KOR', 'KAZ', 'KGZ', 'UZB', 'TJK', 'TKM', 'AFG', 'RUS', 'UKR', 'IRN', 'IRQ',
+  'AZE', 'ARM', 'GEO', 'BGR', 'TUR',
+])
+
 /** Land area clearly over metropolitan France, about 552,000 km². Close calls are left out. */
 export const LARGER_THAN_FRANCE = setOf('larger-than-france', [
   'RUS', 'CAN', 'USA', 'CHN', 'BRA', 'AUS', 'IND', 'ARG', 'KAZ', 'DZA', 'COD', 'SAU', 'MEX', 'IDN',

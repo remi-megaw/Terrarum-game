@@ -2,6 +2,7 @@
 // Capital prompts use the country name instead of these lines.
 export const TERRARUM_FACTS: Record<string, string> = {
   AND: 'In 1993 Andorra adopted its constitution and joined the United Nations, after centuries under two princes.',
+  ARM: 'Armenia became independent from the Soviet Union in 1991. In 301 it became the first state to adopt Christianity as its official religion.',
   ATG: 'In 2017 Hurricane Irma emptied Barbuda, and the whole island was evacuated to Antigua.',
   BLZ: 'Belize became independent in 1981. Guatemala withheld recognition of that border until 1991.',
   BRN: 'Brunei regained full independence from Britain in 1984, and a sultan still rules it.',
@@ -16,6 +17,7 @@ export const TERRARUM_FACTS: Record<string, string> = {
   DJI: 'Djibouti became independent from France in 1977. Its port looks onto the Bab el-Mandeb strait.',
   DMA: 'Dominica became independent in 1978. Its name comes from the Latin for Sunday, the day Columbus sighted it.',
   EST: 'During the Singing Revolution, Estonian song festivals became protests that helped end Soviet rule in 1991.',
+  FSM: 'The Federated States of Micronesia became independent in 1986 under a compact of free association with the United States.',
   GNQ: 'Equatorial Guinea is the only sovereign country in Africa where Spanish is an official language.',
   GUY: 'Guyana became independent in 1966. It is the only country in South America where English is the official language.',
   KAZ: 'Yuri Gagarin launched from the Baikonur Cosmodrome in Kazakhstan, which Russia still leases.',
@@ -25,7 +27,7 @@ export const TERRARUM_FACTS: Record<string, string> = {
   LIE: 'Liechtenstein was the last country in Europe to grant women the vote, in a 1984 referendum.',
   LUX: 'The 1867 Treaty of London forced Luxembourg to tear down its fortress and stay neutral.',
   MHL: 'The Marshall Islands became independent in 1986. From 1946 to 1958 the United States tested nuclear weapons at Bikini and Enewetak.',
-  MCO: 'Tradition says François Grimaldi seized Monaco’s fortress in 1297 dressed as a monk. His family still rules.',
+  MCO: 'Monaco has the shortest coastline of any sovereign country, about 4 kilometers on the Mediterranean. Tradition says François Grimaldi seized its fortress in 1297 dressed as a monk.',
   MDV: 'The Maldives became independent in 1965. It is a chain of coral islands in the Indian Ocean.',
   MMR: 'In 1989 the military renamed Burma to Myanmar. The army has held power for most of the years since 1962.',
   MKD: 'In 2018 North Macedonia took that name in the Prespa agreement, settling a long dispute with Greece.',

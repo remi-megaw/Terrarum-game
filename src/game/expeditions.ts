@@ -9,6 +9,7 @@ import {
   ISLAND,
   LARGER_THAN_FRANCE,
   MEDITERRANEAN,
+  MONGOL_EMPIRE,
   SMALLER_THAN_NEW_JERSEY,
   SOUTHEAST_ASIA,
   SOUTHERN,
@@ -60,6 +61,7 @@ type Recipe = {
   kind: 'country' | 'capital'
   pick: (country: Country) => boolean
   fact: (country: Country) => string
+  pinnedTerrarum?: readonly string[]
 }
 
 const populationText = new Intl.NumberFormat('en-US')
@@ -201,10 +203,30 @@ function terrarumNote(country: Country, aboutCapital: boolean) {
   return `${lead} ${fact}`
 }
 
+function pinTerrarum(picked: readonly Country[], tiers: Map<string, 0 | 1 | 2 | 3 | 4>, pins: readonly string[], id: string) {
+  const current = picked.filter((country) => tiers.get(country.id) === 4).map((country) => country.id)
+  if (pins.length !== current.length) {
+    throw new Error(`${id} pins ${pins.length} Terrarum answers, and this pool has ${current.length}`)
+  }
+  const pinSet = new Set(pins)
+  for (const countryId of pins) {
+    if (!picked.some((country) => country.id === countryId)) throw new Error(`${countryId} is not an answer for ${id}`)
+  }
+  const displaced = current.filter((countryId) => !pinSet.has(countryId))
+  const promoted = pins.filter((countryId) => tiers.get(countryId) !== 4)
+  if (displaced.length !== promoted.length) throw new Error(`${id} could not place its Terrarum answers`)
+  for (let index = 0; index < promoted.length; index += 1) {
+    const previous = tiers.get(promoted[index]) ?? 0
+    tiers.set(promoted[index], 4)
+    tiers.set(displaced[index], previous)
+  }
+}
+
 function buildLeg(recipe: Recipe): LegPrompt {
   const picked = COUNTRIES.filter(recipe.pick)
   if (picked.length < 10) throw new Error(`${recipe.id} has only ${picked.length} answers`)
   const tiers = assignTiers(picked)
+  if (recipe.pinnedTerrarum) pinTerrarum(picked, tiers, recipe.pinnedTerrarum, recipe.id)
   const answers: TableAnswer[] = picked.map((country) => {
     const tier = tiers.get(country.id) ?? 0
     const rarity = rarityByIndex(tier)
@@ -745,12 +767,12 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
       },
       {
         id: 'northern',
-        prompt: 'Name a country entirely in the Northern Hemisphere.',
-        clue: 'All of its land is north of the equator.',
-        scope: 'Countries the equator crosses do not count.',
+        prompt: 'Name a country in the Northern Hemisphere.',
+        clue: 'Some of its land is north of the equator.',
+        scope: 'Countries entirely south of the equator do not count. Countries the equator crosses still count.',
         kind: 'country',
-        pick: (country) => !EQUATOR.has(country.id) && !SOUTHERN.has(country.id),
-        fact: (country) => `${country.name} lies entirely north of the equator.`,
+        pick: (country) => !SOUTHERN.has(country.id),
+        fact: (country) => `${country.name} has land in the Northern Hemisphere.`,
       },
       {
         id: 'coastline',
@@ -833,6 +855,45 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
         pick: (country) => capitalOf(country).startsWith('m'),
         fact: (country) => `${country.capital} is the capital of ${country.name}.`,
       },
+      {
+        id: 'same-letter',
+        prompt: 'Name a country that starts and ends with the same letter.',
+        clue: 'The first and last letters of the English name.',
+        scope: 'Spaces and hyphens are ignored.',
+        kind: 'country',
+        pick: (country) => {
+          const letters = named(country)
+          return letters.length > 1 && letters[0] === letters[letters.length - 1]
+        },
+        fact: (country) => `${country.name} starts and ends with the same letter.`,
+      },
+      {
+        id: 'flag-creature',
+        prompt: 'Name a country with an animal on its flag.',
+        clue: 'A creature drawn on the flag. Mythical creatures count.',
+        scope: 'Animals in the coat of arms on the flag count. A national animal that is not drawn there does not.',
+        kind: 'country',
+        pick: (country) => FLAG_ANIMAL.has(country.id),
+        fact: (country) => `${country.name} has an animal on its flag.`,
+      },
+      {
+        id: 'mongol',
+        prompt: 'Name a country that was part of the Mongol Empire.',
+        clue: 'Ruled by the empire, or held as a vassal.',
+        scope: 'Invasions that were not kept do not count.',
+        kind: 'country',
+        pick: (country) => MONGOL_EMPIRE.has(country.id),
+        fact: (country) => `${country.name} was under Mongol rule.`,
+      },
+      {
+        id: 'letter-r',
+        prompt: 'Name a country that contains the letter R.',
+        clue: 'R in the English name.',
+        scope: 'The common English name.',
+        kind: 'country',
+        pick: (country) => named(country).includes('r'),
+        fact: (country) => `${country.name} contains the letter R.`,
+      },
     ],
   },
 ]
@@ -853,6 +914,8 @@ function diversifyTerrarum(legs: readonly LegPrompt[]) {
   const claimed = new Set<string>()
   return legs.map((leg) => {
     const hardestFirst = [...leg.answers].sort((a, b) => {
+      const pinned = Number(b.tier === 4) - Number(a.tier === 4)
+      if (pinned !== 0) return pinned
       const left = COUNTRIES.find((country) => country.id === a.countryId)
       const right = COUNTRIES.find((country) => country.id === b.countryId)
       return (right && left ? recallDifficulty(right) - recallDifficulty(left) : 0) || a.label.localeCompare(b.label)
@@ -889,8 +952,19 @@ const HISTORICAL_DAYS = 5
 
 const MIXED_DAYS: readonly (readonly string[])[] = [
   ['europe', 'pop-over-10m', 'borders-russia', 'two-languages', 'letter-y', 'capital-four', 'euro'],
-  ['asia', 'northern', 'three-neighbors', 'starts-s', 'capital-starts-m', 'dollar', 'eight-letters'],
-  ['north-america', 'coastline', 'four-neighbors', 'spanish', 'no-a', 'capital-ends-a', 'franc'],
+  ['asia', 'coastline', 'same-letter', 'flag-creature', 'mongol', 'letter-r', 'northern'],
+  ['north-america', 'three-neighbors', 'four-neighbors', 'spanish', 'no-a', 'capital-ends-a', 'franc'],
+]
+
+const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
+  {},
+  {
+    coastline: ['FSM', 'MCO'],
+    'same-letter': ['ATG'],
+    mongol: ['ARM'],
+    northern: ['VAT', 'KIR'],
+  },
+  {},
 ]
 
 const recipeById = new Map(CHAPTER_RECIPES.flatMap((chapter) => chapter.legs).map((recipe) => [recipe.id, recipe]))
@@ -908,7 +982,9 @@ function recipesFor(ids: readonly string[]) {
 const historicalIds = new Set(
   CHAPTER_RECIPES.slice(0, HISTORICAL_DAYS).flatMap((chapter) => chapter.legs.map((recipe) => recipe.id)),
 )
-const mixedRecipes = MIXED_DAYS.map(recipesFor)
+const mixedRecipes = MIXED_DAYS.map((ids, day) =>
+  recipesFor(ids).map((recipe) => ({ ...recipe, pinnedTerrarum: TERRARUM_PINS[day]?.[recipe.id] })),
+)
 const mixedIds = mixedRecipes.flat().map((recipe) => recipe.id)
 if (new Set(mixedIds).size !== mixedIds.length) throw new Error('A prompt is repeated in the upcoming days')
 for (const id of mixedIds) {

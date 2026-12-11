@@ -207,6 +207,45 @@ describe('expeditions', () => {
     expect(new Set(terrarumIds).size).toBe(terrarumIds.length)
   })
 
+  it('pins the December 11 journey', () => {
+    const day = dailyChapter(new Date('2026-12-11T17:00:00-05:00'))
+    expect(day.legs.map((leg) => leg.prompt)).toEqual([
+      'Name a country in Asia.',
+      'Name a country with a sea coast.',
+      'Name a country that starts and ends with the same letter.',
+      'Name a country with an animal on its flag.',
+      'Name a country that was part of the Mongol Empire.',
+      'Name a country that contains the letter R.',
+      'Name a country in the Northern Hemisphere.',
+    ])
+    expect(day.legs.map((leg) => leg.aside)).toEqual([
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+    ])
+    const terrarum = day.legs.map((leg) =>
+      leg.answers
+        .filter((answer) => answer.tier === 4)
+        .map((answer) => answer.countryId)
+        .sort(),
+    )
+    expect(terrarum).toEqual([
+      ['MDV'],
+      ['FSM', 'MCO'],
+      ['ATG'],
+      ['DMA'],
+      ['ARM'],
+      ['NRU', 'SMR'],
+      ['KIR', 'VAT'],
+    ])
+    const monaco = day.legs[1].answers.find((answer) => answer.countryId === 'MCO')
+    expect(monaco?.note).toContain('shortest coastline')
+  })
+
   it('keeps the first expedition open on the first unlock day and locks the rest', () => {
     expect(unlockedChapterCount('2026-12-05')).toBe(1)
     expect(isUnlocked(CHAPTERS[0], '2026-12-05')).toBe(true)
