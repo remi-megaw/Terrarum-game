@@ -504,7 +504,7 @@ function Results({
                     '0'
                   )}
                 </summary>
-                <p>{result.prompt}</p>
+                <p className="flight-prompt">{result.prompt}</p>
                 {leg ? <FlightTable prompt={leg} chosenId={result.answerId} /> : null}
               </details>
             </li>

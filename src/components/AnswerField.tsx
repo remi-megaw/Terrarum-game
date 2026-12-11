@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 
 type AnswerFieldProps = {
   labelledBy: string
@@ -22,6 +22,11 @@ export function AnswerField({
   const [value, setValue] = useState('')
   const [invalid, setInvalid] = useState(false)
   const [shake, setShake] = useState(false)
+
+  useLayoutEffect(() => {
+    if (disabled) return
+    inputRef.current?.focus()
+  }, [disabled])
 
   useEffect(() => {
     if (!shake) return
