@@ -18,6 +18,7 @@ import {
   SMALLER_THAN_NEW_JERSEY,
   SOUTHEAST_ASIA,
   SOUTHERN,
+  SUMMER_GOLD,
 } from '../data/traits.ts'
 import { rarityByIndex } from './scoring.ts'
 import { TERRARUM_FACTS } from './terrarumFacts.ts'
@@ -930,6 +931,15 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
         fact: (country) => `A head of state or government of ${country.name} was assassinated since 1900.`,
       },
       {
+        id: 'summer-gold',
+        prompt: 'Name a country that has won a gold medal in the summer olympics',
+        clue: 'A gold medal at the Summer Games.',
+        scope: 'The country’s own Olympic team. Winter golds do not count. A gold won for a former country does not count for its successors.',
+        kind: 'country',
+        pick: (country) => SUMMER_GOLD.has(country.id),
+        fact: (country) => `${country.name} has won a Summer Olympics gold medal.`,
+      },
+      {
         id: 'time-zones',
         prompt: 'Name a country with more than one time zone.',
         clue: 'More than one standard clock.',
@@ -1006,7 +1016,7 @@ const HISTORICAL_DAYS = 5
 const MIXED_DAYS: readonly (readonly string[])[] = [
   ['europe', 'pop-over-10m', 'borders-russia', 'two-languages', 'letter-y', 'capital-four', 'euro'],
   ['asia', 'coastline', 'same-letter', 'flag-creature', 'mongol', 'letter-r', 'northern'],
-  ['drives-left', 'assassinated', 'spanish', 'time-zones', 'renamed', 'capital-ends-a', 'franc'],
+  ['drives-left', 'summer-gold', 'spanish', 'time-zones', 'renamed', 'capital-ends-a', 'franc'],
 ]
 
 const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
@@ -1019,7 +1029,7 @@ const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
   },
   {
     'drives-left': ['KNA'],
-    assassinated: ['GNB'],
+    'summer-gold': ['GRD', 'LCA'],
     spanish: ['BLZ'],
     'time-zones': ['MNG'],
     renamed: ['BEN'],

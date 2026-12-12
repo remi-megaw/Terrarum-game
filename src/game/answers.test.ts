@@ -251,7 +251,7 @@ describe('expeditions', () => {
     const day = dailyChapter(new Date('2026-12-12T17:00:00-05:00'))
     expect(day.legs.map((leg) => leg.prompt)).toEqual([
       'Name a country that drives on the left side of the road.',
-      'Name a country whose current or former head of state or government has been assassinated since 1900.',
+      'Name a country that has won a gold medal in the summer olympics',
       'Name a country where Spanish is an official language.',
       'Name a country with more than one time zone.',
       'Name a country that has changed its name since 1950.',
@@ -264,9 +264,11 @@ describe('expeditions', () => {
         .map((answer) => answer.countryId)
         .sort(),
     )
-    expect(terrarum).toEqual([['KNA'], ['GNB'], ['BLZ'], ['MNG'], ['BEN'], ['SYC'], ['LIE']])
-    const guineaBissau = day.legs[1].answers.find((answer) => answer.countryId === 'GNB')
-    expect(guineaBissau?.note).toContain('assassinated')
+    expect(terrarum).toEqual([['KNA'], ['GRD', 'LCA'], ['BLZ'], ['MNG'], ['BEN'], ['SYC'], ['LIE']])
+    const grenada = day.legs[1].answers.find((answer) => answer.countryId === 'GRD')
+    const lucia = day.legs[1].answers.find((answer) => answer.countryId === 'LCA')
+    expect(grenada?.note).toContain('Kirani James')
+    expect(lucia?.note).toContain('Julien Alfred')
   })
 
   it('keeps the first expedition open on the first unlock day and locks the rest', () => {

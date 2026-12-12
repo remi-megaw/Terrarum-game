@@ -93,6 +93,22 @@ export const MONGOL_EMPIRE = setOf('mongol-empire', [
   'AZE', 'ARM', 'GEO', 'BGR', 'TUR',
 ])
 
+/**
+ * The country's own Olympic team has won a Summer Games gold. Winter medals do not count.
+ * Golds won for a former country, such as the Soviet Union or Yugoslavia, are not given to its successors.
+ * Hong Kong and Puerto Rico are not countries in this set.
+ */
+export const SUMMER_GOLD = setOf('summer-gold', [
+  'DZA', 'ARG', 'ARM', 'AUS', 'AUT', 'AZE', 'BHS', 'BHR', 'BLR', 'BEL', 'BWA', 'BRA', 'BGR', 'BDI',
+  'CMR', 'CAN', 'CHL', 'CHN', 'TWN', 'COL', 'CRI', 'HRV', 'CUB', 'CZE', 'DNK', 'DMA', 'DOM', 'ECU',
+  'EGY', 'EST', 'ETH', 'FJI', 'FIN', 'FRA', 'GEO', 'DEU', 'GBR', 'GRC', 'GRD', 'GTM', 'HUN', 'IND',
+  'IDN', 'IRN', 'IRL', 'ISR', 'ITA', 'CIV', 'JAM', 'JPN', 'JOR', 'KAZ', 'KEN', 'PRK', 'KOR', 'UNK',
+  'LVA', 'LTU', 'LUX', 'MEX', 'MNG', 'MAR', 'MOZ', 'NLD', 'NZL', 'NGA', 'NOR', 'PAK', 'PAN', 'PER',
+  'PHL', 'POL', 'PRT', 'QAT', 'ROU', 'RUS', 'LCA', 'SRB', 'SGP', 'SVK', 'SVN', 'ZAF', 'ESP', 'SUR',
+  'SWE', 'CHE', 'SYR', 'TJK', 'THA', 'TTO', 'TUN', 'TUR', 'UGA', 'UKR', 'ARE', 'USA', 'URY', 'UZB',
+  'VEN', 'VNM', 'ZWE',
+])
+
 /** Road traffic keeps left. Territories are not listed separately from the country that governs them. */
 export const DRIVES_LEFT = setOf('drives-left', [
   'ATG', 'AUS', 'BHS', 'BGD', 'BRB', 'BTN', 'BWA', 'BRN', 'CYP', 'DMA', 'SWZ', 'FJI', 'GRD', 'GUY',
