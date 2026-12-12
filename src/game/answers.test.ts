@@ -85,7 +85,8 @@ describe('expeditions', () => {
     for (const chapter of CHAPTERS) {
       expect(chapter.legs).toHaveLength(7)
       for (const leg of chapter.legs) {
-        expect(leg.answers.length).toBeGreaterThanOrEqual(10)
+        const minimum = leg.id === 'flag-no-rwb' ? 1 : 10
+        expect(leg.answers.length).toBeGreaterThanOrEqual(minimum)
         expect(leg.answers.some((answer) => answer.id === leg.exampleId)).toBe(true)
         const terrarum = leg.answers.filter((answer) => answer.tier === 4)
         expect(terrarum.length).toBeGreaterThan(0)
@@ -244,6 +245,28 @@ describe('expeditions', () => {
     ])
     const monaco = day.legs[1].answers.find((answer) => answer.countryId === 'MCO')
     expect(monaco?.note).toContain('shortest coastline')
+  })
+
+  it('pins the December 12 journey', () => {
+    const day = dailyChapter(new Date('2026-12-12T17:00:00-05:00'))
+    expect(day.legs.map((leg) => leg.prompt)).toEqual([
+      'Name a country that drives on the left side of the road.',
+      'Name a country whose current or former head of state or government has been assassinated since 1900.',
+      'Name a country where Spanish is an official language.',
+      'Name a country with more than one time zone.',
+      'Name a country that has changed its name since 1950.',
+      'Name a country whose capital ends in A.',
+      'Name a country that uses a currency called the franc.',
+    ])
+    const terrarum = day.legs.map((leg) =>
+      leg.answers
+        .filter((answer) => answer.tier === 4)
+        .map((answer) => answer.countryId)
+        .sort(),
+    )
+    expect(terrarum).toEqual([['KNA'], ['GNB'], ['BLZ'], ['MNG'], ['BEN'], ['SYC'], ['LIE']])
+    const guineaBissau = day.legs[1].answers.find((answer) => answer.countryId === 'GNB')
+    expect(guineaBissau?.note).toContain('assassinated')
   })
 
   it('keeps the first expedition open on the first unlock day and locks the rest', () => {

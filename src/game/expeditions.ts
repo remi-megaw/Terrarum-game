@@ -1,15 +1,20 @@
 import { COUNTRIES, type Country } from '../data/countries.ts'
 import {
   CARIBBEAN,
+  DRIVES_LEFT,
   EQUATOR,
+  ASSASSINATED_LEADER,
   FLAG_ANIMAL,
   FLAG_GREEN_YELLOW,
+  FLAG_NO_RED_WHITE_BLUE,
   FLAG_STAR,
   FLAG_TWO_COLORS,
   ISLAND,
   LARGER_THAN_FRANCE,
   MEDITERRANEAN,
   MONGOL_EMPIRE,
+  MULTIPLE_TIME_ZONES,
+  RENAMED_SINCE_1950,
   SMALLER_THAN_NEW_JERSEY,
   SOUTHEAST_ASIA,
   SOUTHERN,
@@ -62,6 +67,7 @@ type Recipe = {
   pick: (country: Country) => boolean
   fact: (country: Country) => string
   pinnedTerrarum?: readonly string[]
+  minAnswers?: number
 }
 
 const populationText = new Intl.NumberFormat('en-US')
@@ -224,7 +230,8 @@ function pinTerrarum(picked: readonly Country[], tiers: Map<string, 0 | 1 | 2 | 
 
 function buildLeg(recipe: Recipe): LegPrompt {
   const picked = COUNTRIES.filter(recipe.pick)
-  if (picked.length < 10) throw new Error(`${recipe.id} has only ${picked.length} answers`)
+  const minimum = recipe.minAnswers ?? 10
+  if (picked.length < minimum) throw new Error(`${recipe.id} has only ${picked.length} answers`)
   const tiers = assignTiers(picked)
   if (recipe.pinnedTerrarum) pinTerrarum(picked, tiers, recipe.pinnedTerrarum, recipe.id)
   const answers: TableAnswer[] = picked.map((country) => {
@@ -894,6 +901,52 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
         pick: (country) => named(country).includes('r'),
         fact: (country) => `${country.name} contains the letter R.`,
       },
+      {
+        id: 'drives-left',
+        prompt: 'Name a country that drives on the left side of the road.',
+        clue: 'Traffic keeps left.',
+        scope: 'The country’s own roads. A foreign territory that drives the other way does not change the country.',
+        kind: 'country',
+        pick: (country) => DRIVES_LEFT.has(country.id),
+        fact: (country) => `${country.name} drives on the left.`,
+      },
+      {
+        id: 'flag-no-rwb',
+        prompt: 'Name a country whose flag contains neither red, white nor blue.',
+        clue: 'None of those three colors, emblem included.',
+        scope: 'Maroon counts as red. Orange does not. Bhutan’s white dragon and Mauritania’s red bands leave them out.',
+        kind: 'country',
+        pick: (country) => FLAG_NO_RED_WHITE_BLUE.has(country.id),
+        fact: (country) => `${country.name}'s flag contains neither red, white, nor blue.`,
+        minAnswers: 1,
+      },
+      {
+        id: 'assassinated',
+        prompt: 'Name a country whose current or former head of state or government has been assassinated since 1900.',
+        clue: 'A leader of that country, killed in 1900 or later.',
+        scope: 'Current or former heads of state or government. Judicial executions, colonial governors, and leaders of unrecognized breakaway governments do not count.',
+        kind: 'country',
+        pick: (country) => ASSASSINATED_LEADER.has(country.id),
+        fact: (country) => `A head of state or government of ${country.name} was assassinated since 1900.`,
+      },
+      {
+        id: 'time-zones',
+        prompt: 'Name a country with more than one time zone.',
+        clue: 'More than one standard clock.',
+        scope: 'Daylight saving is not a second zone. Unofficial local times do not count. Overseas territory does.',
+        kind: 'country',
+        pick: (country) => MULTIPLE_TIME_ZONES.has(country.id),
+        fact: (country) => `${country.name} uses more than one time zone.`,
+      },
+      {
+        id: 'renamed',
+        prompt: 'Name a country that has changed its name since 1950.',
+        clue: 'The country name, not only the formal title.',
+        scope: 'The English name changed in 1950 or later, including a new name taken at independence.',
+        kind: 'country',
+        pick: (country) => RENAMED_SINCE_1950.has(country.id),
+        fact: (country) => `${country.name} has used a different English name since 1950.`,
+      },
     ],
   },
 ]
@@ -953,7 +1006,7 @@ const HISTORICAL_DAYS = 5
 const MIXED_DAYS: readonly (readonly string[])[] = [
   ['europe', 'pop-over-10m', 'borders-russia', 'two-languages', 'letter-y', 'capital-four', 'euro'],
   ['asia', 'coastline', 'same-letter', 'flag-creature', 'mongol', 'letter-r', 'northern'],
-  ['north-america', 'three-neighbors', 'four-neighbors', 'spanish', 'no-a', 'capital-ends-a', 'franc'],
+  ['drives-left', 'assassinated', 'spanish', 'time-zones', 'renamed', 'capital-ends-a', 'franc'],
 ]
 
 const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
@@ -964,7 +1017,13 @@ const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
     mongol: ['ARM'],
     northern: ['VAT', 'KIR'],
   },
-  {},
+  {
+    'drives-left': ['KNA'],
+    assassinated: ['GNB'],
+    spanish: ['BLZ'],
+    'time-zones': ['MNG'],
+    renamed: ['BEN'],
+  },
 ]
 
 const recipeById = new Map(CHAPTER_RECIPES.flatMap((chapter) => chapter.legs).map((recipe) => [recipe.id, recipe]))

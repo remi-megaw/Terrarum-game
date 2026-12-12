@@ -93,6 +93,54 @@ export const MONGOL_EMPIRE = setOf('mongol-empire', [
   'AZE', 'ARM', 'GEO', 'BGR', 'TUR',
 ])
 
+/** Road traffic keeps left. Territories are not listed separately from the country that governs them. */
+export const DRIVES_LEFT = setOf('drives-left', [
+  'ATG', 'AUS', 'BHS', 'BGD', 'BRB', 'BTN', 'BWA', 'BRN', 'CYP', 'DMA', 'SWZ', 'FJI', 'GRD', 'GUY',
+  'IND', 'IDN', 'IRL', 'JAM', 'JPN', 'KEN', 'KIR', 'LSO', 'MWI', 'MYS', 'MDV', 'MLT', 'MUS', 'MOZ',
+  'NAM', 'NRU', 'NPL', 'NZL', 'PAK', 'PNG', 'KNA', 'LCA', 'VCT', 'WSM', 'SYC', 'SGP', 'SLB', 'ZAF',
+  'LKA', 'SUR', 'TZA', 'THA', 'TLS', 'TON', 'TTO', 'TUV', 'UGA', 'GBR', 'ZMB', 'ZWE',
+])
+
+/**
+ * No red, white, or blue anywhere on the flag, emblems included. Maroon counts as red.
+ * Bhutan’s dragon is white, and Mauritania added red bands in 2017, so Jamaica is the only one.
+ */
+export const FLAG_NO_RED_WHITE_BLUE = setOf('flag-no-red-white-blue', ['JAM'])
+
+/**
+ * More than one standard civil time. Daylight saving is not a second zone.
+ * Unofficial local times are left out, so China and Ukraine are not included.
+ * Overseas territory is included, so France, the United Kingdom, Denmark, and the Netherlands are.
+ */
+export const MULTIPLE_TIME_ZONES = setOf('multiple-time-zones', [
+  'RUS', 'FRA', 'USA', 'GBR', 'AUS', 'CAN', 'BRA', 'MEX', 'DNK', 'CHL', 'IDN', 'KIR', 'NZL', 'NLD',
+  'ESP', 'FSM', 'PRT', 'COD', 'ECU', 'MNG', 'PNG',
+])
+
+/**
+ * The English country name changed in 1950 or later. A colonial name replaced at independence counts.
+ * A change of state title that left the country name in place does not. Iran (1935) and Thailand (1949)
+ * are before this line.
+ */
+export const RENAMED_SINCE_1950 = setOf('renamed-since-1950', [
+  'BEN', 'BFA', 'LKA', 'MMR', 'SWZ', 'MKD', 'COD', 'KHM', 'WSM', 'TUR', 'CPV', 'CIV',
+  'GHA', 'MWI', 'ZMB', 'BWA', 'LSO', 'BGD', 'BLZ', 'GNB', 'DJI', 'KIR', 'TUV', 'VUT', 'ZWE', 'NAM',
+  'TLS', 'MLI', 'CAF', 'GUY', 'TZA',
+])
+
+/**
+ * A current or former head of state or government was assassinated in 1900 or later.
+ * Judicial executions are left out. Colonial governors are left out. Leaders of unrecognized
+ * breakaway governments are left out.
+ */
+export const ASSASSINATED_LEADER = setOf('assassinated-leader', [
+  'ITA', 'USA', 'SRB', 'BGR', 'IRN', 'PRT', 'EGY', 'RUS', 'DOM', 'ESP', 'SLV', 'MEX', 'GRC', 'HTI',
+  'AFG', 'JPN', 'IRL', 'POL', 'FRA', 'PER', 'ROU', 'AUT', 'BOL', 'MMR', 'YEM', 'SYR', 'VEN', 'JOR',
+  'PAK', 'PAN', 'NIC', 'GTM', 'IRQ', 'LKA', 'ETH', 'BDI', 'TGO', 'VNM', 'BTN', 'NGA', 'ZAF', 'SOM',
+  'MDG', 'SAU', 'TCD', 'KHM', 'BGD', 'COG', 'COM', 'GNB', 'KOR', 'LBR', 'SWE', 'BFA', 'DZA', 'RWA',
+  'ISR', 'NER', 'ARM', 'COD', 'NPL', 'LBY', 'UKR', 'LBN', 'IND', 'GRD', 'PLW',
+])
+
 /** Land area clearly over metropolitan France, about 552,000 km². Close calls are left out. */
 export const LARGER_THAN_FRANCE = setOf('larger-than-france', [
   'RUS', 'CAN', 'USA', 'CHN', 'BRA', 'AUS', 'IND', 'ARG', 'KAZ', 'DZA', 'COD', 'SAU', 'MEX', 'IDN',
