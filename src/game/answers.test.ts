@@ -120,7 +120,17 @@ describe('expeditions', () => {
         const terrarumCount = count >= 85 ? 2 : 1
         const odysseyWanted = count >= 45 ? 6 : count >= 30 ? 4 : count >= 16 ? 3 : count >= 8 ? 2 : 1
         expect(terrarum).toBe(terrarumCount)
-        expect(odyssey).toBe(Math.max(0, Math.min(count - terrarumCount - 1, odysseyWanted)))
+        const placedByHand = new Set([
+          'atlantic',
+          'flag-words',
+          'dollar-currency',
+          'monarchy',
+          'flag-no-white',
+          'conflict',
+        ])
+        if (!placedByHand.has(leg.id)) {
+          expect(odyssey).toBe(Math.max(0, Math.min(count - terrarumCount - 1, odysseyWanted)))
+        }
         expect(chapter.title).not.toBe('Long coast')
         if (leg.id === 'letter-b') {
           const central = leg.answers.find((answer) => answer.id === 'CAF')
@@ -138,7 +148,11 @@ describe('expeditions', () => {
     for (const chapter of CHAPTERS) {
       for (const leg of chapter.legs) {
         if (!leg.aside) continue
-        expect(leg.aside).toBe('Territories do not count.')
+        if (leg.id === 'conflict') {
+          expect(leg.aside).toBe("The conflict has to be inside the country's borders.")
+        } else {
+          expect(leg.aside).toBe('Territories do not count.')
+        }
         expect(leg.aside).not.toMatch(/Timor-Leste|Belize|Madagascar|Gambia|Bahamas/)
       }
     }
@@ -269,6 +283,51 @@ describe('expeditions', () => {
     const lucia = day.legs[1].answers.find((answer) => answer.countryId === 'LCA')
     expect(grenada?.note).toContain('Kirani James')
     expect(lucia?.note).toContain('Julien Alfred')
+  })
+
+  it('builds the December 13 journey with the requested rarities', () => {
+    const day = dailyChapter(new Date('2026-12-13T17:00:00-05:00'))
+    expect(day.legs.map((leg) => leg.prompt)).toEqual([
+      'Name a country that borders the Atlantic Ocean.',
+      'Name a country that has words on its flag.',
+      'Name a country that uses the dollar currency.',
+      "Name a country that's exactly 5 letters long.",
+      'Name a country that is a monarchy.',
+      "Name a country that doesn't contain the color white on its flag.",
+      'Name a country that is currently in an ongoing conflict.',
+    ])
+    expect(day.legs[6].aside).toBe("The conflict has to be inside the country's borders.")
+    const rarity = (legIndex: number, countryId: string) =>
+      day.legs[legIndex].answers.find((answer) => answer.countryId === countryId)?.rarityName
+    expect(rarity(0, 'SLE')).toBe('TERRARUM')
+    expect(rarity(0, 'KNA')).toBe('ODYSSEY')
+    expect(rarity(0, 'MRT')).toBe('TRAILBLAZER')
+    expect(rarity(1, 'MLT')).toBe('TERRARUM')
+    expect(rarity(1, 'SMR')).toBe('ODYSSEY')
+    expect(rarity(2, 'NAM')).toBe('ODYSSEY')
+    expect(rarity(2, 'FSM')).toBeTruthy()
+    expect(rarity(3, 'TON')).toBe('TERRARUM')
+    expect(rarity(3, 'NRU')).toBe('ODYSSEY')
+    expect(rarity(4, 'VAT')).toBe('EXPLORER')
+    expect(rarity(4, 'BHR')).toBe('TRAILBLAZER')
+    expect(rarity(4, 'BRN')).toBe('TRAILBLAZER')
+    expect(rarity(4, 'AND')).toBe('TERRARUM')
+    expect(rarity(5, 'PLW')).toBe('ODYSSEY')
+    expect(rarity(5, 'ERI')).toBe('TERRARUM')
+    expect(rarity(6, 'BFA')).toBe('TERRARUM')
+    expect(rarity(6, 'CAF')).toBe('ODYSSEY')
+    expect(rarity(6, 'ISR')).toBe('TOURIST')
+    expect(rarity(6, 'PSE')).toBe('TOURIST')
+    const conflict = day.legs[6].answers
+    expect(conflict.map((answer) => answer.countryId).sort()).toEqual(
+      [
+        'AFG', 'BFA', 'CAF', 'COD', 'COL', 'ETH', 'HTI', 'IRN', 'IRQ', 'ISR', 'LBN', 'LBY', 'MLI',
+        'MMR', 'MOZ', 'NER', 'NGA', 'PAK', 'PSE', 'RUS', 'SDN', 'SOM', 'SSD', 'SYR', 'UKR', 'YEM',
+      ].sort(),
+    )
+    expect(day.legs[2].answers.find((answer) => answer.countryId === 'TUV')?.note).toBe(
+      'Tuvalu uses the Australian dollar.',
+    )
   })
 
   it('keeps the first expedition open on the first unlock day and locks the rest', () => {

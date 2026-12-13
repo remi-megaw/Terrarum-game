@@ -1,7 +1,7 @@
 // One historical note per country that can land in the Terrarum tier.
 // Capital prompts use the country name instead of these lines.
 export const TERRARUM_FACTS: Record<string, string> = {
-  AND: 'In 1993 Andorra adopted its constitution and joined the United Nations, after centuries under two princes.',
+  AND: 'Andorra is a monarchy ruled by two princes, the Bishop of Urgell and the president of France.',
   ARM: 'Armenia became independent from the Soviet Union in 1991. In 301 it became the first state to adopt Christianity as its official religion.',
   ATG: 'In 2017 Hurricane Irma emptied Barbuda, and the whole island was evacuated to Antigua.',
   BLZ: 'Belize became independent in 1981. Guatemala withheld recognition of that border until 1991.',
@@ -16,7 +16,9 @@ export const TERRARUM_FACTS: Record<string, string> = {
   CPV: 'Cape Verde became independent from Portugal in 1975. The islands sit in the Atlantic, west of Senegal.',
   DJI: 'Djibouti became independent from France in 1977. Its port looks onto the Bab el-Mandeb strait.',
   DMA: 'Dominica became independent in 1978. Its name comes from the Latin for Sunday, the day Columbus sighted it.',
+  ERI: 'Eritrea’s flag is green, red, and blue, with a yellow wreath and no white.',
   EST: 'During the Singing Revolution, Estonian song festivals became protests that helped end Soviet rule in 1991.',
+  BFA: 'An armed insurgency has been fought inside Burkina Faso since 2015.',
   FSM: 'The Federated States of Micronesia became independent in 1986 under a compact of free association with the United States.',
   GNB: 'President João Bernardo Vieira of Guinea-Bissau was assassinated by soldiers in 2009. The country, once Portuguese Guinea, became independent in 1974.',
   GNQ: 'Equatorial Guinea is the only sovereign country in Africa where Spanish is an official language.',
@@ -31,6 +33,7 @@ export const TERRARUM_FACTS: Record<string, string> = {
   LUX: 'The 1867 Treaty of London forced Luxembourg to tear down its fortress and stay neutral.',
   JAM: 'Jamaica became independent on 6 August 1962. Its flag is green, gold, and black, with no red, white, or blue.',
   MHL: 'The Marshall Islands became independent in 1986. From 1946 to 1958 the United States tested nuclear weapons at Bikini and Enewetak.',
+  MLT: 'Malta’s flag bears the George Cross, with the words “For Gallantry.”',
   MNG: 'Mongolia uses two time zones: the western provinces sit an hour behind Ulaanbaatar. In 1924 it became the second country with a communist government.',
   MCO: 'Monaco has the shortest coastline of any sovereign country, about 4 kilometers on the Mediterranean. Tradition says François Grimaldi seized its fortress in 1297 dressed as a monk.',
   MDV: 'The Maldives became independent in 1965. It is a chain of coral islands in the Indian Ocean.',
@@ -42,6 +45,7 @@ export const TERRARUM_FACTS: Record<string, string> = {
   NRU: 'Phosphate mining briefly made Nauru one of the richest countries per person, until the deposits ran out.',
   PLW: 'Haruo Remeliik, Palau’s president, was assassinated in 1985. Palau was the last piece of the Pacific trust territory to become independent, in 1994.',
   SGP: 'Singapore became independent in 1965 when Malaysia expelled it from the federation.',
+  SLE: 'Freetown was founded in 1792 as a settlement for people freed from slavery.',
   SMR: 'By tradition San Marino was founded in 301, which would make it the oldest surviving republic.',
   SRB: 'Serbia became its own country in 2006, when Montenegro’s referendum dissolved the union between them.',
   STP: 'Portuguese sailors found São Tomé and Príncipe uninhabited around 1470.',

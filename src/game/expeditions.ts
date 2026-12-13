@@ -1,7 +1,12 @@
 import { COUNTRIES, type Country } from '../data/countries.ts'
 import {
+  ATLANTIC,
   CARIBBEAN,
   DRIVES_LEFT,
+  FLAG_NO_WHITE,
+  FLAG_WORDS,
+  MONARCHY,
+  ONGOING_CONFLICT,
   EQUATOR,
   ASSASSINATED_LEADER,
   FLAG_ANIMAL,
@@ -69,6 +74,9 @@ type Recipe = {
   fact: (country: Country) => string
   pinnedTerrarum?: readonly string[]
   minAnswers?: number
+  tierOverrides?: Readonly<Record<string, 0 | 1 | 2 | 3 | 4>>
+  terrarumNotes?: Readonly<Record<string, string>>
+  aside?: string
 }
 
 const populationText = new Intl.NumberFormat('en-US')
@@ -198,9 +206,9 @@ function displayName(country: Country) {
   return country.name
 }
 
-function terrarumNote(country: Country, aboutCapital: boolean) {
+function terrarumNote(country: Country, aboutCapital: boolean, override?: string) {
   const capital = country.capital
-  const fact = TERRARUM_FACTS[country.id]
+  const fact = override ?? TERRARUM_FACTS[country.id]
   if (!fact) throw new Error(`${country.id} needs a Terrarum fact`)
   if (!aboutCapital || !capital) return fact
   const samePlace = capital.toLowerCase() === country.name.toLowerCase()
@@ -235,6 +243,12 @@ function buildLeg(recipe: Recipe): LegPrompt {
   if (picked.length < minimum) throw new Error(`${recipe.id} has only ${picked.length} answers`)
   const tiers = assignTiers(picked)
   if (recipe.pinnedTerrarum) pinTerrarum(picked, tiers, recipe.pinnedTerrarum, recipe.id)
+  for (const [countryId, tier] of Object.entries(recipe.tierOverrides ?? {})) {
+    if (!picked.some((country) => country.id === countryId)) {
+      throw new Error(`${countryId} is not an answer for ${recipe.id}`)
+    }
+    tiers.set(countryId, tier)
+  }
   const answers: TableAnswer[] = picked.map((country) => {
     const tier = tiers.get(country.id) ?? 0
     const rarity = rarityByIndex(tier)
@@ -251,7 +265,14 @@ function buildLeg(recipe: Recipe): LegPrompt {
       lon: country.lon,
       countryId: country.id,
       fact: recipe.fact(country),
-      note: tier === 4 ? terrarumNote(country, recipe.prompt.toLowerCase().includes('capital')) : '',
+      note:
+        tier === 4
+          ? terrarumNote(
+              country,
+              recipe.prompt.toLowerCase().includes('capital'),
+              recipe.terrarumNotes?.[country.id],
+            )
+          : '',
     }
   })
   const example = answers.find((answer) => answer.tier === 2) ?? answers[Math.floor(answers.length / 2)]
@@ -260,7 +281,7 @@ function buildLeg(recipe: Recipe): LegPrompt {
     prompt: recipe.prompt,
     clue: recipe.clue,
     scope: recipe.scope,
-    aside: territoryAside(recipe.prompt),
+    aside: recipe.aside ?? territoryAside(recipe.prompt),
     answers,
     exampleId: example.id,
   }
@@ -903,6 +924,85 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
         fact: (country) => `${country.name} contains the letter R.`,
       },
       {
+        id: 'atlantic',
+        prompt: 'Name a country that borders the Atlantic Ocean.',
+        clue: 'A coast on that ocean.',
+        scope: 'The Caribbean, the Gulf of Mexico, and the North Sea count. The Mediterranean, the Baltic, and the Black Sea alone do not.',
+        kind: 'country',
+        pick: (country) => ATLANTIC.has(country.id),
+        fact: (country) => `${country.name} has a coast on the Atlantic Ocean.`,
+        tierOverrides: { SLE: 4, KNA: 3, MRT: 2 },
+      },
+      {
+        id: 'flag-words',
+        prompt: 'Name a country that has words on its flag.',
+        clue: 'Writing on the flag, including a motto in the coat of arms.',
+        scope: 'The words have to be written on the flag. A motto that is only a meaning of the colors does not count.',
+        kind: 'country',
+        pick: (country) => FLAG_WORDS.has(country.id),
+        fact: (country) => `${country.name} has words written on its flag.`,
+        tierOverrides: { MLT: 4, SMR: 3 },
+      },
+      {
+        id: 'dollar-currency',
+        prompt: 'Name a country that uses the dollar currency.',
+        clue: 'An official currency called a dollar.',
+        scope: 'Any official currency called a dollar, not only the US dollar.',
+        kind: 'country',
+        pick: (country) => currencyHas(country, 'dollar'),
+        fact: (country) => `${country.name} uses the ${country.currency}.`,
+        tierOverrides: { NAM: 3 },
+        terrarumNotes: { TUV: 'Tuvalu uses the Australian dollar.' },
+      },
+      {
+        id: 'five-letters',
+        prompt: "Name a country that's exactly 5 letters long.",
+        clue: 'Five letters in the English name.',
+        scope: 'The common English name. Spaces and hyphens are not counted.',
+        kind: 'country',
+        pick: (country) => named(country).length === 5,
+        fact: (country) => `${country.name} has exactly five letters.`,
+        tierOverrides: { TON: 4, NRU: 3 },
+        terrarumNotes: { TON: 'Tonga is the only kingdom in the Pacific that was never colonized.' },
+      },
+      {
+        id: 'monarchy',
+        prompt: 'Name a country that is a monarchy.',
+        clue: 'A monarch is the head of state.',
+        scope: 'Sovereign states whose head of state is a monarch in 2026, including the Commonwealth realms.',
+        kind: 'country',
+        pick: (country) => MONARCHY.has(country.id),
+        fact: (country) => `${country.name} is a monarchy.`,
+        tierOverrides: { AND: 4, VAT: 1, BHR: 2, BRN: 2 },
+      },
+      {
+        id: 'flag-no-white',
+        prompt: "Name a country that doesn't contain the color white on its flag.",
+        clue: 'No white anywhere on the flag.',
+        scope: 'White in the emblem counts. Spain is out because its coat of arms includes white.',
+        kind: 'country',
+        pick: (country) => FLAG_NO_WHITE.has(country.id),
+        fact: (country) => `${country.name}'s flag has no white.`,
+        tierOverrides: { ERI: 4, PLW: 3 },
+      },
+      {
+        id: 'conflict',
+        prompt: 'Name a country that is currently in an ongoing conflict.',
+        clue: 'Fighting inside that country.',
+        scope: 'A major or minor armed conflict inside the borders as of December 2026. Skirmishes and spillover footnotes do not count.',
+        kind: 'country',
+        pick: (country) => ONGOING_CONFLICT.has(country.id),
+        fact: (country) => `${country.name} is in an ongoing armed conflict.`,
+        tierOverrides: {
+          RUS: 0, UKR: 0, ISR: 0, PSE: 0, IRN: 0,
+          AFG: 1, SYR: 1, IRQ: 1, SDN: 1, YEM: 1, LBN: 1,
+          SOM: 2, PAK: 2, MMR: 2, ETH: 2, NGA: 2, HTI: 2, COD: 2,
+          LBY: 3, SSD: 3, COL: 3, MLI: 3, NER: 3, CAF: 3, MOZ: 3,
+          BFA: 4,
+        },
+        aside: "The conflict has to be inside the country's borders.",
+      },
+      {
         id: 'drives-left',
         prompt: 'Name a country that drives on the left side of the road.',
         clue: 'Traffic keeps left.',
@@ -1017,6 +1117,7 @@ const MIXED_DAYS: readonly (readonly string[])[] = [
   ['europe', 'pop-over-10m', 'borders-russia', 'two-languages', 'letter-y', 'capital-four', 'euro'],
   ['asia', 'coastline', 'same-letter', 'flag-creature', 'mongol', 'letter-r', 'northern'],
   ['drives-left', 'summer-gold', 'spanish', 'time-zones', 'renamed', 'capital-ends-a', 'franc'],
+  ['atlantic', 'flag-words', 'dollar-currency', 'five-letters', 'monarchy', 'flag-no-white', 'conflict'],
 ]
 
 const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [

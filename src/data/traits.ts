@@ -164,3 +164,49 @@ export const LARGER_THAN_FRANCE = setOf('larger-than-france', [
   'EGY', 'TZA', 'NGA', 'VEN', 'PAK', 'NAM', 'MOZ', 'TUR', 'CHL', 'ZMB', 'MMR', 'AFG', 'SOM', 'CAF',
   'UKR', 'MDG', 'BWA', 'KEN',
 ])
+
+/**
+ * A coast on the Atlantic, including the Caribbean, the Gulf of Mexico, and the North Sea.
+ * A coast on only the Mediterranean, the Baltic, or the Black Sea does not count.
+ */
+export const ATLANTIC = setOf('atlantic', [
+  'AGO', 'ATG', 'ARG', 'BHS', 'BRB', 'BEL', 'BLZ', 'BEN', 'BRA', 'CMR', 'CAN', 'CPV', 'COL', 'CRI',
+  'CUB', 'COD', 'DNK', 'DMA', 'DOM', 'GNQ', 'FRA', 'GAB', 'GMB', 'DEU', 'GHA', 'GRD', 'GTM', 'GIN',
+  'GNB', 'GUY', 'HTI', 'HND', 'ISL', 'IRL', 'CIV', 'JAM', 'LBR', 'MRT', 'MEX', 'MAR', 'NAM', 'NLD',
+  'NIC', 'NGA', 'NOR', 'PAN', 'PRT', 'COG', 'KNA', 'LCA', 'VCT', 'STP', 'SEN', 'SLE', 'ZAF', 'ESP',
+  'SUR', 'TGO', 'TTO', 'GBR', 'USA', 'URY', 'VEN',
+])
+
+/** Readable words on the national flag, including a motto in the coat of arms. */
+export const FLAG_WORDS = setOf('flag-words', [
+  'AFG', 'AND', 'BLZ', 'BRA', 'BRN', 'CRI', 'DOM', 'EGY', 'SLV', 'GNQ', 'GTM', 'HTI', 'IRN', 'IRQ',
+  'MLT', 'NIC', 'PRY', 'SMR', 'SAU', 'ESP', 'VEN',
+])
+
+/** A monarch is the head of state in 2026. Commonwealth realms count. Barbados does not. */
+export const MONARCHY = setOf('monarchy', [
+  'AND', 'ATG', 'AUS', 'BHS', 'BHR', 'BEL', 'BLZ', 'BTN', 'BRN', 'KHM', 'CAN', 'DNK', 'SWZ', 'GRD',
+  'JAM', 'JPN', 'JOR', 'KWT', 'LSO', 'LIE', 'LUX', 'MYS', 'MCO', 'MAR', 'NLD', 'NZL', 'NOR', 'OMN',
+  'PNG', 'QAT', 'KNA', 'LCA', 'VCT', 'SAU', 'SLB', 'ESP', 'SWE', 'THA', 'TON', 'TUV', 'ARE', 'GBR',
+  'VAT',
+])
+
+/** No white anywhere on the national flag, including the emblem. */
+export const FLAG_NO_WHITE = setOf('flag-no-white', [
+  'ALB', 'AGO', 'ARM', 'BHS', 'BGD', 'BRB', 'BEL', 'BEN', 'BOL', 'BFA', 'CMR', 'TCD', 'CHN', 'COL',
+  'COG', 'COD', 'ERI', 'ETH', 'GAB', 'DEU', 'GHA', 'GRD', 'GIN', 'GNB', 'JAM', 'KAZ', 'KGZ', 'LIE',
+  'LTU', 'MKD', 'MWI', 'MLI', 'MRT', 'MUS', 'MDA', 'MNG', 'MNE', 'MAR', 'PLW', 'ROU', 'RWA', 'VCT',
+  'STP', 'SEN', 'LKA', 'SWE', 'TZA', 'UKR', 'VUT', 'VNM', 'ZMB',
+])
+
+/**
+ * An armed conflict inside the country as of December 2026.
+ * Israel and Palestine are included. Spillover-only countries are left out.
+ */
+export const ONGOING_CONFLICT = setOf('ongoing-conflict', [
+  'RUS', 'UKR', 'ISR', 'PSE', 'IRN',
+  'AFG', 'SYR', 'IRQ', 'SDN', 'YEM', 'LBN',
+  'SOM', 'PAK', 'MMR', 'ETH', 'NGA', 'HTI', 'COD',
+  'LBY', 'SSD', 'COL', 'MLI', 'NER', 'CAF', 'MOZ',
+  'BFA',
+])
