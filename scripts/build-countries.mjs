@@ -112,6 +112,9 @@ const countries = selected
 
 const indexByIso = new Map(countries.map((country, index) => [country.id, index + 1]))
 indexByIso.set('KOS', indexByIso.get('UNK') ?? 0)
+// Natural Earth uses SDS for South Sudan and SAH for Western Sahara.
+indexByIso.set('SDS', indexByIso.get('SSD') ?? 0)
+indexByIso.set('SAH', indexByIso.get('MAR') ?? 0)
 
 const grid = new Uint8Array(WIDTH * HEIGHT)
 
