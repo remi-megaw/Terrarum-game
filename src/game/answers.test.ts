@@ -41,7 +41,14 @@ describe('answer matching', () => {
   it('accepts aliases and rejects ambiguous names', () => {
     expect(matchTable('USA', COUNTRY_TABLE)).toMatchObject({ ok: true, id: 'USA', corrected: false })
     expect(matchTable('UK', COUNTRY_TABLE)).toMatchObject({ ok: true, id: 'GBR', corrected: false })
-    expect(matchTable('Congo', COUNTRY_TABLE)).toMatchObject({ ok: false, reason: 'ambiguous' })
+    expect(matchTable('Congo', COUNTRY_TABLE)).toMatchObject({ ok: true, id: 'COD', corrected: false })
+    expect(matchTable('the Congo', COUNTRY_TABLE)).toMatchObject({ ok: true, id: 'COD' })
+    const vowels = dailyChapter(new Date('2026-12-14T17:00:00-05:00')).legs.find((leg) => leg.id === 'two-vowels')
+    expect(vowels).toBeTruthy()
+    if (vowels) {
+      expect(matchTable('Congo', vowels.answers)).toMatchObject({ ok: true, id: 'COD' })
+      expect(matchTable('Republic of the Congo', vowels.answers)).toMatchObject({ ok: true, id: 'COG' })
+    }
     expect(matchTable('Korea', COUNTRY_TABLE)).toMatchObject({ ok: false, reason: 'ambiguous' })
     expect(matchTable('DR Congo', COUNTRY_TABLE)).toMatchObject({ ok: true, id: 'COD', corrected: false })
   })

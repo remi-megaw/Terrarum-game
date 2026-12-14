@@ -33,7 +33,12 @@ function expandAbbreviations(value: string) {
     .join(' ')
 }
 
-const AMBIGUOUS = new Set<string>(['congo', 'korea'])
+const AMBIGUOUS = new Set<string>(['korea'])
+
+/** Bare "Congo" means the Democratic Republic of the Congo, not the Republic of the Congo. */
+const PREFERRED: Record<string, string> = {
+  congo: 'COD',
+}
 {
   const owner = new Map<string, string>()
   for (const country of COUNTRIES) {
@@ -75,6 +80,12 @@ export function matchTable(raw: string, entries: readonly TableEntry[]): TableMa
   const key = expandAbbreviations(typed)
   const abbreviated = key !== typed
   if (!key) return { ok: false, reason: 'empty' }
+  const preferred = PREFERRED[key]
+  if (preferred) {
+    return entries.some((entry) => entry.id === preferred)
+      ? { ok: true, id: preferred, corrected: false }
+      : { ok: false, reason: 'unknown' }
+  }
   if (AMBIGUOUS.has(key)) return { ok: false, reason: 'ambiguous' }
 
   const exactIds = new Set<string>()
