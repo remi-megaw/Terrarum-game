@@ -127,6 +127,7 @@ describe('expeditions', () => {
           'monarchy',
           'flag-no-white',
           'conflict',
+          'wonders',
         ])
         if (!placedByHand.has(leg.id)) {
           expect(odyssey).toBe(Math.max(0, Math.min(count - terrarumCount - 1, odysseyWanted)))
@@ -328,6 +329,26 @@ describe('expeditions', () => {
     expect(day.legs[2].answers.find((answer) => answer.countryId === 'TUV')?.note).toBe(
       'Tuvalu uses the Australian dollar.',
     )
+  })
+
+  it('builds the December 14 journey', () => {
+    const day = dailyChapter(new Date('2026-12-14T17:00:00-05:00'))
+    expect(day.legs.map((leg) => leg.prompt)).toEqual([
+      'Name a country ranked in the top 50 of the Global Peace Index.',
+      'Name a country that has exactly 2 vowels (y does not count as a vowel).',
+      'Name a country who has an active volcano.',
+      'Name a country whose most popular sport is football (soccer).',
+      'Name a country that has been home to one of the Seven Wonders of the Ancient or Modern World.',
+      'Name a country that has a coastline on the Mediterranean Sea.',
+      'Name a country whose name contains a double letter.',
+    ])
+    const terrarum = day.legs.map((leg) =>
+      leg.answers
+        .filter((answer) => answer.tier === 4)
+        .map((answer) => answer.countryId)
+        .sort(),
+    )
+    expect(terrarum).toEqual([['MNE'], ['BTN'], ['KNA'], ['PLW', 'TUV'], ['IRQ'], ['MLT'], ['MHL']])
   })
 
   it('keeps the first expedition open on the first unlock day and locks the rest', () => {

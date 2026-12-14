@@ -1,7 +1,11 @@
 import { COUNTRIES, type Country } from '../data/countries.ts'
 import {
+  ACTIVE_VOLCANO,
   ATLANTIC,
   CARIBBEAN,
+  FOOTBALL,
+  PEACE_TOP_50,
+  SEVEN_WONDERS,
   DRIVES_LEFT,
   FLAG_NO_WHITE,
   FLAG_WORDS,
@@ -1003,6 +1007,102 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
         aside: "The conflict has to be inside the country's borders.",
       },
       {
+        id: 'peace-top-50',
+        prompt: 'Name a country ranked in the top 50 of the Global Peace Index.',
+        clue: 'Among the 50 most peaceful in the 2025 index.',
+        scope: 'The 2025 Global Peace Index, ranks 1 through 50. A tie inside that range counts.',
+        kind: 'country',
+        pick: (country) => PEACE_TOP_50.has(country.id),
+        fact: (country) => `${country.name} is in the top 50 of the 2025 Global Peace Index.`,
+      },
+      {
+        id: 'two-vowels',
+        prompt: 'Name a country that has exactly 2 vowels (y does not count as a vowel).',
+        clue: 'Exactly two of A, E, I, O, or U.',
+        scope: 'The common English name. Y does not count. The name has exactly two vowels.',
+        kind: 'country',
+        pick: (country) => {
+          const vowels = new Set(['a', 'e', 'i', 'o', 'u'])
+          let count = 0
+          for (const letter of named(country)) if (vowels.has(letter)) count += 1
+          return count === 2
+        },
+        tierOverrides: { BTN: 4, TON: 3 },
+        fact: (country) => `${country.name} has exactly two vowels.`,
+      },
+      {
+        id: 'active-volcano',
+        prompt: 'Name a country who has an active volcano.',
+        clue: 'A volcano that has erupted in the last 12,000 years.',
+        scope: 'On the country’s own land. A volcano only on a distant territory does not count.',
+        kind: 'country',
+        pick: (country) => ACTIVE_VOLCANO.has(country.id),
+        fact: (country) => `${country.name} has a volcano that has erupted in the last 12,000 years.`,
+      },
+      {
+        id: 'football',
+        prompt: 'Name a country whose most popular sport is football (soccer).',
+        clue: 'Association football is the favorite sport.',
+        scope: 'Left out when cricket, rugby, baseball, basketball, American football, Australian football, ice hockey, Gaelic games, archery, or wrestling is the clearer favorite.',
+        kind: 'country',
+        pick: (country) => FOOTBALL.has(country.id),
+        fact: (country) => `Football is the most popular sport in ${country.name}.`,
+      },
+      {
+        id: 'wonders',
+        prompt: 'Name a country that has been home to one of the Seven Wonders of the Ancient or Modern World.',
+        clue: 'An ancient wonder, or one of the 2007 New Seven Wonders.',
+        scope: 'The Seven Wonders of the Ancient World and the 2007 New Seven Wonders. Later lists do not count.',
+        kind: 'country',
+        pick: (country) => SEVEN_WONDERS.has(country.id),
+        tierOverrides: {
+          EGY: 0,
+          CHN: 0,
+          ITA: 1,
+          IND: 1,
+          BRA: 1,
+          PER: 2,
+          MEX: 2,
+          GRC: 3,
+          JOR: 3,
+          TUR: 3,
+          IRQ: 4,
+        },
+        terrarumNotes: {
+          IRQ: 'The Hanging Gardens of Babylon, one of the Seven Wonders of the Ancient World, stood in what is now Iraq.',
+        },
+        fact: (country) => `${country.name} has been home to one of the Seven Wonders.`,
+      },
+      {
+        id: 'med-coast',
+        prompt: 'Name a country that has a coastline on the Mediterranean Sea.',
+        clue: 'A coast on that sea.',
+        scope: 'The country’s own Mediterranean coast. A coast only on the Black Sea or the Atlantic does not count.',
+        kind: 'country',
+        pick: (country) => MEDITERRANEAN.has(country.id),
+        fact: (country) => `${country.name} has a coastline on the Mediterranean Sea.`,
+      },
+      {
+        id: 'double-letter',
+        prompt: 'Name a country whose name contains a double letter.',
+        clue: 'The same letter twice in a row.',
+        scope: 'Inside one word of the common English name. A hyphen does not break the word.',
+        kind: 'country',
+        pick: (country) =>
+          country.name
+            .normalize('NFD')
+            .replace(/\p{M}/gu, '')
+            .toLowerCase()
+            .split(/[^a-z]+/)
+            .some((word) => {
+              for (let index = 1; index < word.length; index += 1) {
+                if (word[index] === word[index - 1]) return true
+              }
+              return false
+            }),
+        fact: (country) => `${country.name} has a double letter in its name.`,
+      },
+      {
         id: 'drives-left',
         prompt: 'Name a country that drives on the left side of the road.',
         clue: 'Traffic keeps left.',
@@ -1118,6 +1218,7 @@ const MIXED_DAYS: readonly (readonly string[])[] = [
   ['asia', 'coastline', 'same-letter', 'flag-creature', 'mongol', 'letter-r', 'northern'],
   ['drives-left', 'summer-gold', 'spanish', 'time-zones', 'renamed', 'capital-ends-a', 'franc'],
   ['atlantic', 'flag-words', 'dollar-currency', 'five-letters', 'monarchy', 'flag-no-white', 'conflict'],
+  ['peace-top-50', 'two-vowels', 'active-volcano', 'football', 'wonders', 'med-coast', 'double-letter'],
 ]
 
 const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [

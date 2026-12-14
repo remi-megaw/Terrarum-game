@@ -53,6 +53,52 @@ export const EQUATOR = setOf('equator', [
   'ECU', 'COL', 'BRA', 'STP', 'GAB', 'COG', 'COD', 'UGA', 'KEN', 'SOM', 'MDV', 'IDN', 'KIR',
 ])
 
+/** 2025 Global Peace Index, ranks 1 through 50. Tied ranks inside that range count. */
+export const PEACE_TOP_50 = setOf('peace-top-50', [
+  'ISL', 'IRL', 'NZL', 'AUT', 'CHE', 'SGP', 'PRT', 'DNK', 'SVN', 'FIN', 'CZE', 'JPN', 'MYS', 'NLD',
+  'CAN', 'BEL', 'HUN', 'AUS', 'HRV', 'DEU', 'BTN', 'LVA', 'LTU', 'EST', 'ESP', 'MUS', 'QAT', 'SVK',
+  'BGR', 'GBR', 'KWT', 'NOR', 'ITA', 'MNE', 'SWE', 'POL', 'MNG', 'ROU', 'VNM', 'TWN', 'KOR', 'OMN',
+  'BWA', 'TLS', 'GRC', 'ARG', 'LAO', 'URY', 'IDN', 'NAM',
+])
+
+/**
+ * A Holocene volcano on the country's own land, erupted within the last 12,000 years.
+ * A volcano only on a distant overseas territory does not count.
+ */
+export const ACTIVE_VOLCANO = setOf('active-volcano', [
+  'DZA', 'ARG', 'ARM', 'AUS', 'AZE', 'BOL', 'MMR', 'CPV', 'CMR', 'CAN', 'TCD', 'CHL', 'CHN', 'COL',
+  'CRI', 'DJI', 'DMA', 'COD', 'ECU', 'SLV', 'GNQ', 'ERI', 'ETH', 'FJI', 'GEO', 'DEU', 'GRC', 'GRD',
+  'GTM', 'HND', 'ISL', 'IND', 'IDN', 'IRN', 'ITA', 'JPN', 'JOR', 'KEN', 'MEX', 'MNG', 'NZL', 'NIC',
+  'NER', 'PRK', 'NOR', 'PAN', 'PNG', 'PER', 'PHL', 'PRT', 'RUS', 'RWA', 'KNA', 'LCA', 'VCT', 'WSM',
+  'SAU', 'SLB', 'KOR', 'ESP', 'SDN', 'SYR', 'TWN', 'TZA', 'TON', 'TUR', 'UGA', 'COM', 'USA', 'VUT',
+  'VNM', 'YEM',
+])
+
+/**
+ * Association football is the most popular sport.
+ * Left out when cricket, rugby, baseball, basketball, American football, Australian football,
+ * ice hockey, Gaelic games, archery, or wrestling is the clearer favorite.
+ */
+export const FOOTBALL = setOf('football', [
+  'AFG', 'ALB', 'DZA', 'AND', 'AGO', 'ARG', 'ARM', 'AUT', 'AZE', 'BHR', 'BRB', 'BLR', 'BEL', 'BLZ',
+  'BEN', 'BOL', 'BIH', 'BWA', 'BRA', 'BRN', 'BGR', 'BFA', 'BDI', 'CPV', 'KHM', 'CMR', 'CAF', 'TCD', 'CIV',
+  'CHL', 'CHN', 'COL', 'COM', 'COG', 'COD', 'CRI', 'HRV', 'CYP', 'CZE', 'DNK', 'DJI', 'DMA', 'TLS',
+  'ECU', 'EGY', 'SLV', 'GNQ', 'ERI', 'SWZ', 'ETH', 'FRA', 'GAB', 'GMB', 'GEO', 'DEU', 'GHA', 'GRC', 'GRD',
+  'GTM', 'GIN', 'GNB', 'HTI', 'HND', 'HUN', 'ISL', 'IDN', 'IRN', 'IRQ', 'ISR', 'ITA', 'JAM', 'JOR', 'KAZ',
+  'KEN', 'KIR', 'PRK', 'KOR', 'KWT', 'KGZ', 'LAO', 'LBN', 'LSO', 'LBR', 'LBY', 'LIE', 'LUX', 'MDG',
+  'MWI', 'MYS', 'MDV', 'MLI', 'MLT', 'MRT', 'MUS', 'MEX', 'FSM', 'MDA', 'MCO', 'MNE', 'MAR', 'MOZ',
+  'MMR', 'NAM', 'NPL', 'NLD', 'NER', 'NGA', 'MKD', 'NOR', 'OMN', 'PLW', 'PSE', 'PNG', 'PRY', 'PER', 'POL',
+  'PRT', 'QAT', 'ROU', 'RUS', 'RWA', 'KNA', 'LCA', 'VCT', 'SMR', 'STP', 'SAU', 'SEN', 'SRB', 'SYC',
+  'SLE', 'SGP', 'SVK', 'SVN', 'SLB', 'SOM', 'ZAF', 'SSD', 'ESP', 'SDN', 'SUR', 'SWE', 'CHE', 'SYR',
+  'TJK', 'TZA', 'THA', 'TGO', 'TUN', 'TUR', 'TKM', 'TUV', 'UGA', 'UKR', 'ARE', 'GBR', 'UNK', 'URY', 'UZB',
+  'VUT', 'VNM', 'YEM', 'ZMB', 'ZWE',
+])
+
+/** Home to a Seven Wonder of the Ancient World or the 2007 New Seven Wonders. */
+export const SEVEN_WONDERS = setOf('seven-wonders', [
+  'EGY', 'CHN', 'ITA', 'IND', 'BRA', 'PER', 'MEX', 'GRC', 'JOR', 'TUR', 'IRQ',
+])
+
 /** A Mediterranean coastline. */
 export const MEDITERRANEAN = setOf('mediterranean', [
   'ESP', 'FRA', 'MCO', 'ITA', 'MLT', 'SVN', 'HRV', 'BIH', 'MNE', 'ALB', 'GRC', 'TUR', 'CYP', 'SYR',
