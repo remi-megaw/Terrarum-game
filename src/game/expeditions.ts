@@ -1013,6 +1013,9 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
         scope: 'The 2025 Global Peace Index, ranks 1 through 50. A tie inside that range counts.',
         kind: 'country',
         pick: (country) => PEACE_TOP_50.has(country.id),
+        terrarumNotes: {
+          MNE: 'Montenegro ranks 34th on the 2025 Global Peace Index.',
+        },
         fact: (country) => `${country.name} is in the top 50 of the 2025 Global Peace Index.`,
       },
       {
@@ -1037,6 +1040,10 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
         scope: 'On the country’s own land. A volcano only on a distant territory does not count.',
         kind: 'country',
         pick: (country) => ACTIVE_VOLCANO.has(country.id),
+        tierOverrides: { GEO: 4, KNA: 2 },
+        terrarumNotes: {
+          GEO: 'Mount Kazbek, in Georgia’s Caucasus, is a dormant volcano and one of the country’s highest peaks.',
+        },
         fact: (country) => `${country.name} has a volcano that has erupted in the last 12,000 years.`,
       },
       {
@@ -1046,6 +1053,11 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
         scope: 'Left out when cricket, rugby, baseball, basketball, American football, Australian football, ice hockey, Gaelic games, archery, or wrestling is the clearer favorite.',
         kind: 'country',
         pick: (country) => FOOTBALL.has(country.id),
+        tierOverrides: { MUS: 4, UNK: 4, PLW: 3, TUV: 3 },
+        terrarumNotes: {
+          MUS: 'Mauritius’s national football team is nicknamed Club M. It has never qualified for a World Cup.',
+          UNK: 'Kosovo joined FIFA and UEFA in 2016 and played its first official international that year.',
+        },
         fact: (country) => `Football is the most popular sport in ${country.name}.`,
       },
       {

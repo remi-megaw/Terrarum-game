@@ -127,6 +127,7 @@ describe('expeditions', () => {
           'monarchy',
           'flag-no-white',
           'conflict',
+          'football',
           'wonders',
         ])
         if (!placedByHand.has(leg.id)) {
@@ -348,7 +349,7 @@ describe('expeditions', () => {
         .map((answer) => answer.countryId)
         .sort(),
     )
-    expect(terrarum).toEqual([['MNE'], ['BTN'], ['KNA'], ['PLW', 'TUV'], ['IRQ'], ['MLT'], ['MHL']])
+    expect(terrarum).toEqual([['MNE'], ['BTN'], ['GEO'], ['MUS', 'UNK'], ['IRQ'], ['MLT'], ['MHL']])
   })
 
   it('keeps the first expedition open on the first unlock day and locks the rest', () => {
