@@ -64,5 +64,6 @@ export const TERRARUM_FACTS: Record<string, string> = {
   TWN: 'In 1949 the Republic of China government moved to Taiwan after losing the civil war on the mainland.',
   UNK: 'Kosovo declared independence from Serbia on 17 February 2008.',
   URY: 'Uruguay hosted and won the first FIFA World Cup, in 1930.',
+  UZB: 'Lina Cheryazova won Uzbekistan’s Winter Olympic gold in aerials at Lillehammer in 1994.',
   VAT: 'The Lateran Treaty of 1929 created Vatican City as an independent state inside Rome.',
 }

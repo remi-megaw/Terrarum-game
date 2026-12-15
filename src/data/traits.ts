@@ -246,6 +246,64 @@ export const FLAG_NO_WHITE = setOf('flag-no-white', [
 ])
 
 /**
+ * Four or more colors on the national flag, emblem included.
+ * Two shades of one color count once. Gold counts as yellow. Maroon counts as red.
+ * Afghanistan’s current flag is black and white, so it is left out.
+ */
+export const FLAG_OVER_THREE_COLORS = setOf('flag-over-three', [
+  'AND', 'ATG', 'AZE', 'BLZ', 'BRA', 'BRN', 'CAF', 'CPV', 'COM', 'CRI', 'HRV', 'DJI', 'DMA', 'DOM',
+  'TLS', 'ECU', 'EGY', 'SLV', 'GNQ', 'ERI', 'SWZ', 'ETH', 'FJI', 'GMB', 'GHA', 'GTM', 'GNB', 'GUY',
+  'HTI', 'IND', 'IRQ', 'JOR', 'KEN', 'KIR', 'KOR', 'KWT', 'LSO', 'LBY', 'MYS', 'MUS', 'MEX',
+  'MDA', 'MNE', 'MOZ', 'MMR', 'NAM', 'NIC', 'PSE', 'PNG', 'PRY', 'PHL', 'KNA', 'LCA', 'STP', 'SMR',
+  'SYC', 'SVN', 'SLB', 'ZAF', 'SSD', 'ESP', 'LKA', 'SDN', 'SUR', 'SYR', 'TJK', 'TZA', 'TGO',
+  'TKM', 'TUV', 'UGA', 'ARE', 'UZB', 'VUT', 'VEN', 'ZMB', 'ZWE',
+])
+
+/** A gold medal at the Winter Olympics, through Milano Cortina 2026. */
+export const WINTER_GOLD = setOf('winter-gold', [
+  'AUS', 'AUT', 'BLR', 'BEL', 'BRA', 'BGR', 'CAN', 'CHN', 'HRV', 'CZE', 'EST', 'FIN', 'FRA', 'DEU',
+  'GBR', 'HUN', 'ITA', 'JPN', 'KAZ', 'LVA', 'LIE', 'NLD', 'NZL', 'NOR', 'POL', 'RUS', 'SVK', 'SVN',
+  'KOR', 'ESP', 'SWE', 'CHE', 'UKR', 'USA', 'UZB',
+])
+
+/**
+ * A named desert on the country’s own land.
+ * Sand dunes only nicknamed deserts, and polar ice, are left out.
+ */
+export const DESERT = setOf('desert', [
+  'AFG', 'DZA', 'AGO', 'ARG', 'AUS', 'BWA', 'TCD', 'CHL', 'CHN', 'COL', 'DJI', 'EGY', 'ERI', 'ETH',
+  'IND', 'IDN', 'IRN', 'IRQ', 'ISR', 'JOR', 'KAZ', 'KEN', 'KWT', 'LBY', 'MLI', 'MRT', 'MEX', 'MNG',
+  'MAR', 'NAM', 'NER', 'OMN', 'PAK', 'PSE', 'PER', 'QAT', 'RUS', 'SAU', 'SEN', 'SOM', 'ZAF', 'ESP',
+  'SDN', 'SYR', 'TUN', 'TUR', 'TKM', 'UKR', 'ARE', 'USA', 'UZB', 'VEN', 'YEM',
+])
+
+/** Head of state or head of government in office in December 2026. Governors-general are left out. */
+export const FEMALE_LEADER = setOf('female-leader', [
+  'BRB', 'BIH', 'BGR', 'CRI', 'DNK', 'DMA', 'EST', 'ISL', 'IND', 'IRL', 'ITA', 'JPN', 'UNK', 'LIE',
+  'MLT', 'MHL', 'MEX', 'MDA', 'MAR', 'NAM', 'MKD', 'PER', 'SVN', 'SUR', 'TZA', 'TTO', 'TUN', 'VAT',
+  'VEN', 'COD',
+])
+
+/** A union republic that became a sovereign state when the Soviet Union dissolved in 1991. */
+export const SOVIET_INDEPENDENCE = setOf('soviet-independence', [
+  'ARM', 'AZE', 'BLR', 'EST', 'GEO', 'KAZ', 'KGZ', 'LVA', 'LTU', 'MDA', 'RUS', 'TJK', 'TKM', 'UKR',
+  'UZB',
+])
+
+/**
+ * World Bank low-income or lower-middle-income economies for the current fiscal year.
+ * There is no official "third world" list. Upper-middle-income countries are left out.
+ */
+export const DEVELOPING_INCOME = setOf('developing-income', [
+  'AFG', 'BFA', 'BDI', 'CAF', 'TCD', 'COD', 'ERI', 'ETH', 'GMB', 'GNB', 'PRK', 'LBR', 'MDG', 'MWI',
+  'MLI', 'MOZ', 'NER', 'RWA', 'SLE', 'SOM', 'SSD', 'SDN', 'SYR', 'UGA', 'YEM',
+  'AGO', 'BGD', 'BEN', 'BTN', 'BOL', 'KHM', 'CMR', 'COM', 'COG', 'CIV', 'DJI', 'EGY', 'SWZ', 'GHA',
+  'GIN', 'HTI', 'HND', 'IND', 'KEN', 'KIR', 'KGZ', 'LAO', 'LBN', 'LSO', 'MRT', 'MAR', 'MMR', 'NAM',
+  'NPL', 'NIC', 'NGA', 'PAK', 'PNG', 'STP', 'SEN', 'SLB', 'TJK', 'TZA', 'TLS', 'TGO', 'TUN', 'UZB',
+  'VUT', 'VEN', 'PSE', 'ZMB', 'ZWE',
+])
+
+/**
  * An armed conflict inside the country as of December 2026.
  * Israel and Palestine are included. Spillover-only countries are left out.
  */

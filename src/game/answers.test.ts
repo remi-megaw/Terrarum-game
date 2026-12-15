@@ -136,6 +136,8 @@ describe('expeditions', () => {
           'conflict',
           'football',
           'wonders',
+          'flag-over-three',
+          'winter-gold',
         ])
         if (!placedByHand.has(leg.id)) {
           expect(odyssey).toBe(Math.max(0, Math.min(count - terrarumCount - 1, odysseyWanted)))
@@ -357,6 +359,31 @@ describe('expeditions', () => {
         .sort(),
     )
     expect(terrarum).toEqual([['MNE'], ['BTN'], ['GEO'], ['MUS', 'UNK'], ['IRQ'], ['MLT'], ['MHL']])
+  })
+
+  it('builds the December 15 journey', () => {
+    const day = dailyChapter(new Date('2026-12-15T17:00:00-05:00'))
+    expect(day.legs.map((leg) => leg.prompt)).toEqual([
+      'Name a country that has more than 3 colors on its flag.',
+      'Name a country that has won gold in the Winter Olympics.',
+      'Name a country that has a desert.',
+      'Name a country that has a female leader.',
+      'Name a country that gained independence from the Soviet Union.',
+      "Name a country that doesn't contain the letter n.",
+      'Name a country that is classified as a 3rd world country.',
+    ])
+    const terrarum = day.legs.map((leg) =>
+      leg.answers
+        .filter((answer) => answer.tier === 4)
+        .map((answer) => answer.countryId)
+        .sort(),
+    )
+    expect(terrarum).toEqual([['MUS'], ['UZB'], ['DJI'], ['VAT'], ['EST'], ['TUV'], ['KIR']])
+    expect(day.legs[1].answers.some((answer) => answer.countryId === 'BRA')).toBe(true)
+    expect(day.legs[1].answers.some((answer) => answer.countryId === 'GEO')).toBe(false)
+    expect(day.legs[4].answers.map((answer) => answer.countryId).sort()).toEqual(
+      ['ARM', 'AZE', 'BLR', 'EST', 'GEO', 'KAZ', 'KGZ', 'LTU', 'LVA', 'MDA', 'RUS', 'TJK', 'TKM', 'UKR', 'UZB'].sort(),
+    )
   })
 
   it('keeps the first expedition open on the first unlock day and locks the rest', () => {
