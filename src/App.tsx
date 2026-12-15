@@ -11,7 +11,8 @@ import { RarityScale } from './components/RarityScale.tsx'
 import { SkyBackground } from './components/SkyBackground.tsx'
 import { TopBar } from './components/TopBar.tsx'
 import { archiveCalendar, CHAPTERS, dailyChapter, easternDate, unlockedChapterCount, type CalendarDay } from './game/expeditions.ts'
-import { RARITY_LEVELS, PERFECT_CHAPTER, distanceKilometers, voyageStanding } from './game/scoring.ts'
+import { RARITY_LEVELS, distanceKilometers } from './game/scoring.ts'
+import { ScoreCurve } from './components/ScoreCurve.tsx'
 import { loadSave, writeSave } from './game/storage.ts'
 import { useExpedition, type Award } from './game/useExpedition.ts'
 import type { ThemeName } from './types.ts'
@@ -483,13 +484,7 @@ function Results({
 }) {
   return (
     <>
-      <p className="question-panel">
-        {heading}
-        <br />
-        Score {score}/{PERFECT_CHAPTER}
-        <br />
-        {practice ? 'Not counted toward the leaderboard.' : `Better than ${voyageStanding(score)}%`}
-      </p>
+      <ScoreCurve heading={heading} score={score} practice={practice} />
       <ul className="result-list">
         {results.map((result, index) => {
           const leg = legs[index]

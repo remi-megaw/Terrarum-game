@@ -30,9 +30,30 @@ export function rarityByIndex(index: number) {
   return RARITY_LEVELS[Math.min(4, Math.max(0, index))] ?? RARITY_LEVELS[0]
 }
 
+/** Voyage-score bands, each 140 points, colored with that rarity's swatch. */
+export function voyageBand(score: number) {
+  const clamped = Math.min(PERFECT_CHAPTER, Math.max(0, Math.round(score)))
+  const index = clamped === 0 ? 0 : Math.min(4, Math.ceil(clamped / 140) - 1)
+  return RARITY_LEVELS[index]
+}
+
+const STANDING_CENTER = 0.45
+const STANDING_STEEPNESS = 7.5
+
+function scorePlace(score: number) {
+  return Math.min(1, Math.max(0, score / PERFECT_CHAPTER))
+}
+
 /** Where a voyage score sits on the 700-point scale, as a percent of scores it outranks. */
 export function voyageStanding(score: number) {
-  const place = Math.min(1, Math.max(0, score / PERFECT_CHAPTER))
-  const percent = 100 / (1 + Math.exp(-7.5 * (place - 0.45)))
+  const place = scorePlace(score)
+  const percent = 100 / (1 + Math.exp(-STANDING_STEEPNESS * (place - STANDING_CENTER)))
   return Math.round(Math.min(99, Math.max(0, percent)))
+}
+
+/** Height of the score curve at this voyage score. The peak, at 315, is 1. */
+export function voyageDensity(score: number) {
+  const z = STANDING_STEEPNESS * (scorePlace(score) - STANDING_CENTER)
+  const logistic = Math.exp(-z)
+  return (4 * logistic) / (1 + logistic) ** 2
 }
