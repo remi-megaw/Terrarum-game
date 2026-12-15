@@ -12,6 +12,7 @@ export type LegResult = {
 
 export type RunSave = {
   chapterId: string
+  date: string
   leg: number
   remaining: number
   countdown: number
@@ -20,6 +21,16 @@ export type RunSave = {
   revealReady: boolean
   results: LegResult[]
   practice: boolean
+  award: {
+    label: string
+    rarityName: string
+    points: number
+    swatch: string
+    note: string
+  } | null
+  reward: string | null
+  feedback: string | null
+  marker: { lat: number; lon: number; countryId: string } | null
 }
 
 export type ChapterScore = {

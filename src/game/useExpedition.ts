@@ -12,8 +12,9 @@ import {
   easternDate,
   utcDate,
 } from './expeditions.ts'
+import { isReplay, nextDiscovered, recordFirstScore, resumableRun } from './run.ts'
 import { rarityByIndex } from './scoring.ts'
-import { loadSave, writeSave, type ChapterScore, type LegResult, type SaveData } from './storage.ts'
+import { loadSave, writeSave, type ChapterScore, type LegResult, type RunSave, type SaveData } from './storage.ts'
 
 export type Award = {
   label: string
@@ -71,7 +72,7 @@ export function useExpedition(audio: ToneAudio) {
   const [marker, setMarker] = useState<GeoPoint | null>(null)
   const [revealReady, setRevealReady] = useState(true)
   const [discovered, setDiscovered] = useState<string[]>(saveRef.current.discovered)
-  const [scores] = useState<Record<string, ChapterScore>>({})
+  const [scores, setScores] = useState<Record<string, ChapterScore>>(saveRef.current.chapters)
   const [pickedId, setPickedId] = useState(CHAPTERS[0].id)
   const [completedDays, setCompletedDays] = useState<string[]>(saveRef.current.completedDays ?? [])
   const journeyDateRef = useRef<string | null>(null)
@@ -87,6 +88,24 @@ export function useExpedition(audio: ToneAudio) {
   const expiredId = useRef('')
   const busy = useRef(false)
   const lookToken = useRef(1)
+  const practiceRef = useRef(practice)
+  practiceRef.current = practice
+  const scoreRef = useRef(score)
+  scoreRef.current = score
+  const remainingRef = useRef(remaining)
+  remainingRef.current = remaining
+  const countdownRef = useRef(countdown)
+  countdownRef.current = countdown
+  const revealReadyRef = useRef(revealReady)
+  revealReadyRef.current = revealReady
+  const awardRef = useRef(award)
+  awardRef.current = award
+  const rewardRef = useRef(reward)
+  rewardRef.current = reward
+  const feedbackRef = useRef(feedback)
+  feedbackRef.current = feedback
+  const markerRef = useRef(marker)
+  markerRef.current = marker
 
   const chapter = chapterById(chapterId)
   const prompt = chapter.legs[leg] ?? chapter.legs[0]
@@ -96,12 +115,34 @@ export function useExpedition(audio: ToneAudio) {
     writeSave(saveRef.current)
   }, [])
 
+  const snapshotRun = useCallback((): RunSave | null => {
+    const current = phaseRef.current
+    if (current !== 'countdown' && current !== 'question' && current !== 'reveal') return null
+    return {
+      chapterId: chapterRef.current,
+      date: journeyDateRef.current ?? easternDate(),
+      leg: legRef.current,
+      remaining: remainingRef.current,
+      countdown: countdownRef.current,
+      score: scoreRef.current,
+      phase: current,
+      revealReady: current === 'reveal' ? true : revealReadyRef.current,
+      results: resultsRef.current,
+      practice: practiceRef.current,
+      award: awardRef.current,
+      reward: rewardRef.current,
+      feedback: feedbackRef.current,
+      marker: markerRef.current,
+    }
+  }, [])
+
   useEffect(() => {
+    const snap = snapshotRun()
+    if (!snap) return
     persist((save) => {
-      save.run = null
-      save.chapters = {}
+      save.run = snap
     })
-  }, [persist])
+  }, [persist, snapshotRun, phase, leg, score, results, remaining, countdown, revealReady, practice, award, reward, feedback, marker])
 
   useEffect(() => {
     if (phase !== 'countdown') return
@@ -181,10 +222,8 @@ export function useExpedition(audio: ToneAudio) {
       }
       setResults((currentResults) => [...currentResults, nextResult])
       setScore((value) => value + answer.points)
-      const known = new Set(saveRef.current.discovered)
-      const fresh = !known.has(answer.countryId)
-      if (fresh) {
-        const nextFound = [...saveRef.current.discovered, answer.countryId]
+      const nextFound = nextDiscovered(saveRef.current.discovered, answer.countryId, practiceRef.current)
+      if (nextFound) {
         const achievements = achievementsFor(nextFound)
         setDiscovered(nextFound)
         persist((save) => {
@@ -193,7 +232,7 @@ export function useExpedition(audio: ToneAudio) {
         })
       }
       const accepted = match.corrected ? `Accepted as ${answer.label}.` : ''
-      const passport = fresh ? 'New country in the passport!' : ''
+      const passport = nextFound ? 'New country in the passport!' : ''
       const rarity = rarityByIndex(answer.tier)
       setAward({
         label: answer.label,
@@ -223,39 +262,76 @@ export function useExpedition(audio: ToneAudio) {
     setRevealReady(true)
   }, [])
 
-  const setOut = useCallback((id: string, date?: string | null) => {
-    journeyDateRef.current = date ?? null
-    const next = chapterById(id)
-    busy.current = false
-    expiredId.current = ''
-    setChapterId(next.id)
-    setPractice(false)
-    setLeg(0)
-    setScore(0)
-    setResults([])
-    setCountdown(DEPARTURE_SECONDS)
-    setRemaining(LEG_SECONDS)
-    setFeedback(null)
-    setReward(null)
-    setAward(null)
+  const restoreRun = useCallback((saved: RunSave) => {
+    journeyDateRef.current = saved.date
+    busy.current = saved.phase !== 'question'
+    expiredId.current = saved.phase === 'reveal' ? (chapterById(saved.chapterId).legs[saved.leg]?.id ?? '') : ''
+    setChapterId(saved.chapterId)
+    setPractice(saved.practice)
+    setLeg(saved.leg)
+    setScore(saved.score)
+    setResults(saved.results)
+    setCountdown(saved.countdown)
+    setRemaining(saved.remaining)
+    setFeedback(saved.feedback)
+    setReward(saved.reward)
+    setAward(saved.award)
     setExample(null)
     setWrongKey(0)
     setScopeOpen(false)
     setRush(null)
-    setMarker(null)
-    setRevealReady(true)
-    setPhase('countdown')
+    setMarker(saved.marker)
+    setRevealReady(saved.phase === 'reveal' ? true : saved.revealReady)
+    setPhase(saved.phase)
   }, [])
+
+  const setOut = useCallback(
+    (id: string, date?: string | null) => {
+      const day = date ?? easternDate()
+      const saved = resumableRun(saveRef.current.run, day, id)
+      if (saved) {
+        restoreRun(saved)
+        return
+      }
+      journeyDateRef.current = day
+      const next = chapterById(id)
+      const replay = isReplay(saveRef.current, day)
+      busy.current = false
+      expiredId.current = ''
+      setChapterId(next.id)
+      setPractice(replay)
+      setLeg(0)
+      setScore(0)
+      setResults([])
+      setCountdown(DEPARTURE_SECONDS)
+      setRemaining(LEG_SECONDS)
+      setFeedback(null)
+      setReward(null)
+      setAward(null)
+      setExample(null)
+      setWrongKey(0)
+      setScopeOpen(false)
+      setRush(null)
+      setMarker(null)
+      setRevealReady(true)
+      setPhase('countdown')
+    },
+    [restoreRun],
+  )
 
   const pressOn = useCallback(() => {
     if (phaseRef.current !== 'reveal' || !revealReady) return
     if (legRef.current >= LEGS_PER_CHAPTER - 1) {
       const date = journeyDateRef.current ?? easternDate()
+      const replay = practiceRef.current
+      const chapters = recordFirstScore(saveRef.current.chapters, date, scoreRef.current, replay)
+      setScores(chapters)
       setCompletedDays((current) => {
-        if (current.includes(date)) return current
-        const next = [...current, date]
+        const next = current.includes(date) ? current : [...current, date]
         persist((save) => {
           save.completedDays = next
+          save.chapters = chapters
+          save.run = null
         })
         return next
       })
@@ -282,12 +358,18 @@ export function useExpedition(audio: ToneAudio) {
   }, [persist, revealReady])
 
   const backToCamp = useCallback(() => {
+    const snap = snapshotRun()
+    if (snap) {
+      persist((save) => {
+        save.run = snap
+      })
+    }
     setPhase('camp')
     setScore(0)
     setResults([])
     setRush(null)
     setMarker(null)
-  }, [])
+  }, [persist, snapshotRun])
 
   const best = Math.max(0, ...Object.values(scores).map((item) => item.best))
   const finishedCount = Object.values(scores).filter((item) => item.first != null).length

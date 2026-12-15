@@ -180,7 +180,7 @@ export function PassportDialog({
         </p>
       </div>
       <h1 id="passport-title">Passport</h1>
-      <p className="passport-lead">A country is discovered the first time you answer it correctly.</p>
+      <p className="passport-lead">A country is added on your first run of a day.</p>
       <div className="passport-map-frame">
         <canvas
           ref={mapRef}

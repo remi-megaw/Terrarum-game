@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { Analytics } from '@vercel/analytics/react'
-import { createToneAudio } from './audio/tones.ts'
+import { toneAudio } from './audio/tones.ts'
 import { AnswerField } from './components/AnswerField.tsx'
 import { CountdownBar } from './components/CountdownBar.tsx'
 import { EarthGlobe } from './components/EarthGlobe.tsx'
@@ -20,7 +20,7 @@ import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion.ts'
 const QUESTION_ID = 'daily-question'
 
 export default function App() {
-  const audio = useRef(createToneAudio())
+  const audio = useRef(toneAudio())
   const stored = useRef(loadSave())
   const [muted, setMuted] = useState(stored.current.muted)
   const [musicVolume, setMusicVolume] = useState(stored.current.musicVolume)
@@ -43,6 +43,7 @@ export default function App() {
     writeSave(save)
     audio.current.setVolume(musicVolume)
     audio.current.setMuted(muted)
+    audio.current.unlock()
   }, [motionOn, muted, musicVolume, theme])
 
   const musicScreen = !entered || game.phase === 'results' ? 'open' : 'play'
@@ -242,6 +243,7 @@ export default function App() {
                 archiveOpen={archiveOpen}
                 months={months}
                 completed={game.completedDays}
+                practice={game.practice}
                 onAgain={() => game.setOut(game.chapter.id, journeyDate)}
                 onPassport={() => setPassportOpen(true)}
                 onArchive={() => setArchiveOpen(true)}
@@ -456,6 +458,7 @@ function Results({
   archiveOpen,
   months,
   completed,
+  practice,
   onAgain,
   onPassport,
   onArchive,
@@ -470,6 +473,7 @@ function Results({
   archiveOpen: boolean
   months: ReturnType<typeof archiveCalendar>
   completed: readonly string[]
+  practice: boolean
   onAgain: () => void
   onPassport: () => void
   onArchive: () => void
@@ -484,7 +488,7 @@ function Results({
         <br />
         Score {score}/{PERFECT_CHAPTER}
         <br />
-        Better than {voyageStanding(score)}%
+        {practice ? 'Not counted toward the leaderboard.' : `Better than ${voyageStanding(score)}%`}
       </p>
       <ul className="result-list">
         {results.map((result, index) => {

@@ -174,7 +174,7 @@ export function createToneAudio(): ToneAudio {
       if (ctx.state !== 'running') {
         void ctx.resume().then(() => {
           if (!muted && playing) startMusic()
-        })
+        }).catch(() => {})
         return
       }
       if (!musicOut || !melodyBus) {
@@ -238,7 +238,7 @@ export function createToneAudio(): ToneAudio {
       }
       void ctx.resume().then(() => {
         if (!muted) startMusic()
-      })
+      }).catch(() => {})
     },
     startMusic,
     settle() {
@@ -353,4 +353,11 @@ export function createToneAudio(): ToneAudio {
       tone(740, now, 0.04, 0.028)
     },
   }
+}
+
+let shared: ToneAudio | null = null
+
+export function toneAudio() {
+  shared ??= createToneAudio()
+  return shared
 }
