@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { isReplay, nextDiscovered, recordFirstScore, resumableRun } from './run.ts'
-import type { RunSave } from './storage.ts'
+import { isReplay, nextDiscovered, recordFirstScore, rememberFinish, resumableRun, todayResult } from './run.ts'
+import type { FinishedDay, RunSave } from './storage.ts'
 
 const save = {
   chapters: {} as Record<string, { first: number | null; best: number }>,
@@ -43,6 +43,22 @@ describe('journey runs', () => {
   it('treats a finished day as a replay', () => {
     expect(isReplay(save, '2026-12-15')).toBe(false)
     expect(isReplay({ ...save, completedDays: ['2026-12-15'] }, '2026-12-15')).toBe(true)
+  })
+
+  it('keeps today’s official result and ignores a later replay', () => {
+    const official: FinishedDay = {
+      date: '2026-12-15',
+      chapterId: 'day',
+      score: 180,
+      results: [],
+    }
+    const replay: FinishedDay = { ...official, score: 400 }
+    const archive: FinishedDay = { ...official, date: '2026-12-14', score: 90 }
+    expect(rememberFinish(null, official, false, '2026-12-15')).toEqual(official)
+    expect(rememberFinish(official, replay, true, '2026-12-15')).toBe(official)
+    expect(rememberFinish(official, archive, false, '2026-12-15')).toBe(official)
+    expect(todayResult(official, '2026-12-15')).toBe(official)
+    expect(todayResult(official, '2026-12-16')).toBeNull()
   })
 
   it('resumes the saved day and ignores a different one', () => {
