@@ -12,7 +12,7 @@ import {
   easternDate,
   utcDate,
 } from './expeditions.ts'
-import { isReplay, nextDiscovered, recordFirstScore, rememberFinish, resumableRun, todayResult } from './run.ts'
+import { isReplay, nextDiscovered, recordFirstScore, resumableRun } from './run.ts'
 import { rarityByIndex } from './scoring.ts'
 import { loadSave, writeSave, type ChapterScore, type LegResult, type RunSave, type SaveData } from './storage.ts'
 
@@ -52,16 +52,15 @@ type Phase = 'camp' | 'countdown' | 'question' | 'reveal' | 'results'
 
 export function useExpedition(audio: ToneAudio) {
   const saveRef = useRef<SaveData>(loadSave())
-  const opening = todayResult(saveRef.current.finished, easternDate())
   const audioRef = useRef(audio)
   audioRef.current = audio
-  const [phase, setPhase] = useState<Phase>(opening ? 'results' : 'camp')
-  const [chapterId, setChapterId] = useState(opening?.chapterId ?? CHAPTERS[0].id)
+  const [phase, setPhase] = useState<Phase>('camp')
+  const [chapterId, setChapterId] = useState(CHAPTERS[0].id)
   const [leg, setLeg] = useState(0)
   const [remaining, setRemaining] = useState(LEG_SECONDS)
   const [countdown, setCountdown] = useState(DEPARTURE_SECONDS)
-  const [score, setScore] = useState(opening?.score ?? 0)
-  const [results, setResults] = useState<LegResult[]>(opening?.results ?? [])
+  const [score, setScore] = useState(0)
+  const [results, setResults] = useState<LegResult[]>([])
   const [practice, setPractice] = useState(false)
   const [feedback, setFeedback] = useState<string | null>(null)
   const [reward, setReward] = useState<string | null>(null)
@@ -329,22 +328,10 @@ export function useExpedition(audio: ToneAudio) {
       setScores(chapters)
       setCompletedDays((current) => {
         const next = current.includes(date) ? current : [...current, date]
-        const finished = rememberFinish(
-          saveRef.current.finished,
-          {
-            date,
-            chapterId: chapterRef.current,
-            score: scoreRef.current,
-            results: resultsRef.current,
-          },
-          replay,
-          easternDate(),
-        )
         persist((save) => {
           save.completedDays = next
           save.chapters = chapters
           save.run = null
-          save.finished = finished
         })
         return next
       })
@@ -369,28 +356,6 @@ export function useExpedition(audio: ToneAudio) {
     setRevealReady(true)
     setPhase('countdown')
   }, [persist, revealReady])
-
-  const showTodayResult = useCallback(() => {
-    const saved = todayResult(saveRef.current.finished, easternDate())
-    if (!saved) return false
-    const snap = snapshotRun()
-    if (snap) {
-      persist((save) => {
-        save.run = snap
-      })
-    }
-    setChapterId(saved.chapterId)
-    setScore(saved.score)
-    setResults(saved.results)
-    setPractice(false)
-    setFeedback(null)
-    setReward(null)
-    setAward(null)
-    setRush(null)
-    setMarker(null)
-    setPhase('results')
-    return true
-  }, [persist, snapshotRun])
 
   const backToCamp = useCallback(() => {
     const snap = snapshotRun()
@@ -445,7 +410,6 @@ export function useExpedition(audio: ToneAudio) {
     onRushDone,
     setOut,
     pressOn,
-    showTodayResult,
     backToCamp,
   }
 }

@@ -38,13 +38,6 @@ export type ChapterScore = {
   best: number
 }
 
-export type FinishedDay = {
-  date: string
-  chapterId: string
-  score: number
-  results: LegResult[]
-}
-
 export type SaveData = {
   muted: boolean
   musicVolume: number
@@ -53,7 +46,6 @@ export type SaveData = {
   chapters: Record<string, ChapterScore>
   completedDays: string[]
   run: RunSave | null
-  finished: FinishedDay | null
 }
 
 const KEY = 'terrarum-v2'
@@ -62,25 +54,6 @@ let memory: SaveData | null = null
 
 function musicLevel(value: unknown) {
   return typeof value === 'number' && Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : 1
-}
-
-function legResult(value: unknown): value is LegResult {
-  if (!value || typeof value !== 'object') return false
-  const item = value as LegResult
-  return typeof item.legId === 'string' && typeof item.prompt === 'string' && typeof item.answered === 'boolean'
-}
-
-export function readFinished(value: unknown): FinishedDay | null {
-  if (!value || typeof value !== 'object') return null
-  const item = value as FinishedDay
-  if (typeof item.date !== 'string' || typeof item.chapterId !== 'string' || typeof item.score !== 'number') return null
-  if (!Array.isArray(item.results) || !item.results.every(legResult)) return null
-  return {
-    date: item.date,
-    chapterId: item.chapterId,
-    score: item.score,
-    results: item.results,
-  }
 }
 
 function empty(): SaveData {
@@ -92,7 +65,6 @@ function empty(): SaveData {
     chapters: {},
     completedDays: [],
     run: null,
-    finished: null,
   }
 }
 
@@ -111,7 +83,6 @@ export function loadSave(): SaveData {
         chapters: parsed.chapters ?? {},
         completedDays: parsed.completedDays ?? [],
         run: parsed.run ?? null,
-        finished: readFinished(parsed.finished),
       }
       return memory
     }

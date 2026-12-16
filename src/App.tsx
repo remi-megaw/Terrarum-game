@@ -13,7 +13,6 @@ import { TopBar } from './components/TopBar.tsx'
 import { archiveCalendar, CHAPTERS, dailyChapter, easternDate, unlockedChapterCount, type CalendarDay } from './game/expeditions.ts'
 import { RARITY_LEVELS, distanceKilometers } from './game/scoring.ts'
 import { ScoreCurve } from './components/ScoreCurve.tsx'
-import { todayResult } from './game/run.ts'
 import { loadSave, writeSave } from './game/storage.ts'
 import { useExpedition, type Award } from './game/useExpedition.ts'
 import type { ThemeName } from './types.ts'
@@ -27,7 +26,7 @@ export default function App() {
   const [muted, setMuted] = useState(stored.current.muted)
   const [musicVolume, setMusicVolume] = useState(stored.current.musicVolume)
   const [passportOpen, setPassportOpen] = useState(false)
-  const [entered, setEntered] = useState(() => todayResult(stored.current.finished, easternDate()) != null)
+  const [entered, setEntered] = useState(false)
   const [archiveOpen, setArchiveOpen] = useState(false)
   const [journeyDate, setJourneyDate] = useState<string | null>(null)
   const [theme, setTheme] = useState<ThemeName>(() => (localStorage.getItem('terrarum-theme') === 'night' ? 'night' : 'day'))
@@ -88,17 +87,6 @@ export default function App() {
     game.setOut(chapterId, date)
   }
   const goHome = () => {
-    setArchiveOpen(false)
-    setPassportOpen(false)
-    setJourneyDate(null)
-    if (game.showTodayResult()) {
-      setEntered(true)
-      return
-    }
-    setEntered(false)
-    game.backToCamp()
-  }
-  const leaveResults = () => {
     setArchiveOpen(false)
     setJourneyDate(null)
     setPassportOpen(false)
@@ -262,7 +250,7 @@ export default function App() {
                 onArchive={() => setArchiveOpen(true)}
                 onPlayArchive={(day) => begin(day.chapterId ?? dailyChapter().id, day.date === today ? null : day.date)}
                 onCloseArchive={() => setArchiveOpen(false)}
-                onHome={leaveResults}
+                onHome={goHome}
               />
             ) : null}
             </div>
@@ -347,10 +335,7 @@ function FlightTable({
 }) {
   return (
     <div className="flight-table">
-      <p>
-        Tiers are assigned in this answer table. A larger recorded population is treated as more familiar and scores
-        fewer points. These are not player statistics.
-      </p>
+      <p>Tiers are assigned in this answer table.</p>
       {RARITY_LEVELS.map((tier) => {
         const group = prompt.answers.filter((answer) => answer.tier === tier.index)
         if (group.length === 0) return null
