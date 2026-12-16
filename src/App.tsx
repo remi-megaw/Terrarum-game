@@ -10,9 +10,10 @@ import { QuestionPrompt } from './components/QuestionPrompt.tsx'
 import { RarityScale } from './components/RarityScale.tsx'
 import { SkyBackground } from './components/SkyBackground.tsx'
 import { TopBar } from './components/TopBar.tsx'
-import { archiveCalendar, CHAPTERS, dailyChapter, easternDate, unlockedChapterCount, type CalendarDay } from './game/expeditions.ts'
+import { archiveCalendar, CHAPTERS, dailyChapter, easternDate, LEGS_PER_CHAPTER, unlockedChapterCount, type CalendarDay } from './game/expeditions.ts'
 import { RARITY_LEVELS, distanceKilometers } from './game/scoring.ts'
 import { ScoreCurve } from './components/ScoreCurve.tsx'
+import { openFinished } from './game/run.ts'
 import { loadSave, writeSave } from './game/storage.ts'
 import { useExpedition, type Award } from './game/useExpedition.ts'
 import type { ThemeName } from './types.ts'
@@ -26,7 +27,9 @@ export default function App() {
   const [muted, setMuted] = useState(stored.current.muted)
   const [musicVolume, setMusicVolume] = useState(stored.current.musicVolume)
   const [passportOpen, setPassportOpen] = useState(false)
-  const [entered, setEntered] = useState(false)
+  const [entered, setEntered] = useState(
+    () => openFinished(stored.current, easternDate(), LEGS_PER_CHAPTER) != null,
+  )
   const [archiveOpen, setArchiveOpen] = useState(false)
   const [journeyDate, setJourneyDate] = useState<string | null>(null)
   const [theme, setTheme] = useState<ThemeName>(() => (localStorage.getItem('terrarum-theme') === 'night' ? 'night' : 'day'))
@@ -86,12 +89,26 @@ export default function App() {
     setEntered(true)
     game.setOut(chapterId, date)
   }
-  const goHome = () => {
+  const leaveToStart = () => {
     setArchiveOpen(false)
     setJourneyDate(null)
     setPassportOpen(false)
     setEntered(false)
     game.backToCamp()
+  }
+  const openSite = () => {
+    setArchiveOpen(false)
+    setPassportOpen(false)
+    if (playing) {
+      leaveToStart()
+      return
+    }
+    if (game.reopenToday()) {
+      setJourneyDate(null)
+      setEntered(true)
+      return
+    }
+    leaveToStart()
   }
   const today = easternDate()
   const months = archiveCalendar(today)
@@ -148,7 +165,7 @@ export default function App() {
           }}
           onToggleTheme={() => setTheme((current) => (current === 'day' ? 'night' : 'day'))}
           onOpenPassport={() => setPassportOpen(true)}
-          onHome={goHome}
+          onHome={openSite}
         />
 
         <main className="stage">
@@ -250,7 +267,7 @@ export default function App() {
                 onArchive={() => setArchiveOpen(true)}
                 onPlayArchive={(day) => begin(day.chapterId ?? dailyChapter().id, day.date === today ? null : day.date)}
                 onCloseArchive={() => setArchiveOpen(false)}
-                onHome={goHome}
+                onHome={leaveToStart}
               />
             ) : null}
             </div>

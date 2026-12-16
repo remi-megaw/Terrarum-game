@@ -12,7 +12,7 @@ import {
   easternDate,
   utcDate,
 } from './expeditions.ts'
-import { isReplay, nextDiscovered, recordFirstScore, resumableRun } from './run.ts'
+import { isReplay, nextDiscovered, openFinished, recordFirstScore, rememberFinish, resumableRun, todayBoard } from './run.ts'
 import { rarityByIndex } from './scoring.ts'
 import { loadSave, writeSave, type ChapterScore, type LegResult, type RunSave, type SaveData } from './storage.ts'
 
@@ -52,15 +52,16 @@ type Phase = 'camp' | 'countdown' | 'question' | 'reveal' | 'results'
 
 export function useExpedition(audio: ToneAudio) {
   const saveRef = useRef<SaveData>(loadSave())
+  const opening = openFinished(saveRef.current, easternDate(), LEGS_PER_CHAPTER)
   const audioRef = useRef(audio)
   audioRef.current = audio
-  const [phase, setPhase] = useState<Phase>('camp')
-  const [chapterId, setChapterId] = useState(CHAPTERS[0].id)
+  const [phase, setPhase] = useState<Phase>(opening ? 'results' : 'camp')
+  const [chapterId, setChapterId] = useState(opening?.chapterId ?? CHAPTERS[0].id)
   const [leg, setLeg] = useState(0)
   const [remaining, setRemaining] = useState(LEG_SECONDS)
   const [countdown, setCountdown] = useState(DEPARTURE_SECONDS)
-  const [score, setScore] = useState(0)
-  const [results, setResults] = useState<LegResult[]>([])
+  const [score, setScore] = useState(opening?.score ?? 0)
+  const [results, setResults] = useState<LegResult[]>(opening?.results ?? [])
   const [practice, setPractice] = useState(false)
   const [feedback, setFeedback] = useState<string | null>(null)
   const [reward, setReward] = useState<string | null>(null)
@@ -143,6 +144,23 @@ export function useExpedition(audio: ToneAudio) {
       save.run = snap
     })
   }, [persist, snapshotRun, phase, leg, score, results, remaining, countdown, revealReady, practice, award, reward, feedback, marker])
+
+  useEffect(() => {
+    if (phase !== 'results' || results.length !== LEGS_PER_CHAPTER) return
+    const today = easternDate()
+    const date = journeyDateRef.current ?? today
+    if (date !== today) return
+    const finished = rememberFinish(
+      saveRef.current.finished,
+      { date, chapterId, score, results },
+      today,
+      LEGS_PER_CHAPTER,
+    )
+    if (finished === saveRef.current.finished) return
+    persist((save) => {
+      save.finished = finished
+    })
+  }, [chapterId, persist, phase, results, score])
 
   useEffect(() => {
     if (phase !== 'countdown') return
@@ -325,15 +343,24 @@ export function useExpedition(audio: ToneAudio) {
       const date = journeyDateRef.current ?? easternDate()
       const replay = practiceRef.current
       const chapters = recordFirstScore(saveRef.current.chapters, date, scoreRef.current, replay)
+      const finished = rememberFinish(
+        saveRef.current.finished,
+        {
+          date,
+          chapterId: chapterRef.current,
+          score: scoreRef.current,
+          results: resultsRef.current,
+        },
+        easternDate(),
+        LEGS_PER_CHAPTER,
+      )
       setScores(chapters)
-      setCompletedDays((current) => {
-        const next = current.includes(date) ? current : [...current, date]
-        persist((save) => {
-          save.completedDays = next
-          save.chapters = chapters
-          save.run = null
-        })
-        return next
+      setCompletedDays((current) => (current.includes(date) ? current : [...current, date]))
+      persist((save) => {
+        save.completedDays = save.completedDays.includes(date) ? save.completedDays : [...save.completedDays, date]
+        save.chapters = chapters
+        save.run = null
+        save.finished = finished
       })
       setRush(null)
       setMarker(null)
@@ -356,6 +383,19 @@ export function useExpedition(audio: ToneAudio) {
     setRevealReady(true)
     setPhase('countdown')
   }, [persist, revealReady])
+
+  const reopenToday = useCallback(() => {
+    const board = todayBoard(saveRef.current.finished, easternDate(), LEGS_PER_CHAPTER)
+    if (!board) return false
+    setChapterId(board.chapterId)
+    setScore(board.score)
+    setResults(board.results)
+    setPractice(false)
+    setRush(null)
+    setMarker(null)
+    setPhase('results')
+    return true
+  }, [])
 
   const backToCamp = useCallback(() => {
     const snap = snapshotRun()
@@ -410,6 +450,7 @@ export function useExpedition(audio: ToneAudio) {
     onRushDone,
     setOut,
     pressOn,
+    reopenToday,
     backToCamp,
   }
 }
