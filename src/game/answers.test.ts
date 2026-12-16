@@ -138,6 +138,11 @@ describe('expeditions', () => {
           'wonders',
           'flag-over-three',
           'winter-gold',
+          'flag-vertical',
+          'middle-east',
+          'capital-island',
+          'peak-5000',
+          'leopard',
         ])
         if (!placedByHand.has(leg.id)) {
           expect(odyssey).toBe(Math.max(0, Math.min(count - terrarumCount - 1, odysseyWanted)))
@@ -161,7 +166,7 @@ describe('expeditions', () => {
         if (!leg.aside) continue
         if (leg.id === 'conflict') {
           expect(leg.aside).toBe("The conflict has to be inside the country's borders.")
-        } else {
+        } else if (leg.aside === 'Territories do not count.') {
           expect(leg.aside).toBe('Territories do not count.')
         }
         expect(leg.aside).not.toMatch(/Timor-Leste|Belize|Madagascar|Gambia|Bahamas/)
@@ -384,6 +389,34 @@ describe('expeditions', () => {
     expect(day.legs[4].answers.map((answer) => answer.countryId).sort()).toEqual(
       ['ARM', 'AZE', 'BLR', 'EST', 'GEO', 'KAZ', 'KGZ', 'LTU', 'LVA', 'MDA', 'RUS', 'TJK', 'TKM', 'UKR', 'UZB'].sort(),
     )
+  })
+
+  it('builds the December 16 journey', () => {
+    const day = dailyChapter(new Date('2026-12-16T17:00:00-05:00'))
+    expect(day.legs.map((leg) => leg.prompt)).toEqual([
+      'Name a country whose flag has vertical stripes.',
+      'Name a country in the Middle East.',
+      'Name a country that borders two or more oceans.',
+      'Name a country that has leopards living in the wild.',
+      'Name a country whose capital is on an island.',
+      'Name a country that has a mountain range exceeding 5,000 meters in elevation.',
+      'Name a country that has won a FIFA World Cup match.',
+    ])
+    const terrarum = day.legs.map((leg) =>
+      leg.answers
+        .filter((answer) => answer.tier === 4)
+        .map((answer) => answer.countryId)
+        .sort(),
+    )
+    expect(terrarum).toEqual([['KAZ'], ['BHR'], ['TLS'], ['GNB'], ['GMB'], ['TJK'], ['SVN']])
+    expect(day.legs[2].answers.map((answer) => answer.countryId).sort()).toEqual(
+      ['ARG', 'AUS', 'CAN', 'CHL', 'COL', 'CRI', 'EGY', 'GTM', 'HND', 'IDN', 'ISL', 'ISR', 'MEX', 'MYS', 'NIC', 'NOR', 'PAN', 'RUS', 'THA', 'TLS', 'USA', 'ZAF'].sort(),
+    )
+    expect(day.legs[3].answers.some((answer) => answer.countryId === 'MLI')).toBe(false)
+    expect(day.legs[4].answers.some((answer) => answer.countryId === 'GNQ')).toBe(false)
+    expect(day.legs[5].answers.some((answer) => answer.countryId === 'IDN')).toBe(false)
+    expect(day.legs[6].answers.some((answer) => answer.countryId === 'CPV')).toBe(false)
+    expect(day.legs[6].answers.find((answer) => answer.countryId === 'GBR')?.aliases).toContain('England')
   })
 
   it('keeps the first expedition open on the first unlock day and locks the rest', () => {

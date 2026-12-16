@@ -34,6 +34,13 @@ import {
   SOUTHEAST_ASIA,
   SOUTHERN,
   SUMMER_GOLD,
+  FLAG_VERTICAL,
+  MIDDLE_EAST,
+  TWO_OCEANS,
+  COMMON_LEOPARD,
+  CAPITAL_ON_ISLAND,
+  PEAK_OVER_5000,
+  WORLD_CUP_WIN,
 } from '../data/traits.ts'
 import { rarityByIndex } from './scoring.ts'
 import { TERRARUM_FACTS } from './terrarumFacts.ts'
@@ -86,6 +93,7 @@ type Recipe = {
   minAnswers?: number
   tierOverrides?: Readonly<Record<string, 0 | 1 | 2 | 3 | 4>>
   terrarumNotes?: Readonly<Record<string, string>>
+  extraAliases?: Readonly<Record<string, readonly string[]>>
   aside?: string
 }
 
@@ -267,7 +275,10 @@ function buildLeg(recipe: Recipe): LegPrompt {
     return {
       id: country.id,
       label: recipe.kind === 'capital' ? capital : countryLabel,
-      aliases: recipe.kind === 'capital' ? [capital] : [country.name, country.officialName, ...country.aliases],
+      aliases:
+        recipe.kind === 'capital'
+          ? [capital]
+          : [country.name, country.officialName, ...country.aliases, ...(recipe.extraAliases?.[country.id] ?? [])],
       tier,
       points: rarity.points,
       rarityName: rarity.name,
@@ -1268,6 +1279,144 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
         pick: (country) => RENAMED_SINCE_1950.has(country.id),
         fact: (country) => `${country.name} has used a different English name since 1950.`,
       },
+      {
+        id: 'flag-vertical',
+        prompt: 'Name a country whose flag has vertical stripes.',
+        clue: 'Any vertical stripe on the flag.',
+        scope: 'A vertical band counts, including one beside horizontal stripes. A cross, a saltire, or a triangle does not.',
+        kind: 'country',
+        pick: (country) => FLAG_VERTICAL.has(country.id),
+        tierOverrides: {
+          VAT: 3,
+          TCD: 3,
+          BHR: 3,
+          VCT: 3,
+          DZA: 1,
+          ROU: 1,
+          ARE: 1,
+          CMR: 2,
+          LKA: 2,
+          BLR: 2,
+        },
+        terrarumNotes: {
+          KAZ: 'Kazakhstan’s flag is sky blue, with a golden sun and steppe eagle, and a vertical golden pattern along the hoist.',
+        },
+        fact: (country) => `${country.name}'s flag has vertical stripes.`,
+      },
+      {
+        id: 'middle-east',
+        prompt: 'Name a country in the Middle East.',
+        clue: 'The Arabian Peninsula, the Levant, Egypt, Iran, and Turkey.',
+        scope: 'Cyprus and the Caucasus are left out.',
+        kind: 'country',
+        pick: (country) => MIDDLE_EAST.has(country.id),
+        tierOverrides: { PSE: 0, OMN: 3, KWT: 3, JOR: 2 },
+        terrarumNotes: {
+          BHR: 'Bahrain is an island country in the Persian Gulf, linked to Saudi Arabia by the King Fahd Causeway.',
+        },
+        fact: (country) => `${country.name} is in the Middle East.`,
+      },
+      {
+        id: 'two-oceans',
+        prompt: 'Name a country that borders two or more oceans.',
+        clue: 'Two of the five oceans, including the Southern Ocean.',
+        scope: 'The 2026 World Population Review list. A sea counts for its ocean, and the Southern Ocean counts.',
+        aside: 'A sea counts for its ocean. The Southern Ocean counts.',
+        kind: 'country',
+        pick: (country) => TWO_OCEANS.has(country.id),
+        tierOverrides: { EGY: 1, IDN: 1, MYS: 2 },
+        terrarumNotes: {
+          TLS: 'Timor-Leste occupies the eastern half of the island of Timor, between the Indian Ocean and the Pacific.',
+        },
+        fact: (country) => `${country.name} borders two or more oceans.`,
+      },
+      {
+        id: 'leopard',
+        prompt: 'Name a country that has leopards living in the wild.',
+        clue: 'The common leopard, still living wild.',
+        scope: 'Panthera pardus only. Snow leopards and clouded leopards do not count. A country where it may already be gone is left out.',
+        aside: 'Common leopards only. Snow leopards and clouded leopards do not count.',
+        kind: 'country',
+        pick: (country) => COMMON_LEOPARD.has(country.id),
+        tierOverrides: {
+          DJI: 3,
+          AZE: 3,
+          ERI: 3,
+          GEO: 3,
+          TKM: 3,
+          MMR: 2,
+          COD: 2,
+          LKA: 2,
+          AGO: 2,
+          TZA: 1,
+          IRN: 1,
+          ETH: 1,
+          MYS: 1,
+          RUS: 1,
+          IRQ: 1,
+        },
+        terrarumNotes: {
+          GNB: 'The common leopard still lives in Guinea-Bissau’s remaining forests.',
+        },
+        fact: (country) => `Common leopards live wild in ${country.name}.`,
+      },
+      {
+        id: 'capital-island',
+        prompt: 'Name a country whose capital is on an island.',
+        clue: 'The capital city stands on an island.',
+        scope: 'The whole country can be an island, or only the capital. Equatorial Guinea’s capital moved to the mainland in 2026, so it does not count.',
+        kind: 'country',
+        pick: (country) => CAPITAL_ON_ISLAND.has(country.id),
+        tierOverrides: {
+          TUV: 3,
+          SGP: 1,
+          TWN: 1,
+          ARE: 1,
+          BHR: 2,
+          MDV: 2,
+          TLS: 2,
+          MLT: 2,
+          MUS: 2,
+          SLB: 2,
+          COM: 3,
+          GRD: 3,
+        },
+        terrarumNotes: {
+          GMB: 'It stands on St. Mary’s Island, where the Gambia River meets the Atlantic.',
+        },
+        fact: (country) => `${country.capital ?? country.name} is on an island.`,
+      },
+      {
+        id: 'peak-5000',
+        prompt: 'Name a country that has a mountain range exceeding 5,000 meters in elevation.',
+        clue: 'A peak inside the borders is higher than 5,000 meters.',
+        scope: 'A summit on the border counts. Venezuela and Indonesia fall short of 5,000 meters.',
+        aside: 'A peak inside the borders is over 5,000 meters.',
+        kind: 'country',
+        pick: (country) => PEAK_OVER_5000.has(country.id),
+        tierOverrides: { PAK: 1, TUR: 1, NPL: 1, IRN: 2, TZA: 2, COD: 3 },
+        terrarumNotes: {
+          TJK: 'Ismoil Somoni Peak, in the Pamir range, reaches 7,495 meters.',
+        },
+        fact: (country) => `${country.name} has a peak higher than 5,000 meters.`,
+      },
+      {
+        id: 'world-cup-win',
+        prompt: 'Name a country that has won a FIFA World Cup match.',
+        clue: 'A win at the men’s World Cup finals, through 2026.',
+        scope: 'Qualifiers do not count. A penalty shoot-out does not turn a draw into a win. England, Scotland, Wales, and Northern Ireland count for the United Kingdom.',
+        aside: 'Men’s finals only. Qualifiers and penalty shoot-outs do not count.',
+        kind: 'country',
+        pick: (country) => WORLD_CUP_WIN.has(country.id),
+        extraAliases: {
+          GBR: ['England', 'Scotland', 'Wales', 'Northern Ireland'],
+          CZE: ['Czech Republic'],
+        },
+        terrarumNotes: {
+          SVN: 'Slovenia beat Algeria 1–0 at the 2010 World Cup, and that remains its only win at the finals.',
+        },
+        fact: (country) => `${country.name} has won a men’s FIFA World Cup finals match.`,
+      },
     ],
   },
 ]
@@ -1331,6 +1480,7 @@ const MIXED_DAYS: readonly (readonly string[])[] = [
   ['atlantic', 'flag-words', 'dollar-currency', 'five-letters', 'monarchy', 'flag-no-white', 'conflict'],
   ['peace-top-50', 'two-vowels', 'active-volcano', 'football', 'wonders', 'med-coast', 'double-letter'],
   ['flag-over-three', 'winter-gold', 'desert', 'female-leader', 'soviet-independence', 'no-letter-n', 'third-world'],
+  ['flag-vertical', 'middle-east', 'two-oceans', 'leopard', 'capital-island', 'peak-5000', 'world-cup-win'],
 ]
 
 const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
@@ -1347,6 +1497,16 @@ const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
     spanish: ['BLZ'],
     'time-zones': ['MNG'],
     renamed: ['BEN'],
+  },
+  {},
+  {},
+  {},
+  {
+    'flag-vertical': ['KAZ'],
+    'middle-east': ['BHR'],
+    leopard: ['GNB'],
+    'capital-island': ['GMB'],
+    'peak-5000': ['TJK'],
   },
 ]
 

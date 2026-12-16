@@ -304,9 +304,80 @@ export const DEVELOPING_INCOME = setOf('developing-income', [
 ])
 
 /**
- * An armed conflict inside the country as of December 2026.
- * Israel and Palestine are included. Spillover-only countries are left out.
+ * Any vertical stripe or vertical band on the national flag, including a hoist band
+ * beside horizontal stripes. An emblem on the band still counts.
+ * A cross, a saltire, or a triangle is not a stripe.
  */
+export const FLAG_VERTICAL = setOf('flag-vertical', [
+  'DZA', 'AND', 'BHR', 'BRB', 'BLR', 'BEL', 'BEN', 'CMR', 'CAN', 'CAF', 'TCD', 'CIV', 'FRA', 'GTM',
+  'GIN', 'GNB', 'IRL', 'ITA', 'KAZ', 'MDG', 'MLI', 'MLT', 'MEX', 'MDA', 'MNG', 'NGA', 'OMN', 'PAK',
+  'PER', 'PRT', 'QAT', 'ROU', 'SEN', 'LKA', 'VCT', 'TKM', 'ARE', 'VAT', 'ZMB',
+])
+
+/**
+ * The common Middle East: the Arabian Peninsula, the Levant, Egypt, Iran, and Turkey.
+ * Cyprus and the Caucasus are left out.
+ */
+export const MIDDLE_EAST = setOf('middle-east', [
+  'BHR', 'EGY', 'IRN', 'IRQ', 'ISR', 'JOR', 'KWT', 'LBN', 'OMN', 'PSE', 'QAT', 'SAU', 'SYR', 'TUR',
+  'ARE', 'YEM',
+])
+
+/**
+ * Countries World Population Review lists as bordering two or more of the five oceans in 2026.
+ * The Southern Ocean is included. A sea counts for its ocean.
+ */
+export const TWO_OCEANS = setOf('two-oceans', [
+  'ARG', 'AUS', 'CAN', 'CHL', 'COL', 'CRI', 'EGY', 'GTM', 'HND', 'ISL', 'IDN', 'ISR', 'MYS', 'MEX',
+  'NIC', 'NOR', 'PAN', 'RUS', 'ZAF', 'THA', 'TLS', 'USA',
+])
+
+/**
+ * Common leopard, Panthera pardus, extant and resident in the wild (IUCN 2025).
+ * Snow leopards and clouded leopards do not count. Possibly extant and possibly extinct countries are left out.
+ */
+export const COMMON_LEOPARD = setOf('common-leopard', [
+  'AFG', 'AGO', 'ARM', 'AZE', 'BGD', 'BEN', 'BTN', 'BWA', 'BFA', 'BDI', 'CMR', 'CAF', 'TCD', 'CHN',
+  'COG', 'COD', 'CIV', 'DJI', 'EGY', 'GNQ', 'ERI', 'SWZ', 'ETH', 'GAB', 'GEO', 'GHA', 'GIN', 'GNB',
+  'IND', 'IDN', 'IRN', 'IRQ', 'KEN', 'LBR', 'MWI', 'MYS', 'MOZ', 'MMR', 'NAM', 'NPL', 'NER', 'NGA',
+  'OMN', 'PAK', 'RUS', 'RWA', 'SEN', 'SOM', 'ZAF', 'SSD', 'LKA', 'SDN', 'TZA', 'THA', 'TKM', 'TUR',
+  'UGA', 'YEM', 'ZMB', 'ZWE',
+])
+
+/** The national capital stands on an island. Equatorial Guinea’s capital moved inland in 2026. */
+export const CAPITAL_ON_ISLAND = setOf('capital-on-island', [
+  ...[
+    'ATG', 'BHS', 'BHR', 'BRB', 'CPV', 'COM', 'CUB', 'CYP', 'DMA', 'DOM', 'FJI', 'GRD', 'HTI', 'ISL',
+    'IDN', 'IRL', 'JAM', 'JPN', 'KIR', 'MDG', 'MDV', 'MLT', 'MHL', 'MUS', 'FSM', 'NRU', 'NZL', 'PLW',
+    'PHL', 'KNA', 'LCA', 'VCT', 'WSM', 'STP', 'SYC', 'SGP', 'SLB', 'LKA', 'TON', 'TTO', 'TUV', 'GBR',
+    'VUT', 'TWN', 'PNG',
+  ],
+  'DNK', 'SWE', 'GMB', 'ARE', 'TLS',
+])
+
+/**
+ * A summit inside the borders, counting a peak on the border, exceeds 5,000 meters.
+ * Venezuela’s highest peak and Indonesia’s Puncak Jaya fall short.
+ */
+export const PEAK_OVER_5000 = setOf('peak-over-5000', [
+  'AFG', 'ARG', 'BTN', 'BOL', 'CAN', 'CHL', 'CHN', 'COL', 'COD', 'ECU', 'GEO', 'IND', 'IRN', 'KAZ',
+  'KEN', 'KGZ', 'MEX', 'MMR', 'NPL', 'PAK', 'PER', 'RUS', 'TJK', 'TZA', 'TUR', 'UGA', 'USA',
+])
+
+/**
+ * Won a men’s FIFA World Cup finals match through 2026, in regular or extra time.
+ * Qualifiers do not count. A penalty shoot-out is a draw, not a win.
+ * England, Scotland, Wales, and Northern Ireland count for the United Kingdom.
+ * East Germany counts for Germany, the Soviet Union for Russia, and Yugoslavia for Serbia.
+ */
+export const WORLD_CUP_WIN = setOf('world-cup-win', [
+  'DZA', 'ARG', 'AUS', 'AUT', 'BEL', 'BIH', 'BRA', 'BGR', 'CMR', 'CAN', 'CHL', 'COL', 'COD', 'CRI',
+  'CIV', 'HRV', 'CUB', 'CZE', 'DNK', 'ECU', 'EGY', 'FRA', 'DEU', 'GHA', 'GRC', 'HUN', 'IRN', 'IRL',
+  'ITA', 'JAM', 'JPN', 'MEX', 'MAR', 'NLD', 'NGA', 'PRK', 'NOR', 'PRY', 'PER', 'POL', 'PRT', 'ROU',
+  'RUS', 'SAU', 'SEN', 'SRB', 'SVK', 'SVN', 'ZAF', 'KOR', 'ESP', 'SWE', 'CHE', 'TUN', 'TUR', 'UKR',
+  'GBR', 'USA', 'URY',
+])
+
 export const ONGOING_CONFLICT = setOf('ongoing-conflict', [
   'RUS', 'UKR', 'ISR', 'PSE', 'IRN',
   'AFG', 'SYR', 'IRQ', 'SDN', 'YEM', 'LBN',
