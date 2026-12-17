@@ -143,6 +143,12 @@ describe('expeditions', () => {
           'capital-island',
           'peak-5000',
           'leopard',
+          'glaciers',
+          'taco-bell',
+          'flag-exactly-two',
+          'bond-filmed',
+          'nobel-peace',
+          'air-quality-50',
         ])
         if (!placedByHand.has(leg.id)) {
           expect(odyssey).toBe(Math.max(0, Math.min(count - terrarumCount - 1, odysseyWanted)))
