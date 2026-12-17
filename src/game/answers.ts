@@ -34,6 +34,7 @@ function expandAbbreviations(value: string) {
 }
 
 const AMBIGUOUS = new Set<string>(['korea'])
+const REAL_COUNTRIES = new Set<string>()
 
 /** Bare "Congo" means the Democratic Republic of the Congo, not the Republic of the Congo. */
 const PREFERRED: Record<string, string> = {
@@ -45,6 +46,7 @@ const PREFERRED: Record<string, string> = {
     for (const label of [country.name, country.officialName, ...country.aliases]) {
       const key = normalizeAnswer(label)
       if (!key) continue
+      REAL_COUNTRIES.add(key)
       const previous = owner.get(key)
       if (!previous) owner.set(key, country.id)
       else if (previous !== country.id) AMBIGUOUS.add(key)
@@ -96,7 +98,7 @@ export function matchTable(raw: string, entries: readonly TableEntry[]): TableMa
   }
   if (exactIds.size > 1) return { ok: false, reason: 'ambiguous' }
   if (exactIds.size === 1) return { ok: true, id: [...exactIds][0], corrected: abbreviated }
-  if (key.length < 6) return { ok: false, reason: 'unknown' }
+  if (key.length < 6 || REAL_COUNTRIES.has(key)) return { ok: false, reason: 'unknown' }
 
   let winner: string | null = null
   for (const entry of entries) {

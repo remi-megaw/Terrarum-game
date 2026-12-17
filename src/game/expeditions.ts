@@ -1451,6 +1451,7 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
           PAK: 1,
           ESP: 1,
           NOR: 1,
+          ISL: 1,
           TUR: 2,
           KEN: 2,
           IRN: 2,
@@ -1515,7 +1516,6 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
         prompt: 'Name a country where a James Bond movie was filmed.',
         clue: 'A real location in an official Bond film.',
         scope: 'Fictional settings do not count. A territory counts for the country that governs it. England, Scotland, Wales, and Northern Ireland count for the United Kingdom.',
-        aside: 'England, Scotland, Wales, and Northern Ireland count for the United Kingdom.',
         kind: 'country',
         pick: (country) => BOND_FILMED.has(country.id),
         extraAliases: {

@@ -66,6 +66,15 @@ describe('answer matching', () => {
   })
 
   it('accepts one clear slip on a long name and leaves short names exact', () => {
+    expect(matchTable('Ireland', COUNTRY_TABLE.filter((entry) => entry.id === 'ISL'))).toEqual({
+      ok: false,
+      reason: 'unknown',
+    })
+    expect(matchTable('Icelnad', COUNTRY_TABLE.filter((entry) => entry.id === 'ISL'))).toMatchObject({
+      ok: true,
+      id: 'ISL',
+      corrected: true,
+    })
     expect(matchTable('Frnace', COUNTRY_TABLE)).toMatchObject({ ok: true, id: 'FRA', corrected: true })
     expect(matchTable('Germny', COUNTRY_TABLE)).toMatchObject({ ok: true, id: 'DEU', corrected: true })
     expect(matchTable('Mali', COUNTRY_TABLE)).toMatchObject({ ok: true, id: 'MLI', corrected: false })
@@ -442,6 +451,7 @@ describe('expeditions', () => {
     expect(has(0, 'NAM')).toBe(true)
     expect(has(0, 'BRA')).toBe(false)
     expect(has(1, 'ISL')).toBe(true)
+    expect(day.legs[1].answers.find((answer) => answer.countryId === 'ISL')?.tier).toBe(1)
     expect(has(1, 'DNK')).toBe(true)
     expect(has(1, 'DEU')).toBe(true)
     expect(has(1, 'VEN')).toBe(false)
