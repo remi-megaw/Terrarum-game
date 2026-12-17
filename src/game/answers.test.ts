@@ -419,6 +419,56 @@ describe('expeditions', () => {
     expect(day.legs[6].answers.find((answer) => answer.countryId === 'GBR')?.aliases).toContain('England')
   })
 
+  it('builds the December 17 journey from the stated criteria', () => {
+    const day = dailyChapter(new Date('2026-12-17T17:00:00-05:00'))
+    expect(day.legs.map((leg) => leg.prompt)).toEqual([
+      'Name a country that has wild penguins.',
+      'Name a country that has glaciers.',
+      'Name a country that has a Taco Bell.',
+      'Name a country whose national flag contains exactly two colors.',
+      'Name a country where a James Bond movie was filmed.',
+      'Name a country that has produced a Nobel Peace Prize winner.',
+      'Name a country that ranks among the 50 worst countries for air quality.',
+    ])
+    const ids = (leg: number) => day.legs[leg].answers.map((answer) => answer.countryId)
+    const has = (leg: number, id: string) => ids(leg).includes(id)
+    expect(has(0, 'ZAF')).toBe(true)
+    expect(has(0, 'NAM')).toBe(true)
+    expect(has(0, 'BRA')).toBe(false)
+    expect(has(1, 'ISL')).toBe(true)
+    expect(has(1, 'DNK')).toBe(true)
+    expect(has(1, 'DEU')).toBe(true)
+    expect(has(1, 'VEN')).toBe(false)
+    expect(has(1, 'SVN')).toBe(false)
+    expect(has(2, 'USA')).toBe(true)
+    expect(has(2, 'DEU')).toBe(true)
+    expect(has(2, 'SGP')).toBe(false)
+    expect(has(2, 'ARE')).toBe(false)
+    expect(has(3, 'PER')).toBe(true)
+    expect(has(3, 'CHN')).toBe(true)
+    expect(has(3, 'VAT')).toBe(false)
+    expect(has(3, 'MLT')).toBe(false)
+    expect(has(3, 'FRA')).toBe(false)
+    expect(has(4, 'JAM')).toBe(true)
+    expect(has(4, 'AUS')).toBe(false)
+    expect(day.legs[4].answers.find((answer) => answer.countryId === 'GBR')?.aliases).toEqual(
+      expect.arrayContaining(['England', 'Scotland', 'Wales', 'Northern Ireland', 'Gibraltar']),
+    )
+    expect(day.legs[4].answers.find((answer) => answer.countryId === 'CHN')?.aliases).toEqual(
+      expect.arrayContaining(['Hong Kong', 'Macau']),
+    )
+    expect(has(5, 'ZAF')).toBe(true)
+    expect(has(5, 'VEN')).toBe(true)
+    expect(has(5, 'TUN')).toBe(false)
+    expect(has(5, 'UKR')).toBe(false)
+    expect(has(6, 'PAK')).toBe(true)
+    expect(has(6, 'ZMB')).toBe(true)
+    expect(has(6, 'MEX')).toBe(true)
+    expect(has(6, 'TZA')).toBe(false)
+    expect(has(6, 'BDI')).toBe(false)
+    expect(ids(6)).toHaveLength(50)
+  })
+
   it('keeps the first expedition open on the first unlock day and locks the rest', () => {
     expect(unlockedChapterCount('2026-12-05')).toBe(1)
     expect(isUnlocked(CHAPTERS[0], '2026-12-05')).toBe(true)

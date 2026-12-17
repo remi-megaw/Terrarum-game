@@ -385,3 +385,81 @@ export const ONGOING_CONFLICT = setOf('ongoing-conflict', [
   'LBY', 'SSD', 'COL', 'MLI', 'NER', 'CAF', 'MOZ',
   'BFA',
 ])
+
+/**
+ * Breeding populations in the wild. Zoos do not count, and vagrants that only
+ * wash ashore do not count. A colony on territory the game does not list
+ * separately counts for the country that governs it.
+ */
+export const WILD_PENGUINS = setOf('wild-penguins', [
+  'ARG', 'AUS', 'CHL', 'ECU', 'FRA', 'GBR', 'NAM', 'NZL', 'NOR', 'PER', 'ZAF',
+])
+
+/**
+ * A glacier that still exists, not seasonal snow. Venezuela and Slovenia are
+ * left out because their last glaciers lost that status. Germany still has
+ * glaciers in the Bavarian Alps. Greenland counts for Denmark, South Georgia
+ * for the United Kingdom, and Heard Island for Australia.
+ */
+export const HAS_GLACIER = setOf('glacier', [
+  'AFG', 'ALB', 'ARG', 'AUS', 'AUT', 'AZE', 'BTN', 'BOL', 'CAN', 'CHL', 'CHN', 'COL', 'DNK', 'ECU',
+  'FRA', 'DEU', 'GBR', 'GEO', 'IND', 'IDN', 'IRN', 'ISL', 'ITA', 'JPN', 'KAZ', 'KEN', 'KGZ', 'MEX',
+  'MNG', 'MNE', 'MMR', 'NPL', 'NZL', 'NOR', 'PAK', 'PER', 'RUS', 'ESP', 'SWE', 'CHE', 'TJK', 'TZA',
+  'TUR', 'UGA', 'USA', 'UZB',
+])
+
+/**
+ * At least one Taco Bell open in December 2026. Closed markets and announced
+ * locations do not count. Guam and Puerto Rico count for the United States.
+ */
+export const TACO_BELL = setOf('taco-bell', [
+  'AUS', 'BIH', 'BRA', 'CAN', 'CHL', 'CHN', 'COL', 'CRI', 'CYP', 'DEU', 'DOM', 'ESP', 'FIN', 'GBR',
+  'GRC', 'GTM', 'IDN', 'IND', 'IRL', 'JPN', 'KOR', 'KWT', 'LKA', 'MDA', 'MYS', 'NLD', 'NZL', 'PAN',
+  'PER', 'PHL', 'POL', 'PRT', 'ROU', 'SAU', 'SLV', 'SRB', 'SWE', 'THA', 'USA',
+])
+
+/**
+ * Exactly two colors on the national flag. White counts. A color in an emblem
+ * or coat of arms counts, and shades of one color count as one. Malta’s George
+ * Cross and the Vatican arms add another color. Peru’s national flag is the
+ * plain red-and-white triband.
+ */
+export const FLAG_EXACTLY_TWO = setOf('flag-exactly-two', [
+  'ALB', 'AUT', 'BGD', 'BHR', 'CAN', 'CHE', 'CHN', 'DNK', 'FIN', 'FSM', 'GEO', 'GRC', 'HND', 'IDN',
+  'ISR', 'JPN', 'KAZ', 'KGZ', 'LVA', 'MAR', 'MCO', 'MKD', 'NGA', 'PAK', 'PER', 'PLW', 'POL', 'QAT',
+  'SAU', 'SGP', 'SOM', 'SWE', 'TON', 'TUN', 'TUR', 'UKR', 'VNM',
+])
+
+/**
+ * Licence to Locate filming countries for official Eon Bond films.
+ * A territory counts for the country that governs it. England, Scotland,
+ * Wales, and Northern Ireland count for the United Kingdom.
+ */
+export const BOND_FILMED = setOf('bond-filmed', [
+  'GBR', 'ITA', 'USA', 'CHE', 'JAM', 'AUT', 'FRA', 'TUR', 'BHS', 'JPN', 'ESP', 'MAR', 'MEX', 'CZE',
+  'THA', 'GRC', 'PRT', 'DEU', 'IND', 'CHN', 'EGY', 'BRA', 'PAN', 'NOR', 'MCO', 'CHL', 'ISL', 'NLD',
+  'RUS', 'CAN', 'GTM', 'AZE', 'VAT', 'DNK',
+])
+
+/**
+ * Individual Nobel Peace Prize laureates, by nationality rather than birthplace.
+ * Organizations do not count. Austria-Hungary counts for Austria, North Vietnam
+ * for Vietnam, and Soviet laureates for Russia.
+ */
+export const NOBEL_PEACE = setOf('nobel-peace', [
+  'ARG', 'AUT', 'BEL', 'BGD', 'BLR', 'CAN', 'CHE', 'CHN', 'COD', 'COL', 'CRI', 'DEU', 'DNK', 'EGY',
+  'ETH', 'FIN', 'FRA', 'GBR', 'GHA', 'GTM', 'IND', 'IRL', 'IRN', 'IRQ', 'ISR', 'ITA', 'JPN', 'KEN',
+  'KOR', 'LBR', 'MEX', 'MMR', 'NLD', 'NOR', 'PAK', 'PHL', 'POL', 'PSE', 'RUS', 'SWE', 'TLS', 'USA',
+  'VEN', 'VNM', 'YEM', 'ZAF',
+])
+
+/**
+ * The 50 most polluted countries in the IQAir 2025 World Air Quality Report,
+ * population-weighted annual PM2.5. Countries with no 2025 measurement are left out.
+ */
+export const AIR_QUALITY_WORST_50 = setOf('air-quality-50', [
+  'ARE', 'ARM', 'BGD', 'BHR', 'BIH', 'CHN', 'CMR', 'COD', 'DJI', 'EGY', 'ETH', 'GHA', 'GIN', 'GMB',
+  'IDN', 'IND', 'IRN', 'IRQ', 'KAZ', 'KHM', 'KGZ', 'KWT', 'LAO', 'LBY', 'LKA', 'MKD', 'MMR', 'MNG',
+  'MEX', 'NGA', 'NPL', 'PAK', 'PER', 'PHL', 'QAT', 'RWA', 'SAU', 'SEN', 'SRB', 'SWZ', 'SYR', 'TCD',
+  'THA', 'TJK', 'TUR', 'UGA', 'UZB', 'VNM', 'ZMB', 'ZWE',
+])

@@ -41,6 +41,13 @@ import {
   CAPITAL_ON_ISLAND,
   PEAK_OVER_5000,
   WORLD_CUP_WIN,
+  WILD_PENGUINS,
+  HAS_GLACIER,
+  TACO_BELL,
+  FLAG_EXACTLY_TWO,
+  BOND_FILMED,
+  NOBEL_PEACE,
+  AIR_QUALITY_WORST_50,
 } from '../data/traits.ts'
 import { rarityByIndex } from './scoring.ts'
 import { TERRARUM_FACTS } from './terrarumFacts.ts'
@@ -1417,6 +1424,88 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
         },
         fact: (country) => `${country.name} has won a men’s FIFA World Cup finals match.`,
       },
+      {
+        id: 'wild-penguins',
+        prompt: 'Name a country that has wild penguins.',
+        clue: 'A breeding population in the wild.',
+        scope: 'Zoos do not count. Birds that only wash ashore do not count. A colony on territory the game does not list separately counts for the country that governs it.',
+        aside: 'Zoos and stranded birds do not count.',
+        kind: 'country',
+        pick: (country) => WILD_PENGUINS.has(country.id),
+        fact: (country) => `Wild penguins breed in ${country.name}.`,
+      },
+      {
+        id: 'glaciers',
+        prompt: 'Name a country that has glaciers.',
+        clue: 'A glacier that is still there.',
+        scope: 'Seasonal snow does not count. Greenland counts for Denmark.',
+        aside: 'Seasonal snow does not count.',
+        kind: 'country',
+        pick: (country) => HAS_GLACIER.has(country.id),
+        fact: (country) => `${country.name} has glaciers.`,
+      },
+      {
+        id: 'taco-bell',
+        prompt: 'Name a country that has a Taco Bell.',
+        clue: 'At least one restaurant open now.',
+        scope: 'A closed restaurant or an announced location does not count.',
+        aside: 'It has to be open now.',
+        kind: 'country',
+        pick: (country) => TACO_BELL.has(country.id),
+        terrarumNotes: {
+          MDA: 'Moldova’s first Taco Bell opened in Chișinău in 2026.',
+        },
+        fact: (country) => `${country.name} has a Taco Bell.`,
+      },
+      {
+        id: 'flag-exactly-two',
+        prompt: 'Name a country whose national flag contains exactly two colors.',
+        clue: 'Two colors in all. White counts.',
+        scope: 'Colors in an emblem or coat of arms count. Shades of the same color count as one.',
+        aside: 'White counts. Colors in the emblem count.',
+        kind: 'country',
+        pick: (country) => FLAG_EXACTLY_TWO.has(country.id),
+        fact: (country) => `${country.name}'s flag uses exactly two colors.`,
+      },
+      {
+        id: 'bond-filmed',
+        prompt: 'Name a country where a James Bond movie was filmed.',
+        clue: 'A real location in an official Bond film.',
+        scope: 'Fictional settings do not count. A territory counts for the country that governs it. England, Scotland, Wales, and Northern Ireland count for the United Kingdom.',
+        aside: 'England, Scotland, Wales, and Northern Ireland count for the United Kingdom.',
+        kind: 'country',
+        pick: (country) => BOND_FILMED.has(country.id),
+        extraAliases: {
+          GBR: ['England', 'Scotland', 'Wales', 'Northern Ireland', 'Gibraltar'],
+          USA: ['Puerto Rico'],
+          CHN: ['Hong Kong', 'Macau', 'Macao'],
+          DNK: ['Faroe Islands', 'Faroes'],
+        },
+        fact: (country) => `A James Bond movie was filmed in ${country.name}.`,
+      },
+      {
+        id: 'nobel-peace',
+        prompt: 'Name a country that has produced a Nobel Peace Prize winner.',
+        clue: 'An individual laureate, by nationality.',
+        scope: 'Birthplace does not count. Organizations do not count.',
+        aside: 'Individuals only. Organizations do not count.',
+        kind: 'country',
+        pick: (country) => NOBEL_PEACE.has(country.id),
+        terrarumNotes: {
+          LBR: 'Ellen Johnson Sirleaf and Leymah Gbowee of Liberia shared the 2011 Nobel Peace Prize.',
+        },
+        fact: (country) => `${country.name} has a Nobel Peace Prize laureate.`,
+      },
+      {
+        id: 'air-quality-50',
+        prompt: 'Name a country that ranks among the 50 worst countries for air quality.',
+        clue: 'The most polluted end of the latest IQAir ranking.',
+        scope: 'IQAir 2025 World Air Quality Report, ranked by annual PM2.5. A country with no measurement that year does not count.',
+        aside: 'IQAir 2025, by annual PM2.5.',
+        kind: 'country',
+        pick: (country) => AIR_QUALITY_WORST_50.has(country.id),
+        fact: (country) => `${country.name} ranks among the 50 most polluted countries by PM2.5.`,
+      },
     ],
   },
 ]
@@ -1481,6 +1570,7 @@ const MIXED_DAYS: readonly (readonly string[])[] = [
   ['peace-top-50', 'two-vowels', 'active-volcano', 'football', 'wonders', 'med-coast', 'double-letter'],
   ['flag-over-three', 'winter-gold', 'desert', 'female-leader', 'soviet-independence', 'no-letter-n', 'third-world'],
   ['flag-vertical', 'middle-east', 'two-oceans', 'leopard', 'capital-island', 'peak-5000', 'world-cup-win'],
+  ['wild-penguins', 'glaciers', 'taco-bell', 'flag-exactly-two', 'bond-filmed', 'nobel-peace', 'air-quality-50'],
 ]
 
 const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
@@ -1508,6 +1598,7 @@ const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
     'capital-island': ['GMB'],
     'peak-5000': ['TJK'],
   },
+  {},
 ]
 
 const recipeById = new Map(CHAPTER_RECIPES.flatMap((chapter) => chapter.legs).map((recipe) => [recipe.id, recipe]))
