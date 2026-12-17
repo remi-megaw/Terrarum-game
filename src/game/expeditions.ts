@@ -1468,7 +1468,6 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
         prompt: 'Name a country that has a Taco Bell.',
         clue: 'At least one restaurant open now.',
         scope: 'A closed restaurant or an announced location does not count.',
-        aside: 'It has to be open now.',
         kind: 'country',
         pick: (country) => TACO_BELL.has(country.id),
         tierOverrides: {
