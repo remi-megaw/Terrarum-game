@@ -158,6 +158,13 @@ describe('expeditions', () => {
           'bond-filmed',
           'nobel-peace',
           'air-quality-50',
+          'pink-lake',
+          'ottoman',
+          'un-founding',
+          'communist',
+          'coral-reef',
+          'miss-universe',
+          'star-wars',
         ])
         if (!placedByHand.has(leg.id)) {
           expect(odyssey).toBe(Math.max(0, Math.min(count - terrarumCount - 1, odysseyWanted)))
@@ -483,6 +490,49 @@ describe('expeditions', () => {
     expect(has(6, 'TZA')).toBe(false)
     expect(has(6, 'BDI')).toBe(false)
     expect(ids(6)).toHaveLength(50)
+  })
+
+  it('builds the December 18 journey', () => {
+    const day = dailyChapter(new Date('2026-12-18T17:00:00-05:00'))
+    expect(day.legs.map((leg) => leg.prompt)).toEqual([
+      'Name a country that has a naturally occurring pink lake.',
+      'Name a country that was once part of the Ottoman Empire.',
+      'Name a country that was a founding member of the United Nations.',
+      'Name a country that has had a communist government.',
+      'Name a country that has coral reefs.',
+      'Name a country that has won Miss Universe.',
+      'Name a country where a Star Wars project was filmed.',
+    ])
+    const tier = (leg: number, id: string) => day.legs[leg].answers.find((answer) => answer.countryId === id)?.tier
+    const has = (leg: number, id: string) => tier(leg, id) != null
+    expect(has(0, 'AUS')).toBe(true)
+    expect(has(0, 'ESP')).toBe(false)
+    expect(tier(0, 'ROU')).toBe(4)
+    expect(has(1, 'TUR')).toBe(true)
+    expect(has(1, 'MAR')).toBe(false)
+    expect(tier(1, 'ERI')).toBe(4)
+    expect(has(2, 'USA')).toBe(true)
+    expect(has(2, 'DEU')).toBe(false)
+    expect(has(2, 'SWE')).toBe(false)
+    expect(has(2, 'SVK')).toBe(true)
+    expect(tier(2, 'LBR')).toBe(4)
+    expect(has(3, 'CUB')).toBe(true)
+    expect(has(3, 'USA')).toBe(false)
+    expect(has(3, 'FIN')).toBe(true)
+    expect(tier(3, 'NPL')).toBe(4)
+    expect(has(4, 'AUS')).toBe(true)
+    expect(has(4, 'CHE')).toBe(false)
+    expect(has(4, 'GBR')).toBe(true)
+    expect(tier(4, 'JOR')).toBe(4)
+    expect(has(5, 'VEN')).toBe(true)
+    expect(has(5, 'ITA')).toBe(false)
+    expect(has(5, 'RUS')).toBe(true)
+    expect(tier(5, 'BWA')).toBe(4)
+    expect(has(6, 'TUN')).toBe(true)
+    expect(has(6, 'NZL')).toBe(false)
+    expect(has(6, 'IRL')).toBe(true)
+    expect(tier(6, 'BOL')).toBe(4)
+    for (const leg of day.legs) expect(leg.aside).toBeUndefined()
   })
 
   it('keeps the first expedition open on the first unlock day and locks the rest', () => {

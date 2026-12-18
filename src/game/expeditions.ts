@@ -48,6 +48,13 @@ import {
   BOND_FILMED,
   NOBEL_PEACE,
   AIR_QUALITY_WORST_50,
+  PINK_LAKE,
+  OTTOMAN_EMPIRE,
+  UN_FOUNDING,
+  COMMUNIST_GOVERNMENT,
+  CORAL_REEF,
+  MISS_UNIVERSE,
+  STAR_WARS_FILMED,
 } from '../data/traits.ts'
 import { rarityByIndex } from './scoring.ts'
 import { TERRARUM_FACTS } from './terrarumFacts.ts'
@@ -1590,6 +1597,139 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
         },
         fact: (country) => `${country.name} ranks among the 50 most polluted countries by PM2.5.`,
       },
+      {
+        id: 'pink-lake',
+        prompt: 'Name a country that has a naturally occurring pink lake.',
+        clue: 'A natural lake that turns pink.',
+        scope: 'The color comes from salt, algae, or minerals. A pond built as a salt works does not count.',
+        kind: 'country',
+        pick: (country) => PINK_LAKE.has(country.id),
+        tierOverrides: {
+          AUS: 0, SEN: 0, BOL: 0,
+          USA: 1, MEX: 1, TUR: 1, CAN: 1, RUS: 1,
+          IRN: 2, IND: 2, UKR: 2, TZA: 2,
+          KAZ: 3, AZE: 3,
+          ROU: 4,
+        },
+        terrarumNotes: {
+          ROU: 'Lake Techirghiol, on Romania’s Black Sea coast, turned pink in 2023 from algae.',
+        },
+        fact: (country) => `${country.name} has a naturally pink lake.`,
+      },
+      {
+        id: 'ottoman',
+        prompt: 'Name a country that was once part of the Ottoman Empire.',
+        clue: 'Ottoman land, or a long-term vassal.',
+        scope: 'A campaign that did not hold the land does not count.',
+        kind: 'country',
+        pick: (country) => OTTOMAN_EMPIRE.has(country.id),
+        tierOverrides: {
+          TUR: 0, EGY: 0, GRC: 0, IRQ: 0, SYR: 0,
+          SAU: 1, DZA: 1, TUN: 1, LBY: 1, BGR: 1, SRB: 1, HUN: 1, ROU: 1, BIH: 1,
+          ALB: 2, HRV: 2, CYP: 2, JOR: 2, LBN: 2, PSE: 2, MKD: 2, MNE: 2, MDA: 2, UKR: 2, YEM: 2, ARM: 2, GEO: 2, ISR: 2, SDN: 2,
+          KWT: 3, QAT: 3, SSD: 3, UNK: 3,
+          ERI: 4,
+        },
+        terrarumNotes: {
+          ERI: 'The Ottoman Empire’s Habesh province included Massawa, on the coast of what is now Eritrea.',
+        },
+        fact: (country) => `${country.name} was once part of the Ottoman Empire.`,
+      },
+      {
+        id: 'un-founding',
+        prompt: 'Name a country that was a founding member of the United Nations.',
+        clue: 'One of the 51 members from 1945.',
+        scope: 'Czechoslovakia counts for Czechia and Slovakia. Yugoslavia counts for each successor state. The Soviet Union counts for Russia. Belarus and Ukraine signed on their own.',
+        kind: 'country',
+        pick: (country) => UN_FOUNDING.has(country.id),
+        tierOverrides: {
+          USA: 0, GBR: 0, FRA: 0, CHN: 0, RUS: 0, IND: 0,
+          CAN: 1, AUS: 1, BRA: 1, MEX: 1, ARG: 1, TUR: 1, EGY: 1, ZAF: 1, POL: 1, NLD: 1, BEL: 1, GRC: 1, PHL: 1, SAU: 1,
+          BOL: 2, BLR: 2, CHL: 2, COL: 2, CRI: 2, CUB: 2, CZE: 2, SVK: 2, DNK: 2, DOM: 2, ECU: 2, ETH: 2, GTM: 2, IRN: 2, IRQ: 2, LBN: 2, NZL: 2, NOR: 2, PAN: 2, PER: 2, SYR: 2, UKR: 2, URY: 2, VEN: 2, BIH: 2, HRV: 2, MNE: 2, MKD: 2, SRB: 2, SVN: 2,
+          LUX: 3, HTI: 3, PRY: 3, NIC: 3, SLV: 3, HND: 3,
+          LBR: 4,
+        },
+        terrarumNotes: {
+          LBR: 'Liberia signed the United Nations Charter in 1945 and is one of the 51 founding members.',
+        },
+        fact: (country) => `${country.name} was a founding member of the United Nations.`,
+      },
+      {
+        id: 'communist',
+        prompt: 'Name a country that has had a communist government.',
+        clue: 'A government, including a short-lived one.',
+        scope: 'The Communist Crimes country list. A communist party that never held power does not count.',
+        kind: 'country',
+        pick: (country) => COMMUNIST_GOVERNMENT.has(country.id),
+        tierOverrides: {
+          CHN: 0, RUS: 0, CUB: 0, VNM: 0, PRK: 0,
+          DEU: 1, POL: 1, HUN: 1, ROU: 1, UKR: 1, BLR: 1, CZE: 1, KAZ: 1, UZB: 1, BGR: 1, SRB: 1, LAO: 1,
+          ARM: 2, AZE: 2, KHM: 2, GEO: 2, KGZ: 2, MNG: 2, TJK: 2, TKM: 2, ALB: 2, BIH: 2, HRV: 2, EST: 2, LVA: 2, LTU: 2, MNE: 2, SVK: 2, SVN: 2, AGO: 2, ETH: 2, NIC: 2, ESP: 2, COL: 2,
+          GRC: 3, FIN: 3, PER: 3, MDA: 3, MOZ: 3, MKD: 3,
+          NPL: 4,
+        },
+        terrarumNotes: {
+          NPL: 'Nepal’s Maoist leader Pushpa Kamal Dahal became prime minister after the 2008 election.',
+        },
+        fact: (country) => `${country.name} has had a communist government.`,
+      },
+      {
+        id: 'coral-reef',
+        prompt: 'Name a country that has coral reefs.',
+        clue: 'A reef in its seas, including overseas territory.',
+        scope: 'The 2001 World Atlas of Coral Reefs. Overseas territory counts for the country that governs it.',
+        kind: 'country',
+        pick: (country) => CORAL_REEF.has(country.id),
+        tierOverrides: {
+          AUS: 0, IDN: 0, PHL: 0, USA: 0, MEX: 0, EGY: 0,
+          JPN: 1, THA: 1, MYS: 1, IND: 1, BRA: 1, CUB: 1, BHS: 1, MDV: 1, FJI: 1, JAM: 1, SAU: 1, VNM: 1, TZA: 1, KEN: 1, CHN: 1, BLZ: 1, SYC: 1, MDG: 1, MOZ: 1, DOM: 1, PAN: 1, CRI: 1, HND: 1, NZL: 1,
+          ARE: 2, ATG: 2, BGD: 2, BHR: 2, BRB: 2, BRN: 2, COL: 2, DJI: 2, DMA: 2, ECU: 2, ERI: 2, FSM: 2, GRD: 2, HTI: 2, IRN: 2, KHM: 2, KIR: 2, KNA: 2, LCA: 2, MHL: 2, MMR: 2, NIC: 2, NRU: 2, OMN: 2, PLW: 2, PNG: 2, QAT: 2, SDN: 2, SGP: 2, SLB: 2, SOM: 2, TON: 2, TTO: 2, TUV: 2, TWN: 2, VCT: 2, VEN: 2, VUT: 2, WSM: 2, YEM: 2, FRA: 2, GBR: 2,
+          ISR: 3, NLD: 3, KWT: 3, MUS: 3, LKA: 3, COM: 3,
+          JOR: 4,
+        },
+        terrarumNotes: {
+          JOR: 'Coral reefs line Jordan’s short Red Sea coast at Aqaba.',
+        },
+        fact: (country) => `${country.name} has coral reefs.`,
+      },
+      {
+        id: 'miss-universe',
+        prompt: 'Name a country that has won Miss Universe.',
+        clue: 'A titleholder from 1952 through 2026.',
+        scope: 'A winner who was later dethroned still counts. Puerto Rico competes separately and is not a country in the game.',
+        kind: 'country',
+        pick: (country) => MISS_UNIVERSE.has(country.id),
+        tierOverrides: {
+          USA: 0, VEN: 0, PHL: 0, MEX: 0, IND: 0,
+          ZAF: 1, SWE: 1, FRA: 1, BRA: 1, COL: 1, JPN: 1, THA: 1, AUS: 1,
+          CAN: 2, TTO: 2, FIN: 2, PER: 2, DEU: 2, ARG: 2, GRC: 2, ESP: 2, ISR: 2, NZL: 2, CHL: 2, NLD: 2, NOR: 2, PAN: 2, DOM: 2, NIC: 2, RUS: 2,
+          NAM: 3, AGO: 3, DNK: 3, LBN: 3,
+          BWA: 4,
+        },
+        terrarumNotes: {
+          BWA: 'Mpule Kwelagobe of Botswana won Miss Universe in 1999.',
+        },
+        fact: (country) => `${country.name} has won Miss Universe.`,
+      },
+      {
+        id: 'star-wars',
+        prompt: 'Name a country where a Star Wars project was filmed.',
+        clue: 'A real filming location.',
+        scope: 'Venture’s list of Star Wars filming locations. A territory counts for the country that governs it.',
+        kind: 'country',
+        pick: (country) => STAR_WARS_FILMED.has(country.id),
+        tierOverrides: {
+          USA: 0, GBR: 0,
+          IRL: 1, ESP: 1, ITA: 1, NOR: 1,
+          AUS: 2, ISL: 2, HRV: 2, JOR: 2, THA: 2, GTM: 2, TUN: 2,
+          CHE: 3, MDV: 3,
+          BOL: 4,
+        },
+        terrarumNotes: {
+          BOL: 'The salt flat of Salar de Uyuni in Bolivia stood in for the planet Crait in The Last Jedi.',
+        },
+        fact: (country) => `A Star Wars project was filmed in ${country.name}.`,
+      },
     ],
   },
 ]
@@ -1655,6 +1795,7 @@ const MIXED_DAYS: readonly (readonly string[])[] = [
   ['flag-over-three', 'winter-gold', 'desert', 'female-leader', 'soviet-independence', 'no-letter-n', 'third-world'],
   ['flag-vertical', 'middle-east', 'two-oceans', 'leopard', 'capital-island', 'peak-5000', 'world-cup-win'],
   ['wild-penguins', 'glaciers', 'taco-bell', 'flag-exactly-two', 'bond-filmed', 'nobel-peace', 'air-quality-50'],
+  ['pink-lake', 'ottoman', 'un-founding', 'communist', 'coral-reef', 'miss-universe', 'star-wars'],
 ]
 
 const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
@@ -1682,6 +1823,7 @@ const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
     'capital-island': ['GMB'],
     'peak-5000': ['TJK'],
   },
+  {},
   {},
 ]
 

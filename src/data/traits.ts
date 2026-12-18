@@ -463,3 +463,74 @@ export const AIR_QUALITY_WORST_50 = setOf('air-quality-50', [
   'MEX', 'NGA', 'NPL', 'PAK', 'PER', 'PHL', 'QAT', 'RWA', 'SAU', 'SEN', 'SRB', 'SWZ', 'SYR', 'TCD',
   'THA', 'TJK', 'TUR', 'UGA', 'UZB', 'VNM', 'ZMB', 'ZWE',
 ])
+
+/**
+ * A natural lake that turns pink from salt, algae, or minerals.
+ * Salt works built as ponds, including Torrevieja and Aigues-Mortes, are left out.
+ */
+export const PINK_LAKE = setOf('pink-lake', [
+  'AUS', 'AZE', 'BOL', 'CAN', 'IND', 'IRN', 'KAZ', 'MEX', 'ROU', 'RUS', 'SEN', 'TUR', 'TZA', 'UKR', 'USA',
+])
+
+/**
+ * Modern countries whose land was administered by the Ottoman Empire or was a
+ * long-term vassal. A campaign that did not hold the land is left out.
+ */
+export const OTTOMAN_EMPIRE = setOf('ottoman', [
+  'ALB', 'ARM', 'BGR', 'BIH', 'HRV', 'CYP', 'DZA', 'EGY', 'ERI', 'GEO', 'GRC', 'HUN', 'IRQ', 'ISR',
+  'JOR', 'KWT', 'LBN', 'LBY', 'MDA', 'MNE', 'MKD', 'PSE', 'QAT', 'ROU', 'SAU', 'SRB', 'SDN', 'SSD',
+  'SYR', 'TUN', 'TUR', 'UKR', 'UNK', 'YEM',
+])
+
+/**
+ * The 51 United Nations members of 1945, under their current names.
+ * Czechoslovakia counts for Czechia and Slovakia. Yugoslavia counts for each
+ * successor state the UN library lists. The Soviet Union counts for Russia.
+ * Belarus and Ukraine signed on their own.
+ */
+export const UN_FOUNDING = setOf('un-founding', [
+  'ARG', 'AUS', 'BEL', 'BIH', 'BLR', 'BOL', 'BRA', 'CAN', 'CHL', 'CHN', 'COL', 'CRI', 'CUB', 'CZE',
+  'DNK', 'DOM', 'ECU', 'EGY', 'ETH', 'FRA', 'GBR', 'GRC', 'GTM', 'HND', 'HRV', 'HTI', 'IND', 'IRN',
+  'IRQ', 'LBN', 'LBR', 'LUX', 'MEX', 'MKD', 'MNE', 'NIC', 'NLD', 'NOR', 'NZL', 'PAN', 'PER', 'PHL',
+  'POL', 'PRY', 'RUS', 'SAU', 'SLV', 'SRB', 'SVK', 'SVN', 'SYR', 'TUR', 'UKR', 'URY', 'USA', 'VEN',
+  'ZAF',
+])
+
+/**
+ * Communist Crimes’ country list. Short-lived governments are included.
+ * Tibet is not a separate country in the game.
+ */
+export const COMMUNIST_GOVERNMENT = setOf('communist', [
+  'AGO', 'ALB', 'ARM', 'AZE', 'BGR', 'BIH', 'BLR', 'CHN', 'COL', 'CUB', 'CZE', 'DEU', 'ESP', 'EST',
+  'ETH', 'FIN', 'GEO', 'GRC', 'HRV', 'HUN', 'KAZ', 'KGZ', 'KHM', 'LAO', 'LTU', 'LVA', 'MDA', 'MKD',
+  'MNE', 'MNG', 'MOZ', 'NIC', 'NPL', 'PER', 'POL', 'PRK', 'ROU', 'RUS', 'SRB', 'SVK', 'SVN', 'TJK',
+  'TKM', 'UKR', 'UZB', 'VNM',
+])
+
+/**
+ * Countries with coral reefs in the 2001 World Atlas of Coral Reefs.
+ * Overseas territory counts for the country that governs it.
+ */
+export const CORAL_REEF = setOf('coral-reef', [
+  'ARE', 'ATG', 'AUS', 'BGD', 'BHR', 'BHS', 'BLZ', 'BRA', 'BRB', 'BRN', 'CHN', 'COL', 'COM', 'CRI',
+  'CUB', 'DJI', 'DMA', 'DOM', 'ECU', 'EGY', 'ERI', 'FJI', 'FRA', 'FSM', 'GBR', 'GRD', 'HND', 'HTI',
+  'IDN', 'IND', 'IRN', 'ISR', 'JAM', 'JOR', 'JPN', 'KEN', 'KHM', 'KIR', 'KNA', 'KWT', 'LCA', 'LKA',
+  'MDG', 'MDV', 'MEX', 'MHL', 'MMR', 'MOZ', 'MUS', 'MYS', 'NIC', 'NLD', 'NRU', 'NZL', 'OMN', 'PAN',
+  'PHL', 'PLW', 'PNG', 'QAT', 'SAU', 'SDN', 'SGP', 'SLB', 'SOM', 'SYC', 'THA', 'TON', 'TTO', 'TUV',
+  'TWN', 'TZA', 'USA', 'VCT', 'VEN', 'VNM', 'VUT', 'WSM', 'YEM',
+])
+
+/** A Miss Universe titleholder from 1952 through 2026. A dethroned winner still counts. */
+export const MISS_UNIVERSE = setOf('miss-universe', [
+  'AGO', 'ARG', 'AUS', 'BRA', 'BWA', 'CAN', 'CHL', 'COL', 'DEU', 'DNK', 'DOM', 'ESP', 'FIN', 'FRA',
+  'GRC', 'IND', 'ISR', 'JPN', 'LBN', 'MEX', 'NAM', 'NIC', 'NLD', 'NOR', 'NZL', 'PAN', 'PER', 'PHL',
+  'RUS', 'SWE', 'THA', 'TTO', 'USA', 'VEN', 'ZAF',
+])
+
+/**
+ * Venture’s Star Wars filming list. A territory counts for the country that governs it.
+ */
+export const STAR_WARS_FILMED = setOf('star-wars', [
+  'AUS', 'BOL', 'CHE', 'ESP', 'GBR', 'GTM', 'HRV', 'IRL', 'ISL', 'ITA', 'JOR', 'MDV', 'NOR', 'THA',
+  'TUN', 'USA',
+])
