@@ -534,3 +534,73 @@ export const STAR_WARS_FILMED = setOf('star-wars', [
   'AUS', 'BOL', 'CHE', 'ESP', 'GBR', 'GTM', 'HRV', 'IRL', 'ISL', 'ITA', 'JOR', 'MDV', 'NOR', 'THA',
   'TUN', 'USA',
 ])
+
+/**
+ * UNESCO List of World Heritage in Danger, as published after the 2026 committee.
+ * Serbia is the State Party for the Medieval Monuments in Kosovo. Kosovo is also
+ * an answer, because those monuments stand there. The Old City of Jerusalem is
+ * listed on its own and is not counted as Israel or Jordan.
+ */
+export const HERITAGE_IN_DANGER = setOf('heritage-in-danger', [
+  'AFG', 'BOL', 'CAF', 'CIV', 'COD', 'FSM', 'GIN', 'HND', 'IDN', 'IRQ', 'KEN', 'LBN', 'LBY', 'MEX',
+  'MLI', 'NER', 'PAN', 'PER', 'PSE', 'ROU', 'SLB', 'SRB', 'SSD', 'SUR', 'SYR', 'TZA', 'UKR', 'UNK',
+  'USA', 'UZB', 'VEN', 'YEM',
+])
+
+/**
+ * No permanent natural river. Seasonal wadis and streams that dry up do not count.
+ * A river that forms the border counts, so Liechtenstein is left out.
+ * Oman is left out because streams in Dhofar run through the year.
+ */
+export const NO_PERMANENT_RIVER = setOf('no-river', [
+  'ARE', 'BHR', 'DJI', 'KIR', 'KWT', 'LBY', 'MCO', 'MDV', 'MHL', 'MLT', 'NRU', 'QAT', 'SAU', 'TON',
+  'TUV', 'VAT', 'YEM',
+])
+
+/**
+ * A sun or a moon drawn on the national flag, including one inside the coat of arms.
+ * A disc counts when the country identifies it as a sun or a moon.
+ * India's wheel, South Korea's taegeuk, and a plain civil flag with no arms do not count.
+ */
+export const FLAG_SUN_OR_MOON = setOf('flag-sun-moon', [
+  'ARG', 'ATG', 'AZE', 'BGD', 'BOL', 'BRN', 'COM', 'CRI', 'DZA', 'ECU', 'HRV', 'JPN', 'KAZ', 'KGZ',
+  'KIR', 'LAO', 'LBY', 'MDV', 'MKD', 'MNG', 'MRT', 'MWI', 'MYS', 'NAM', 'NER', 'NPL', 'PAK',
+  'PHL', 'PLW', 'RWA', 'SGP', 'TKM', 'TUN', 'TUR', 'TWN', 'URY', 'UZB',
+])
+
+/**
+ * Hosted a Eurovision Song Contest that was held, through 2026.
+ * The cancelled 2020 contest does not count. Zagreb 1990 counts for Croatia.
+ * The United Kingdom's 2023 contest counts for the United Kingdom.
+ * Bulgaria is left out because the 2027 contest has not been held.
+ */
+export const EUROVISION_HOST = setOf('eurovision-host', [
+  'AUT', 'AZE', 'BEL', 'CHE', 'DEU', 'DNK', 'ESP', 'EST', 'FIN', 'FRA', 'GBR', 'GRC', 'HRV', 'IRL',
+  'ISR', 'ITA', 'LUX', 'LVA', 'NLD', 'NOR', 'PRT', 'RUS', 'SRB', 'SWE', 'TUR', 'UKR',
+])
+
+/**
+ * A native monkey species. Apes, lemurs, and other primates that are not monkeys do not count.
+ * An introduced population does not count. French Guiana counts for France.
+ */
+export const NATIVE_MONKEY = setOf('native-monkey', [
+  'AFG', 'AGO', 'ARG', 'BDI', 'BEN', 'BFA', 'BGD', 'BLZ', 'BOL', 'BRA', 'BRN', 'BTN', 'BWA', 'CAF',
+  'CHN', 'CIV', 'CMR', 'COD', 'COG', 'COL', 'CRI', 'DJI', 'DZA', 'ECU', 'ERI', 'ETH', 'FRA', 'GAB',
+  'GHA', 'GIN', 'GMB', 'GNB', 'GNQ', 'GTM', 'GUY', 'HND', 'IDN', 'IND', 'JPN', 'KEN', 'KHM', 'LAO',
+  'LBR', 'LKA', 'LSO', 'MAR', 'MEX', 'MLI', 'MMR', 'MOZ', 'MRT', 'MWI', 'MYS', 'NAM', 'NER', 'NGA',
+  'NIC', 'NPL', 'PAK', 'PAN', 'PER', 'PHL', 'PRY', 'RWA', 'SAU', 'SDN', 'SEN', 'SGP', 'SLE',
+  'SLV', 'SOM', 'SSD', 'SUR', 'SWZ', 'TCD', 'TGO', 'THA', 'TLS', 'TTO', 'TWN', 'TZA', 'UGA', 'VEN',
+  'VNM', 'YEM', 'ZAF', 'ZMB', 'ZWE',
+])
+
+/**
+ * A national legal age below 18 to buy or be served at least one kind of alcoholic drink,
+ * without needing a parent or a meal. A country with no legal age is left out.
+ * Cyprus is left out because the purchase age is 18. Morocco and Equatorial Guinea are
+ * left out because published ages disagree. Antigua and Barbuda is left out because the
+ * 2018 licensing amendment sets 18.
+ */
+export const DRINKING_AGE_UNDER_18 = setOf('drinking-age', [
+  'AUT', 'BEL', 'CAF', 'CHE', 'CUB', 'DEU', 'DMA', 'DNK', 'GMB', 'GRD', 'LCA', 'LIE', 'LUX', 'MLT',
+  'SMR', 'STP', 'VCT',
+])

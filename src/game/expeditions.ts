@@ -55,6 +55,12 @@ import {
   CORAL_REEF,
   MISS_UNIVERSE,
   STAR_WARS_FILMED,
+  HERITAGE_IN_DANGER,
+  NO_PERMANENT_RIVER,
+  FLAG_SUN_OR_MOON,
+  EUROVISION_HOST,
+  NATIVE_MONKEY,
+  DRINKING_AGE_UNDER_18,
 } from '../data/traits.ts'
 import { rarityByIndex } from './scoring.ts'
 import { TERRARUM_FACTS } from './terrarumFacts.ts'
@@ -1732,6 +1738,146 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
       },
     ],
   },
+  {
+    title: 'Journey',
+    legs: [
+      {
+        id: 'heritage-danger',
+        prompt: 'Name a country that has a UNESCO World Heritage Site in danger.',
+        clue: '',
+        scope: '',
+        kind: 'country',
+        pick: (country) => HERITAGE_IN_DANGER.has(country.id),
+        tierOverrides: {
+          USA: 0, MEX: 0, IDN: 0, PER: 0, UKR: 0,
+          KEN: 1, TZA: 1, VEN: 1, PAN: 1, HND: 1, ROU: 1, IRQ: 1, SYR: 1, YEM: 1, LBY: 1,
+          AFG: 2, BOL: 2, CIV: 2, COD: 2, GIN: 2, LBN: 2, MLI: 2, NER: 2, SRB: 2, PSE: 2, SSD: 2, UZB: 2,
+          CAF: 3, SLB: 3, SUR: 3, UNK: 3,
+          FSM: 4,
+        },
+        terrarumNotes: {
+          FSM: 'Nan Madol, the stone city built on islets off Pohnpei, has been on the danger list since 2016.',
+        },
+        fact: (country) => `${country.name} has a World Heritage Site in danger.`,
+      },
+      {
+        id: 'no-river',
+        prompt: 'Name a country that has no permanent natural rivers.',
+        clue: '',
+        scope: '',
+        kind: 'country',
+        pick: (country) => NO_PERMANENT_RIVER.has(country.id),
+        tierOverrides: {
+          SAU: 0, ARE: 0, QAT: 0,
+          KWT: 1, BHR: 1, YEM: 1, LBY: 1,
+          MDV: 2, DJI: 2, MCO: 2, TON: 2,
+          KIR: 3, MHL: 3, TUV: 3, VAT: 3, NRU: 3,
+          MLT: 4,
+        },
+        terrarumNotes: {
+          MLT: 'Malta has valleys that run after rain, and no river that lasts the year.',
+        },
+        fact: (country) => `${country.name} has no permanent natural river.`,
+      },
+      {
+        id: 'no-letter-u',
+        prompt: 'Name a country that does not contain the letter u.',
+        clue: '',
+        scope: '',
+        kind: 'country',
+        pick: (country) => !lettersOf(displayName(country)).includes('u'),
+        tierOverrides: {
+          BRA: 0, CAN: 0, CHN: 0, FRA: 0, DEU: 0, IND: 0, ITA: 0, JPN: 0, MEX: 0, ESP: 0,
+          DZA: 1, ARG: 1, BGD: 1, CHL: 1, COL: 1, EGY: 1, ETH: 1, GHA: 1, GRC: 1, IDN: 1, IRN: 1, IRQ: 1, IRL: 1, ISR: 1, KEN: 1, MYS: 1, MAR: 1, NLD: 1, NGA: 1, PAK: 1, PHL: 1, POL: 1, SGP: 1, SWE: 1, CHE: 1, THA: 1, VNM: 1,
+          AFG: 2, ALB: 2, AGO: 2, ARM: 2, AZE: 2, BHS: 2, BHR: 2, BRB: 2, BLZ: 2, BEN: 2, BOL: 2, BIH: 2, BWA: 2, KHM: 2, CMR: 2, CPV: 2, TCD: 2, COM: 2, CRI: 2, HRV: 2, CZE: 2, DNK: 2, COD: 2, SLV: 2, ERI: 2, EST: 2, SWZ: 2, FJI: 2, FIN: 2, GAB: 2, GEO: 2, HTI: 2, ISL: 2, CIV: 2, JAM: 2, JOR: 2, KAZ: 2, UNK: 2, KGZ: 2, LAO: 2, LVA: 2, LBN: 2, LSO: 2, LBR: 2, LBY: 2, MDG: 2, MWI: 2, MDV: 2, MLI: 2, MLT: 2, MDA: 2, MCO: 2, MNG: 2, MNE: 2, MMR: 2, NAM: 2, NPL: 2, NZL: 2, NER: 2, PRK: 2, NOR: 2, OMN: 2, PSE: 2, PAN: 2, QAT: 2, ROU: 2, RWA: 2, KNA: 2, WSM: 2, SEN: 2, SRB: 2, SYC: 2, SVK: 2, SVN: 2, SOM: 2, LKA: 2, SYR: 2, TWN: 2, TJK: 2, TZA: 2, TGO: 2, YEM: 2, ZMB: 2, ZWE: 2, VAT: 2,
+          AND: 3, DMA: 3, GRD: 3, LIE: 3, MHL: 3, FSM: 3, SMR: 3, TON: 3, SLB: 3, TTO: 3, TLS: 3, GMB: 3, SLE: 3, VCT: 3, MKD: 3,
+          KIR: 4, STP: 4,
+        },
+        terrarumNotes: {
+          KIR: 'Kiribati is spelled with no letter U.',
+          STP: 'São Tomé and Príncipe is spelled with no letter U.',
+        },
+        fact: (country) => `${displayName(country)} has no U in its name.`,
+      },
+      {
+        id: 'flag-sun-moon',
+        prompt: 'Name a country that has a sun or a moon on its flag.',
+        clue: '',
+        scope: '',
+        kind: 'country',
+        pick: (country) => FLAG_SUN_OR_MOON.has(country.id),
+        tierOverrides: {
+          JPN: 0, TUR: 0, PAK: 0, ARG: 0, MYS: 0,
+          SGP: 1, DZA: 1, PHL: 1, BGD: 1, URY: 1, KAZ: 1, NPL: 1, TUN: 1,
+          AZE: 2, BRN: 2, COM: 2, CRI: 2, ECU: 2, HRV: 2, KGZ: 2, LBY: 2, MDV: 2, MKD: 2, MNG: 2, MRT: 2, NAM: 2, NER: 2, RWA: 2, TKM: 2, TWN: 2, UZB: 2, BOL: 2,
+          ATG: 3, KIR: 3, PLW: 3, LAO: 3,
+          MWI: 4,
+        },
+        terrarumNotes: {
+          MWI: 'Malawi’s flag shows a red rising sun on the black band.',
+        },
+        fact: (country) => `${country.name} has a sun or a moon on its flag.`,
+      },
+      {
+        id: 'eurovision-host',
+        prompt: 'Name a country that hosted a Eurovision contest.',
+        clue: '',
+        scope: '',
+        kind: 'country',
+        pick: (country) => EUROVISION_HOST.has(country.id),
+        tierOverrides: {
+          GBR: 0, FRA: 0, ITA: 0, SWE: 0, DEU: 0,
+          ESP: 1, NLD: 1, IRL: 1, NOR: 1, CHE: 1, AUT: 1, GRC: 1,
+          BEL: 2, DNK: 2, ISR: 2, PRT: 2, UKR: 2, RUS: 2, TUR: 2, HRV: 2, SRB: 2, FIN: 2,
+          EST: 3, AZE: 3, LUX: 3,
+          LVA: 4,
+        },
+        terrarumNotes: {
+          LVA: 'Latvia hosted the Eurovision Song Contest in Riga in 2003, after winning in 2002.',
+        },
+        fact: (country) => `${country.name} has hosted the Eurovision Song Contest.`,
+      },
+      {
+        id: 'native-monkey',
+        prompt: 'Name a country that has a native species of monkey.',
+        clue: '',
+        scope: '',
+        kind: 'country',
+        pick: (country) => NATIVE_MONKEY.has(country.id),
+        tierOverrides: {
+          BRA: 0, IDN: 0, IND: 0, JPN: 0, KEN: 0, MEX: 0,
+          ARG: 1, BGD: 1, CHN: 1, COD: 1, COL: 1, ETH: 1, MAR: 1, MYS: 1, NGA: 1, PAK: 1, PER: 1, PHL: 1, THA: 1, TZA: 1, VNM: 1, ZAF: 1, KHM: 1, NPL: 1,
+          AFG: 2, AGO: 2, BDI: 2, BEN: 2, BLZ: 2, BOL: 2, BWA: 2, CIV: 2, CMR: 2, COG: 2, CRI: 2, DZA: 2, ECU: 2, ERI: 2, FRA: 2, GAB: 2, GHA: 2, GIN: 2, GNQ: 2, GTM: 2, HND: 2, LAO: 2, LBR: 2, LKA: 2, MLI: 2, MMR: 2, MOZ: 2, MRT: 2, MWI: 2, NAM: 2, NER: 2, NIC: 2, PAN: 2, PRY: 2, RWA: 2, SDN: 2, SEN: 2, SGP: 2, SLE: 2, SLV: 2, SOM: 2, SSD: 2, SWZ: 2, TCD: 2, TGO: 2, TTO: 2, TWN: 2, UGA: 2, VEN: 2, ZMB: 2, ZWE: 2,
+          BRN: 3, BTN: 3, DJI: 3, GUY: 3, SAU: 3, SUR: 3, YEM: 3, BFA: 3, CAF: 3, GNB: 3, GMB: 3,
+          LSO: 4, TLS: 4,
+        },
+        terrarumNotes: {
+          LSO: 'Lesotho’s native monkey is the chacma baboon, which lives in the Maloti mountains.',
+          TLS: 'Timor-Leste’s native monkey is the long-tailed macaque.',
+        },
+        fact: (country) => `${country.name} has a native species of monkey.`,
+      },
+      {
+        id: 'drinking-age',
+        prompt: 'Name a country that has a legal drinking age below 18.',
+        clue: '',
+        scope: '',
+        kind: 'country',
+        pick: (country) => DRINKING_AGE_UNDER_18.has(country.id),
+        tierOverrides: {
+          DEU: 0, CHE: 0, AUT: 0, BEL: 0,
+          DNK: 1, CUB: 1, LUX: 1,
+          MLT: 2, LIE: 2, GMB: 2, CAF: 2, STP: 2,
+          LCA: 3, VCT: 3, DMA: 3, GRD: 3,
+          SMR: 4,
+        },
+        terrarumNotes: {
+          SMR: 'San Marino’s law sets 16 as the age for buying or being served alcohol.',
+        },
+        fact: (country) => `${country.name} has a legal drinking age below 18.`,
+      },
+    ],
+  },
 ]
 
 function withTier(answer: TableAnswer, tier: 0 | 1 | 2 | 3 | 4, aboutCapital: boolean): TableAnswer {
@@ -1796,6 +1942,7 @@ const MIXED_DAYS: readonly (readonly string[])[] = [
   ['flag-vertical', 'middle-east', 'two-oceans', 'leopard', 'capital-island', 'peak-5000', 'world-cup-win'],
   ['wild-penguins', 'glaciers', 'taco-bell', 'flag-exactly-two', 'bond-filmed', 'nobel-peace', 'air-quality-50'],
   ['pink-lake', 'ottoman', 'un-founding', 'communist', 'coral-reef', 'miss-universe', 'star-wars'],
+  ['heritage-danger', 'no-river', 'no-letter-u', 'flag-sun-moon', 'eurovision-host', 'native-monkey', 'drinking-age'],
 ]
 
 const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
@@ -1823,6 +1970,7 @@ const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
     'capital-island': ['GMB'],
     'peak-5000': ['TJK'],
   },
+  {},
   {},
   {},
 ]
