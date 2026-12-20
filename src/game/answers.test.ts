@@ -101,7 +101,7 @@ describe('expeditions', () => {
     for (const chapter of CHAPTERS) {
       expect(chapter.legs).toHaveLength(7)
       for (const leg of chapter.legs) {
-        const minimum = leg.id === 'flag-no-rwb' ? 1 : 10
+        const minimum = leg.id === 'flag-no-rwb' ? 1 : leg.id === 'borders-germany' ? 9 : 10
         expect(leg.answers.length).toBeGreaterThanOrEqual(minimum)
         expect(leg.answers.some((answer) => answer.id === leg.exampleId)).toBe(true)
         const terrarum = leg.answers.filter((answer) => answer.tier === 4)
@@ -172,6 +172,13 @@ describe('expeditions', () => {
           'eurovision-host',
           'native-monkey',
           'drinking-age',
+          'indian-ocean',
+          'building-300',
+          'wild-elephant',
+          'borders-germany',
+          'three-syllables',
+          'nolan-filmed',
+          'roman-empire',
         ])
         if (!placedByHand.has(leg.id)) {
           expect(odyssey).toBe(Math.max(0, Math.min(count - terrarumCount - 1, odysseyWanted)))
@@ -600,6 +607,73 @@ describe('expeditions', () => {
     expect(has(6, 'USA')).toBe(false)
     expect(has(6, 'GBR')).toBe(false)
     expect(tier(6, 'SMR')).toBe(4)
+  })
+
+  it('builds the December 20 journey', () => {
+    const day = dailyChapter(new Date('2026-12-20T17:00:00-05:00'))
+    expect(day.legs.map((leg) => leg.prompt)).toEqual([
+      'Name a country with a coastline on the Indian Ocean.',
+      'Name a country that has a building taller than 300m (984 ft).',
+      'Name a country that has a wild elephant population.',
+      'Name a country that has a land border with Germany.',
+      'Name a country that has 3 syllables in their english name.',
+      'Name a country that was used to film a Christopher Nolan movie.',
+      'Name a country that was once part of the Roman Empire.',
+    ])
+    const tier = (leg: number, id: string) => day.legs[leg].answers.find((answer) => answer.countryId === id)?.tier
+    const has = (leg: number, id: string) => tier(leg, id) != null
+    expect(has(0, 'KEN')).toBe(true)
+    expect(has(0, 'FRA')).toBe(true)
+    expect(has(0, 'GBR')).toBe(true)
+    expect(has(0, 'ETH')).toBe(false)
+    expect(tier(0, 'BHR')).toBe(3)
+    expect(tier(0, 'COM')).toBe(3)
+    expect(tier(0, 'SYC')).toBe(4)
+    expect(has(1, 'TWN')).toBe(true)
+    expect(has(1, 'CHL')).toBe(false)
+    expect(has(1, 'SGP')).toBe(false)
+    expect(tier(1, 'PRK')).toBe(4)
+    expect(has(2, 'SEN')).toBe(true)
+    expect(has(2, 'TGO')).toBe(true)
+    expect(has(2, 'USA')).toBe(false)
+    expect(tier(2, 'SEN')).toBe(4)
+    expect(day.legs[3].answers).toHaveLength(9)
+    expect(has(3, 'DEU')).toBe(false)
+    expect(has(3, 'LIE')).toBe(false)
+    expect(tier(3, 'LUX')).toBe(4)
+    expect(tier(3, 'CZE')).toBe(3)
+    expect(has(4, 'AUS')).toBe(true)
+    expect(has(4, 'IRL')).toBe(false)
+    expect(has(4, 'KHM')).toBe(false)
+    expect(has(4, 'KOR')).toBe(false)
+    expect(tier(4, 'TUV')).toBe(3)
+    expect(tier(4, 'MUS')).toBe(4)
+    expect(tier(4, 'GMB')).toBe(3)
+    expect(tier(4, 'SGP')).toBe(3)
+    expect(tier(4, 'LCA')).toBe(3)
+    expect(tier(4, 'LSO')).toBe(3)
+    expect(tier(4, 'BDI')).toBe(3)
+    expect(tier(4, 'CPV')).toBe(3)
+    expect(tier(4, 'WSM')).toBe(3)
+    expect(day.legs[1].aside).toBeUndefined()
+    expect(day.legs[2].aside).toBeUndefined()
+    expect(day.legs[4].aside).toBeUndefined()
+    expect(day.legs[5].aside).toBeUndefined()
+    expect(day.legs[6].aside).toBeUndefined()
+    expect(has(5, 'CHN')).toBe(true)
+    expect(has(5, 'MLT')).toBe(true)
+    expect(has(5, 'IRL')).toBe(false)
+    expect(tier(5, 'MLT')).toBe(4)
+    expect(tier(5, 'ISL')).toBe(2)
+    expect(tier(5, 'MAR')).toBe(3)
+    expect(has(6, 'DEU')).toBe(true)
+    expect(has(6, 'SVK')).toBe(false)
+    expect(has(6, 'UKR')).toBe(false)
+    expect(tier(6, 'LIE')).toBe(4)
+    expect(tier(6, 'MLT')).toBe(3)
+    expect(tier(6, 'MNE')).toBe(3)
+    expect(tier(6, 'MKD')).toBe(3)
+    expect(tier(6, 'VAT')).toBe(2)
   })
 
   it('keeps the first expedition open on the first unlock day and locks the rest', () => {

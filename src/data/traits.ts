@@ -604,3 +604,71 @@ export const DRINKING_AGE_UNDER_18 = setOf('drinking-age', [
   'AUT', 'BEL', 'CAF', 'CHE', 'CUB', 'DEU', 'DMA', 'DNK', 'GMB', 'GRD', 'LCA', 'LIE', 'LUX', 'MLT',
   'SMR', 'STP', 'VCT',
 ])
+
+/**
+ * A coastline on the Indian Ocean, including the Red Sea, the Persian Gulf,
+ * the Arabian Sea, and the Bay of Bengal. Singapore’s strait counts.
+ * Réunion and Mayotte count for France. The British Indian Ocean Territory counts
+ * for the United Kingdom. Kenya is included.
+ */
+export const INDIAN_OCEAN = setOf('indian-ocean', [
+  'ARE', 'AUS', 'BGD', 'BHR', 'COM', 'DJI', 'EGY', 'ERI', 'FRA', 'GBR', 'IDN', 'IND', 'IRN', 'IRQ',
+  'ISR', 'JOR', 'KEN', 'KWT', 'LKA', 'MDG', 'MDV', 'MMR', 'MOZ', 'MYS', 'OMN', 'PAK', 'QAT', 'SAU',
+  'SDN', 'SGP', 'SOM', 'SYC', 'THA', 'TLS', 'TZA', 'YEM', 'ZAF',
+])
+
+/**
+ * A completed building taller than 300 meters, from the December 2026 country table
+ * of buildings 300 meters and taller. Chile is left out because Gran Torre Costanera
+ * is exactly 300 meters. Hong Kong counts for China. Taiwan is included.
+ */
+export const BUILDING_OVER_300 = setOf('building-over-300', [
+  'ARE', 'AUS', 'CAN', 'CHN', 'EGY', 'GBR', 'IDN', 'IND', 'ISR', 'JPN', 'KAZ', 'KOR', 'KWT', 'MEX',
+  'MYS', 'PHL', 'POL', 'PRK', 'QAT', 'RUS', 'SAU', 'THA', 'TUR', 'TWN', 'USA', 'VNM',
+])
+
+/**
+ * A wild elephant population, from World Population Review’s 2026 wild-only counts.
+ * A remnant population counts, including Senegal. Zoo elephants do not.
+ * Togo is included because the 2024 count still lists wild elephants.
+ */
+export const WILD_ELEPHANT = setOf('wild-elephant', [
+  'AGO', 'BEN', 'BFA', 'BGD', 'BTN', 'BWA', 'CAF', 'CHN', 'CIV', 'CMR', 'COD', 'COG', 'ERI', 'ETH',
+  'GAB', 'GHA', 'GIN', 'GNB', 'GNQ', 'IDN', 'IND', 'KEN', 'KHM', 'LAO', 'LBR', 'LKA', 'MLI', 'MMR',
+  'MOZ', 'MWI', 'MYS', 'NAM', 'NER', 'NGA', 'NPL', 'RWA', 'SDN', 'SEN', 'SLE', 'SSD', 'SWZ', 'TCD',
+  'TGO', 'THA', 'TZA', 'UGA', 'VNM', 'ZAF', 'ZMB', 'ZWE',
+])
+
+/**
+ * The English display name has three syllables. The word The is ignored.
+ * Australia, Israel, and Somalia count as three. Ireland and Laos do not.
+ * Cambodia, North Korea, and South Korea count as four.
+ */
+export const THREE_SYLLABLES = setOf('three-syllables', [
+  'AGO', 'AND', 'AUS', 'AUT', 'BDI', 'BGD', 'BHS', 'BLR', 'BRB', 'CAN', 'CHE', 'CMR', 'COM', 'CPV',
+  'CZE', 'DEU', 'DJI', 'ECU', 'GMB', 'GRD', 'GUY', 'HND', 'HRV', 'HUN', 'IND', 'ISR', 'ITA', 'JAM',
+  'KGZ', 'LBN', 'LBY', 'LCA', 'LIE', 'LKA', 'LSO', 'LUX', 'LVA', 'MAR', 'MCO', 'MDA', 'MEX', 'MUS',
+  'MWI', 'MYS', 'NLD', 'NZL', 'PAK', 'PAN', 'PHL', 'PRT', 'PRY', 'PSE', 'SEN', 'SGP', 'SOM', 'SRB',
+  'SSD', 'SUR', 'SYR', 'TUN', 'TUR', 'TUV', 'UGA', 'UNK', 'URY', 'WSM', 'ZMB', 'ZWE',
+])
+
+/**
+ * A country used as a filming location for a Christopher Nolan feature, through The Odyssey.
+ * Hong Kong counts for China. Scotland counts for the United Kingdom.
+ * Studio work in a country counts. A story setting that was not filmed there does not.
+ */
+export const NOLAN_FILMED = setOf('nolan-filmed', [
+  'CAN', 'CHE', 'CHN', 'DNK', 'EST', 'FRA', 'GBR', 'GRC', 'IND', 'ISL', 'ITA', 'JPN', 'MAR', 'MLT',
+  'NLD', 'NOR', 'USA',
+])
+
+/**
+ * A lasting Roman hold on part of the modern country. A client kingdom or a raid does not count.
+ * Germany, the Netherlands, Romania, and the United Kingdom count for the part Rome held.
+ * Slovakia is left out because the hold was a border fort. Armenia and Iraq count.
+ */
+export const ROMAN_EMPIRE = setOf('roman-empire', [
+  'ALB', 'AND', 'ARM', 'AUT', 'BEL', 'BGR', 'BIH', 'CHE', 'CYP', 'DEU', 'DZA', 'EGY', 'ESP', 'FRA',
+  'GBR', 'GRC', 'HRV', 'HUN', 'IRQ', 'ISR', 'ITA', 'JOR', 'LBN', 'LIE', 'LUX', 'MAR', 'MCO', 'MKD',
+  'MLT', 'MNE', 'NLD', 'PRT', 'PSE', 'ROU', 'SMR', 'SRB', 'SVN', 'SYR', 'TUN', 'TUR', 'UNK', 'VAT',
+])

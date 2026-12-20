@@ -61,6 +61,12 @@ import {
   EUROVISION_HOST,
   NATIVE_MONKEY,
   DRINKING_AGE_UNDER_18,
+  INDIAN_OCEAN,
+  BUILDING_OVER_300,
+  WILD_ELEPHANT,
+  THREE_SYLLABLES,
+  NOLAN_FILMED,
+  ROMAN_EMPIRE,
 } from '../data/traits.ts'
 import { rarityByIndex } from './scoring.ts'
 import { TERRARUM_FACTS } from './terrarumFacts.ts'
@@ -1878,6 +1884,146 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
       },
     ],
   },
+  {
+    title: 'Journey',
+    legs: [
+      {
+        id: 'indian-ocean',
+        prompt: 'Name a country with a coastline on the Indian Ocean.',
+        clue: 'The Red Sea and the Persian Gulf count.',
+        scope: 'The Indian Ocean, including the Red Sea, the Persian Gulf, the Arabian Sea, and the Bay of Bengal. A coast on an overseas territory counts for the country that governs it.',
+        aside: 'The Red Sea, the Persian Gulf, and an overseas territory count.',
+        kind: 'country',
+        pick: (country) => INDIAN_OCEAN.has(country.id),
+        tierOverrides: {
+          IND: 0, IDN: 0, AUS: 0, ZAF: 0, EGY: 0, THA: 0,
+          PAK: 1, BGD: 1, KEN: 1, TZA: 1, MYS: 1, LKA: 1, SAU: 1, ARE: 1, SGP: 1,
+          IRN: 2, IRQ: 2, YEM: 2, OMN: 2, MMR: 2, MOZ: 2, MDG: 2, SOM: 2, SDN: 2, JOR: 2, ISR: 2, KWT: 2, QAT: 2, FRA: 2, GBR: 2,
+          MDV: 3, BHR: 3, COM: 3, TLS: 3, DJI: 3, ERI: 3,
+          SYC: 4,
+        },
+        terrarumNotes: {
+          SYC: 'Seychelles is an island country in the Indian Ocean, northeast of Madagascar.',
+        },
+        fact: (country) => `${country.name} has a coastline on the Indian Ocean.`,
+      },
+      {
+        id: 'building-300',
+        prompt: 'Name a country that has a building taller than 300m (984 ft).',
+        clue: '',
+        scope: '',
+        kind: 'country',
+        pick: (country) => BUILDING_OVER_300.has(country.id),
+        tierOverrides: {
+          CHN: 0, USA: 0, ARE: 0, JPN: 0, MYS: 0,
+          KOR: 1, IND: 1, AUS: 1, CAN: 1, THA: 1, SAU: 1, RUS: 1, GBR: 1,
+          IDN: 2, PHL: 2, VNM: 2, MEX: 2, TUR: 2, QAT: 2, TWN: 2, EGY: 2, POL: 2,
+          ISR: 3, KWT: 3, KAZ: 3,
+          PRK: 4,
+        },
+        terrarumNotes: {
+          PRK: 'The Ryugyong Hotel in Pyongyang rises well above 300 meters.',
+        },
+        fact: (country) => `${country.name} has a completed building taller than 300 meters.`,
+      },
+      {
+        id: 'wild-elephant',
+        prompt: 'Name a country that has a wild elephant population.',
+        clue: '',
+        scope: '',
+        kind: 'country',
+        pick: (country) => WILD_ELEPHANT.has(country.id),
+        tierOverrides: {
+          IND: 0, KEN: 0, ZAF: 0, THA: 0, TZA: 0, IDN: 0,
+          LKA: 1, BWA: 1, ZWE: 1, MYS: 1, NPL: 1, UGA: 1, CHN: 1, ZMB: 1, NAM: 1, MOZ: 1,
+          AGO: 2, CMR: 2, COG: 2, BFA: 2, BEN: 2, COD: 2, ETH: 2, GHA: 2, GAB: 2, NGA: 2, BGD: 2, VNM: 2, MMR: 2, KHM: 2, LAO: 2, MWI: 2, CIV: 2, MLI: 2, TCD: 2, SSD: 2, GIN: 2, RWA: 2, LBR: 2, NER: 2,
+          BTN: 3, ERI: 3, GNB: 3, SWZ: 3, SLE: 3, SDN: 3, TGO: 3, GNQ: 3, CAF: 3,
+          SEN: 4,
+        },
+        terrarumNotes: {
+          SEN: 'Senegal’s last known wild elephant is a single bull in Niokolo-Koba National Park.',
+        },
+        fact: (country) => `${country.name} has a wild elephant population.`,
+      },
+      {
+        id: 'borders-germany',
+        prompt: 'Name a country that has a land border with Germany.',
+        clue: '',
+        scope: '',
+        kind: 'country',
+        minAnswers: 9,
+        pick: (country) => country.borders.some((border) => border.id === 'DEU'),
+        tierOverrides: {
+          FRA: 0, NLD: 0, POL: 0,
+          AUT: 1, CHE: 1, BEL: 1,
+          DNK: 2,
+          CZE: 3,
+          LUX: 4,
+        },
+        terrarumNotes: {
+          LUX: 'Luxembourg shares a land border with Germany along the Moselle, the Sauer, and the Our.',
+        },
+        fact: (country) => `${country.name} has a land border with Germany.`,
+      },
+      {
+        id: 'three-syllables',
+        prompt: 'Name a country that has 3 syllables in their english name.',
+        clue: '',
+        scope: '',
+        kind: 'country',
+        pick: (country) => THREE_SYLLABLES.has(country.id),
+        tierOverrides: {
+          IND: 0, MEX: 0, DEU: 0, ITA: 0, CAN: 0, AUS: 0, PAK: 0,
+          BGD: 1, PHL: 1, TUR: 1, UGA: 1, MAR: 1, MYS: 1, AGO: 1, CMR: 1, NLD: 1, ZMB: 1, LKA: 1,
+          SYR: 2, MWI: 2, SOM: 2, SEN: 2, ECU: 2, ZWE: 2, TUN: 2, SSD: 2, HND: 2, CZE: 2, PRT: 2, ISR: 2, HUN: 2, AUT: 2, CHE: 2, BLR: 2, LBY: 2, KGZ: 2, PRY: 2, SRB: 2, LBN: 2, PSE: 2, NZL: 2, PAN: 2, HRV: 2, URY: 2, JAM: 2, MDA: 2, LVA: 2, GUY: 2, SUR: 2, BHS: 2, BRB: 2, GRD: 2, DJI: 2, COM: 2, LUX: 2,
+          AND: 3, LIE: 3, MCO: 3, UNK: 3, GMB: 3, SGP: 3, LCA: 3, LSO: 3, BDI: 3, CPV: 3, WSM: 3, TUV: 3,
+          MUS: 4,
+        },
+        terrarumNotes: {
+          MUS: 'Mauritius has three syllables in its English name: muh-RISH-us.',
+        },
+        fact: (country) => `${country.name} has three syllables in its English name.`,
+      },
+      {
+        id: 'nolan-filmed',
+        prompt: 'Name a country that was used to film a Christopher Nolan movie.',
+        clue: '',
+        scope: '',
+        kind: 'country',
+        pick: (country) => NOLAN_FILMED.has(country.id),
+        tierOverrides: {
+          USA: 0, GBR: 0, FRA: 0,
+          ITA: 1, JPN: 1, CAN: 1, IND: 1, CHN: 1,
+          ISL: 2, NLD: 2, CHE: 2, GRC: 2, NOR: 2,
+          MAR: 3, DNK: 3, EST: 3,
+          MLT: 4,
+        },
+        terrarumNotes: {
+          MLT: 'Malta’s water tanks at Kalkara were used for underwater scenes in Christopher Nolan’s The Odyssey.',
+        },
+        fact: (country) => `A Christopher Nolan movie was filmed in ${country.name}.`,
+      },
+      {
+        id: 'roman-empire',
+        prompt: 'Name a country that was once part of the Roman Empire.',
+        clue: '',
+        scope: '',
+        kind: 'country',
+        pick: (country) => ROMAN_EMPIRE.has(country.id),
+        tierOverrides: {
+          ITA: 0, FRA: 0, ESP: 0, GBR: 0, GRC: 0, EGY: 0, TUR: 0,
+          DEU: 1, PRT: 1, MAR: 1, TUN: 1, ISR: 1, AUT: 1, DZA: 1, ROU: 1,
+          IRQ: 2, SYR: 2, NLD: 2, BEL: 2, JOR: 2, HUN: 2, CHE: 2, SRB: 2, BGR: 2, LBN: 2, PSE: 2, HRV: 2, BIH: 2, ARM: 2, ALB: 2, SVN: 2, CYP: 2, LUX: 2, VAT: 2,
+          AND: 3, MCO: 3, SMR: 3, UNK: 3, MLT: 3, MNE: 3, MKD: 3,
+          LIE: 4,
+        },
+        terrarumNotes: {
+          LIE: 'Liechtenstein lay inside the Roman province of Raetia.',
+        },
+        fact: (country) => `${country.name} was once part of the Roman Empire.`,
+      },
+    ],
+  },
 ]
 
 function withTier(answer: TableAnswer, tier: 0 | 1 | 2 | 3 | 4, aboutCapital: boolean): TableAnswer {
@@ -1943,6 +2089,7 @@ const MIXED_DAYS: readonly (readonly string[])[] = [
   ['wild-penguins', 'glaciers', 'taco-bell', 'flag-exactly-two', 'bond-filmed', 'nobel-peace', 'air-quality-50'],
   ['pink-lake', 'ottoman', 'un-founding', 'communist', 'coral-reef', 'miss-universe', 'star-wars'],
   ['heritage-danger', 'no-river', 'no-letter-u', 'flag-sun-moon', 'eurovision-host', 'native-monkey', 'drinking-age'],
+  ['indian-ocean', 'building-300', 'wild-elephant', 'borders-germany', 'three-syllables', 'nolan-filmed', 'roman-empire'],
 ]
 
 const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
@@ -1970,6 +2117,7 @@ const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
     'capital-island': ['GMB'],
     'peak-5000': ['TJK'],
   },
+  {},
   {},
   {},
   {},
