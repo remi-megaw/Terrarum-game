@@ -67,6 +67,13 @@ import {
   THREE_SYLLABLES,
   NOLAN_FILMED,
   ROMAN_EMPIRE,
+  COAST_OVER_5000,
+  NO_STANDING_MILITARY,
+  PORTUGUESE_COLONY,
+  FLAG_PLANT,
+  MORE_VOWELS,
+  WILD_COBRA,
+  MICHELIN_RESTAURANT,
 } from '../data/traits.ts'
 import { rarityByIndex } from './scoring.ts'
 import { TERRARUM_FACTS } from './terrarumFacts.ts'
@@ -2024,6 +2031,149 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
       },
     ],
   },
+  {
+    title: 'Journey',
+    legs: [
+      {
+        id: 'coast-5000',
+        prompt: 'Name a country that has a coastline longer than 5,000 kilometers (16,404,200 ft).',
+        clue: 'CIA World Factbook coastline length.',
+        scope: 'A coastline longer than 5,000 kilometers in the CIA World Factbook. Argentina, at 4,989 km, does not count.',
+        aside: 'Longer than 5,000 kilometers.',
+        kind: 'country',
+        pick: (country) => COAST_OVER_5000.has(country.id),
+        tierOverrides: {
+          CAN: 0, IDN: 0, USA: 0, AUS: 0, JPN: 0, CHN: 0,
+          RUS: 1, PHL: 1, NOR: 1, NZL: 1, GBR: 1, MEX: 1, BRA: 1, IND: 1,
+          GRC: 2, ITA: 2, DNK: 2, TUR: 2, CHL: 2,
+          FSM: 3, PNG: 3, HRV: 3,
+          SLB: 4,
+        },
+        terrarumNotes: {
+          SLB: 'The Solomon Islands’ many islands give the country more than 5,000 kilometers of coastline.',
+        },
+        fact: (country) => `${country.name} has a coastline longer than 5,000 kilometers.`,
+      },
+      {
+        id: 'no-military',
+        prompt: 'Name a country that does not have a standing military.',
+        clue: 'No standing army.',
+        scope: 'No standing military. A police force, coast guard, or small paramilitary unit does not count.',
+        aside: 'A police force or coast guard does not count.',
+        kind: 'country',
+        pick: (country) => NO_STANDING_MILITARY.has(country.id),
+        tierOverrides: {
+          CRI: 0, PAN: 0, ISL: 0,
+          MUS: 1, MCO: 1, AND: 1,
+          DMA: 2, GRD: 2, LCA: 2, VCT: 2, WSM: 2, VAT: 2, PLW: 2, TUV: 2,
+          KIR: 3, MHL: 3, FSM: 3, SLB: 3, LIE: 3, NRU: 3,
+          VUT: 4,
+        },
+        terrarumNotes: {
+          VUT: 'Vanuatu has no standing army. Its police include a paramilitary Mobile Force.',
+        },
+        fact: (country) => `${country.name} has no standing military.`,
+      },
+      {
+        id: 'portuguese-colony',
+        prompt: 'Name a country that was formerly a Portuguese colony.',
+        clue: '',
+        scope: '',
+        kind: 'country',
+        pick: (country) => PORTUGUESE_COLONY.has(country.id),
+        tierOverrides: {
+          BRA: 0, AGO: 0, MOZ: 0, IND: 0,
+          CHN: 1, LKA: 1, MYS: 1, IDN: 1, MAR: 1,
+          CPV: 2, GNB: 2, TLS: 2, OMN: 2, GHA: 2, URY: 2, ESP: 2, KEN: 2, TZA: 2,
+          BHR: 3, IRN: 3, BEN: 3, MRT: 3, STP: 3,
+          GNQ: 4,
+        },
+        terrarumNotes: {
+          GNQ: 'Equatorial Guinea’s islands were a Portuguese colony until they were ceded to Spain in 1778.',
+        },
+        fact: (country) => `${country.name} was formerly a Portuguese colony.`,
+      },
+      {
+        id: 'flag-plant',
+        prompt: 'Name a country whose flag features a plant.',
+        clue: '',
+        scope: '',
+        kind: 'country',
+        pick: (country) => FLAG_PLANT.has(country.id),
+        tierOverrides: {
+          CAN: 0, LBN: 0, MEX: 0,
+          CYP: 1, LKA: 1, ESP: 1, PER: 1, ECU: 1,
+          GRD: 2, BLZ: 2, HTI: 2, FJI: 2, MDA: 2, BOL: 2, VEN: 2, CRI: 2, DOM: 2, GTM: 2, SLV: 2, PRY: 2, SMR: 2,
+          ERI: 3, GNQ: 3, VUT: 3,
+          TKM: 4,
+        },
+        terrarumNotes: {
+          TKM: 'Turkmenistan’s flag shows two olive branches under its carpet motifs.',
+        },
+        fact: (country) => `${country.name} has a plant on its flag.`,
+      },
+      {
+        id: 'more-vowels',
+        prompt: 'Name a country whose English name contains more vowels than consonants.',
+        clue: 'A, E, I, O, and U are vowels.',
+        scope: 'The English display name. A, E, I, O, and U are vowels. Y is a consonant. Spaces and hyphens are ignored.',
+        aside: 'Y does not count as a vowel.',
+        kind: 'country',
+        pick: (country) => MORE_VOWELS.has(country.id),
+        tierOverrides: {
+          IND: 0, IDN: 0, AUS: 0, NGA: 0, UKR: 0,
+          ETH: 1, AUT: 1, ROU: 1, ECU: 1, GTM: 1, VEN: 1, DZA: 1, SAU: 1,
+          ALB: 2, ARM: 2, BOL: 2, HRV: 2, ERI: 2, EST: 2, GEO: 2, GIN: 2, GNB: 2, HTI: 2, JAM: 2, LBR: 2, LTU: 2, MRT: 2, NAM: 2, NIC: 2, SOM: 2, TUN: 2, URY: 2,
+          NRU: 3, MUS: 3, VUT: 3, WSM: 3, GNQ: 3, PLW: 3, SLE: 3,
+          PNG: 4,
+        },
+        terrarumNotes: {
+          PNG: 'Papua New Guinea shares the island of New Guinea with Indonesia.',
+        },
+        fact: (country) => `${country.name} has more vowels than consonants in its English name.`,
+      },
+      {
+        id: 'wild-cobra',
+        prompt: 'Name a country that has wild cobras.',
+        clue: 'Wild true cobras.',
+        scope: 'A wild cobra of the genus Naja. Taiwan counts.',
+        aside: 'Wild cobras only.',
+        kind: 'country',
+        pick: (country) => WILD_COBRA.has(country.id),
+        tierOverrides: {
+          IND: 0, CHN: 0, IDN: 0, EGY: 0, ZAF: 0, THA: 0, PAK: 0,
+          KEN: 1, NGA: 1, PHL: 1, VNM: 1, MYS: 1, BGD: 1, SAU: 1, MAR: 1, TZA: 1,
+          AGO: 2, ETH: 2, COD: 2, GHA: 2, CMR: 2, UGA: 2, MOZ: 2, LKA: 2, MMR: 2, NPL: 2, KHM: 2, LAO: 2, IRN: 2, YEM: 2, OMN: 2, SDN: 2, SSD: 2, ZMB: 2, ZWE: 2, BWA: 2, NAM: 2, SEN: 2, MLI: 2, NER: 2, TCD: 2, CIV: 2, GIN: 2, BEN: 2, TGO: 2, BFA: 2, COG: 2, GAB: 2, RWA: 2, BDI: 2, MWI: 2, SOM: 2, TUN: 2, DZA: 2, LBY: 2, AFG: 2, UZB: 2, TKM: 2, TJK: 2, SGP: 2, TWN: 2,
+          BTN: 3, DJI: 3, ERI: 3, SWZ: 3, GNB: 3, SLE: 3, LBR: 3, STP: 3, GMB: 3, MRT: 3, GNQ: 3,
+          BRN: 4,
+        },
+        terrarumNotes: {
+          BRN: 'Brunei has wild cobras, including the equatorial spitting cobra.',
+        },
+        fact: (country) => `${country.name} has wild cobras.`,
+      },
+      {
+        id: 'michelin-restaurant',
+        prompt: 'Name a country that has a Michelin restaurant.',
+        clue: 'A restaurant in the Michelin Guide.',
+        scope: 'A restaurant listed in the Michelin Guide. A star is not required. Hong Kong and Macau count for China.',
+        aside: 'A star is not required. Hong Kong counts for China.',
+        kind: 'country',
+        pick: (country) => MICHELIN_RESTAURANT.has(country.id),
+        tierOverrides: {
+          FRA: 0, ITA: 0, JPN: 0, USA: 0, ESP: 0, GBR: 0,
+          DEU: 1, CHN: 1, CHE: 1, THA: 1, SGP: 1, KOR: 1, MEX: 1, BRA: 1, CAN: 1,
+          BEL: 2, NLD: 2, AUT: 2, TWN: 2, PRT: 2, DNK: 2, ARE: 2, SWE: 2, IRL: 2, NOR: 2, GRC: 2, TUR: 2, NZL: 2, ARG: 2, HRV: 2, CZE: 2, POL: 2, VNM: 2, MYS: 2, PHL: 2, HUN: 2, SVN: 2, FIN: 2, MLT: 2, SAU: 2,
+          EST: 3, LVA: 3, LTU: 3, QAT: 3, ISL: 3, SRB: 3, AND: 3, MCO: 3, LUX: 3,
+          LIE: 4,
+        },
+        terrarumNotes: {
+          LIE: 'Torkel in Vaduz is a Michelin Guide restaurant in Liechtenstein.',
+        },
+        fact: (country) => `${country.name} has a Michelin restaurant.`,
+      },
+    ],
+  },
 ]
 
 function withTier(answer: TableAnswer, tier: 0 | 1 | 2 | 3 | 4, aboutCapital: boolean): TableAnswer {
@@ -2090,6 +2240,7 @@ const MIXED_DAYS: readonly (readonly string[])[] = [
   ['pink-lake', 'ottoman', 'un-founding', 'communist', 'coral-reef', 'miss-universe', 'star-wars'],
   ['heritage-danger', 'no-river', 'no-letter-u', 'flag-sun-moon', 'eurovision-host', 'native-monkey', 'drinking-age'],
   ['indian-ocean', 'building-300', 'wild-elephant', 'borders-germany', 'three-syllables', 'nolan-filmed', 'roman-empire'],
+  ['coast-5000', 'no-military', 'portuguese-colony', 'flag-plant', 'more-vowels', 'wild-cobra', 'michelin-restaurant'],
 ]
 
 const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
@@ -2117,6 +2268,7 @@ const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
     'capital-island': ['GMB'],
     'peak-5000': ['TJK'],
   },
+  {},
   {},
   {},
   {},

@@ -179,6 +179,13 @@ describe('expeditions', () => {
           'three-syllables',
           'nolan-filmed',
           'roman-empire',
+          'coast-5000',
+          'no-military',
+          'portuguese-colony',
+          'flag-plant',
+          'more-vowels',
+          'wild-cobra',
+          'michelin-restaurant',
         ])
         if (!placedByHand.has(leg.id)) {
           expect(odyssey).toBe(Math.max(0, Math.min(count - terrarumCount - 1, odysseyWanted)))
@@ -674,6 +681,61 @@ describe('expeditions', () => {
     expect(tier(6, 'MNE')).toBe(3)
     expect(tier(6, 'MKD')).toBe(3)
     expect(tier(6, 'VAT')).toBe(2)
+  })
+
+  it('builds the December 21 journey', () => {
+    const day = dailyChapter(new Date('2026-12-21T17:00:00-05:00'))
+    expect(day.legs.map((leg) => leg.prompt)).toEqual([
+      'Name a country that has a coastline longer than 5,000 kilometers (16,404,200 ft).',
+      'Name a country that does not have a standing military.',
+      'Name a country that was formerly a Portuguese colony.',
+      'Name a country whose flag features a plant.',
+      'Name a country whose English name contains more vowels than consonants.',
+      'Name a country that has wild cobras.',
+      'Name a country that has a Michelin restaurant.',
+    ])
+    const tier = (leg: number, id: string) => day.legs[leg].answers.find((answer) => answer.countryId === id)?.tier
+    const has = (leg: number, id: string) => tier(leg, id) != null
+    expect(has(0, 'CAN')).toBe(true)
+    expect(has(0, 'ARG')).toBe(false)
+    expect(tier(0, 'SLB')).toBe(4)
+    expect(tier(0, 'HRV')).toBe(3)
+    expect(has(1, 'CRI')).toBe(true)
+    expect(has(1, 'ISL')).toBe(true)
+    expect(has(1, 'HTI')).toBe(false)
+    expect(tier(1, 'VUT')).toBe(4)
+    expect(tier(1, 'PLW')).toBe(2)
+    expect(tier(1, 'TUV')).toBe(2)
+    expect(tier(1, 'LIE')).toBe(3)
+    expect(tier(1, 'NRU')).toBe(3)
+    expect(has(2, 'BRA')).toBe(true)
+    expect(has(2, 'CHN')).toBe(true)
+    expect(has(2, 'IND')).toBe(true)
+    expect(has(2, 'PRT')).toBe(false)
+    expect(tier(2, 'GNQ')).toBe(4)
+    expect(has(3, 'CAN')).toBe(true)
+    expect(has(3, 'SAU')).toBe(false)
+    expect(tier(3, 'TKM')).toBe(4)
+    expect(tier(3, 'VUT')).toBe(3)
+    expect(day.legs[2].aside).toBeUndefined()
+    expect(day.legs[3].aside).toBeUndefined()
+    expect(has(4, 'IND')).toBe(true)
+    expect(has(4, 'USA')).toBe(false)
+    expect(has(4, 'EGY')).toBe(false)
+    expect(tier(4, 'PNG')).toBe(4)
+    expect(tier(4, 'GNQ')).toBe(3)
+    expect(tier(4, 'PLW')).toBe(3)
+    expect(tier(4, 'SLE')).toBe(3)
+    expect(has(5, 'IND')).toBe(true)
+    expect(has(5, 'TWN')).toBe(true)
+    expect(has(5, 'USA')).toBe(false)
+    expect(has(5, 'IRQ')).toBe(false)
+    expect(tier(5, 'BRN')).toBe(4)
+    expect(has(6, 'FRA')).toBe(true)
+    expect(has(6, 'CHN')).toBe(true)
+    expect(has(6, 'SAU')).toBe(true)
+    expect(has(6, 'IND')).toBe(false)
+    expect(tier(6, 'LIE')).toBe(4)
   })
 
   it('keeps the first expedition open on the first unlock day and locks the rest', () => {

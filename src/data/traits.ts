@@ -672,3 +672,74 @@ export const ROMAN_EMPIRE = setOf('roman-empire', [
   'GBR', 'GRC', 'HRV', 'HUN', 'IRQ', 'ISR', 'ITA', 'JOR', 'LBN', 'LIE', 'LUX', 'MAR', 'MCO', 'MKD',
   'MLT', 'MNE', 'NLD', 'PRT', 'PSE', 'ROU', 'SMR', 'SRB', 'SVN', 'SYR', 'TUN', 'TUR', 'UNK', 'VAT',
 ])
+
+/**
+ * CIA World Factbook coastline longer than 5,000 kilometers.
+ * Argentina, at 4,989 km, does not count. Overseas territories are not added
+ * on top of the Factbook figure for the governing country.
+ */
+export const COAST_OVER_5000 = setOf('coast-over-5000', [
+  'AUS', 'BRA', 'CAN', 'CHL', 'CHN', 'DNK', 'FSM', 'GBR', 'GRC', 'HRV', 'IDN', 'IND', 'ITA', 'JPN',
+  'MEX', 'NOR', 'NZL', 'PHL', 'PNG', 'RUS', 'SLB', 'TUR', 'USA',
+])
+
+/**
+ * No standing military. A police force, coast guard, or small paramilitary unit does not count.
+ * Costa Rica, Iceland, Mauritius, Monaco, and Panama count.
+ */
+export const NO_STANDING_MILITARY = setOf('no-standing-military', [
+  'AND', 'CRI', 'DMA', 'FSM', 'GRD', 'ISL', 'KIR', 'LCA', 'LIE', 'MCO', 'MHL', 'MUS', 'NRU', 'PAN',
+  'PLW', 'SLB', 'TUV', 'VAT', 'VCT', 'VUT', 'WSM',
+])
+
+/**
+ * Portugal held a colony or a lasting possession on part of the modern country.
+ * Macau counts for China. Goa counts for India. A short raid does not count.
+ */
+export const PORTUGUESE_COLONY = setOf('portuguese-colony', [
+  'AGO', 'BEN', 'BHR', 'BRA', 'CHN', 'CPV', 'ESP', 'GHA', 'GNB', 'GNQ', 'IDN', 'IND', 'IRN', 'KEN',
+  'LKA', 'MAR', 'MOZ', 'MRT', 'MYS', 'OMN', 'STP', 'TLS', 'TZA', 'URY',
+])
+
+/**
+ * A plant on the national flag, including one in the coat of arms.
+ * A laurel, olive, or palm wreath counts. Saudi Arabia’s palm is on the emblem, not the flag.
+ */
+export const FLAG_PLANT = setOf('flag-plant', [
+  'BLZ', 'BOL', 'CAN', 'CRI', 'CYP', 'DOM', 'ECU', 'ERI', 'ESP', 'FJI', 'GNQ', 'GRD', 'GTM', 'HTI',
+  'LBN', 'LKA', 'MDA', 'MEX', 'PER', 'PRY', 'SLV', 'SMR', 'TKM', 'VEN', 'VUT',
+])
+
+/**
+ * The English display name has more vowels than consonants.
+ * A, E, I, O, and U are vowels. Y is a consonant. Spaces and hyphens are ignored.
+ */
+export const MORE_VOWELS = setOf('more-vowels', [
+  'ALB', 'ARM', 'AUS', 'AUT', 'BOL', 'DZA', 'ECU', 'ERI', 'EST', 'ETH', 'GEO', 'GIN', 'GNB', 'GNQ',
+  'GTM', 'HRV', 'HTI', 'IDN', 'IND', 'JAM', 'LBR', 'LTU', 'MRT', 'MUS', 'NAM', 'NGA', 'NIC', 'NRU',
+  'PLW', 'PNG', 'ROU', 'SAU', 'SLE', 'SOM', 'TUN', 'UKR', 'URY', 'VEN', 'VUT', 'WSM',
+])
+
+/**
+ * A wild true cobra, genus Naja, from the RepFocus distribution updated November 2026.
+ * The king cobra does not add a country that lacks a true cobra. Taiwan counts.
+ */
+export const WILD_COBRA = setOf('wild-cobra', [
+  'AFG', 'AGO', 'BDI', 'BEN', 'BFA', 'BGD', 'BRN', 'BTN', 'BWA', 'CAF', 'CHN', 'CIV',
+  'CMR', 'COD', 'COG', 'DJI', 'DZA', 'EGY', 'ERI', 'ETH', 'GAB', 'GHA', 'GIN', 'GMB', 'GNB', 'GNQ',
+  'IDN', 'IND', 'IRN', 'KEN', 'KHM', 'LAO', 'LBR', 'LBY', 'LKA', 'MAR', 'MLI', 'MMR', 'MOZ', 'MRT',
+  'MWI', 'MYS', 'NAM', 'NER', 'NGA', 'NPL', 'OMN', 'PAK', 'PHL', 'RWA', 'SAU', 'SDN', 'SEN', 'SGP',
+  'SLE', 'SOM', 'SSD', 'STP', 'SWZ', 'TCD', 'TGO', 'THA', 'TJK', 'TKM', 'TUN', 'TWN', 'TZA', 'UGA',
+  'UZB', 'VNM', 'YEM', 'ZAF', 'ZMB', 'ZWE',
+])
+
+/**
+ * A restaurant listed in the Michelin Guide, including a selected restaurant with no star.
+ * Hong Kong and Macau count for China. Saudi Arabia counts. Liechtenstein counts.
+ */
+export const MICHELIN_RESTAURANT = setOf('michelin-restaurant', [
+  'AND', 'ARE', 'ARG', 'AUT', 'BEL', 'BRA', 'CAN', 'CHE', 'CHN', 'CZE', 'DEU', 'DNK', 'ESP', 'EST',
+  'FIN', 'FRA', 'GBR', 'GRC', 'HRV', 'HUN', 'IRL', 'ISL', 'ITA', 'JPN', 'KOR', 'LIE', 'LTU', 'LUX',
+  'LVA', 'MCO', 'MEX', 'MLT', 'MYS', 'NLD', 'NOR', 'NZL', 'PHL', 'POL', 'PRT', 'QAT', 'SAU', 'SGP',
+  'SRB', 'SVN', 'SWE', 'THA', 'TUR', 'TWN', 'USA', 'VNM',
+])
