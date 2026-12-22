@@ -186,6 +186,13 @@ describe('expeditions', () => {
           'more-vowels',
           'wild-cobra',
           'michelin-restaurant',
+          'rainforest',
+          'flag-coat-of-arms',
+          'ten-letters',
+          'tropic-capricorn',
+          'nba-player',
+          'high-speed-rail',
+          'capital-m',
         ])
         if (!placedByHand.has(leg.id)) {
           expect(odyssey).toBe(Math.max(0, Math.min(count - terrarumCount - 1, odysseyWanted)))
@@ -736,6 +743,80 @@ describe('expeditions', () => {
     expect(has(6, 'SAU')).toBe(true)
     expect(has(6, 'IND')).toBe(false)
     expect(tier(6, 'LIE')).toBe(4)
+  })
+
+  it('builds the December 22 journey', () => {
+    const day = dailyChapter(new Date('2026-12-22T17:00:00-05:00'))
+    expect(day.legs.map((leg) => leg.prompt)).toEqual([
+      'Name a country that has a rainforest.',
+      'Name a country whose national flag contains a coat of arms.',
+      'Name a country whose name contains exactly 10 letters.',
+      'Name a country that the Tropic of Capricorn passes through.',
+      'Name a country that has produced an NBA player.',
+      'Name a country that has an operational high-speed railway reaching 200 km/h (124 mph).',
+      'Name a country whose capital starts with an M.',
+    ])
+    const tier = (leg: number, id: string) => day.legs[leg].answers.find((answer) => answer.countryId === id)?.tier
+    const has = (leg: number, id: string) => tier(leg, id) != null
+    expect(has(0, 'BRA')).toBe(true)
+    expect(has(0, 'NZL')).toBe(true)
+    expect(has(0, 'FRA')).toBe(true)
+    expect(has(0, 'KEN')).toBe(true)
+    expect(has(0, 'ZWE')).toBe(false)
+    expect(tier(0, 'TGO')).toBe(4)
+    expect(tier(0, 'BRN')).toBe(3)
+    expect(tier(0, 'AZE')).toBe(3)
+    expect(tier(0, 'BIH')).toBe(3)
+    expect(tier(0, 'SGP')).toBe(3)
+    expect(tier(0, 'SLE')).toBe(3)
+    expect(tier(0, 'PRK')).toBe(3)
+    expect(tier(0, 'GAB')).toBe(3)
+    expect(has(1, 'MEX')).toBe(true)
+    expect(has(1, 'ESP')).toBe(true)
+    expect(has(1, 'PER')).toBe(false)
+    expect(has(1, 'CRI')).toBe(false)
+    expect(has(1, 'LIE')).toBe(false)
+    expect(tier(1, 'VAT')).toBe(4)
+    expect(tier(1, 'MNE')).toBe(3)
+    expect(tier(1, 'GNQ')).toBe(3)
+    expect(has(2, 'NZL')).toBe(true)
+    expect(has(2, 'CIV')).toBe(true)
+    expect(has(2, 'BHS')).toBe(false)
+    expect(tier(2, 'AZE')).toBe(2)
+    expect(tier(2, 'MRT')).toBe(3)
+    expect(tier(2, 'SYC')).toBe(3)
+    expect(tier(2, 'TLS')).toBe(4)
+    expect(has(3, 'BRA')).toBe(true)
+    expect(has(3, 'BWA')).toBe(true)
+    expect(has(3, 'BOL')).toBe(false)
+    expect(tier(3, 'NAM')).toBe(4)
+    expect(day.legs[3].aside).toBeUndefined()
+    expect(has(4, 'USA')).toBe(true)
+    expect(has(4, 'FRA')).toBe(true)
+    expect(has(4, 'TWN')).toBe(true)
+    expect(has(4, 'IND')).toBe(false)
+    expect(tier(4, 'ISL')).toBe(4)
+    expect(tier(4, 'CPV')).toBe(4)
+    expect(tier(4, 'COD')).toBe(3)
+    expect(tier(4, 'CYP')).toBe(3)
+    expect(tier(4, 'LVA')).toBe(3)
+    expect(tier(4, 'MLI')).toBe(3)
+    expect(tier(4, 'COG')).toBe(3)
+    expect(tier(4, 'TTO')).toBe(3)
+    expect(tier(4, 'TUN')).toBe(3)
+    expect(has(5, 'JPN')).toBe(true)
+    expect(has(5, 'CZE')).toBe(true)
+    expect(has(5, 'IND')).toBe(false)
+    expect(tier(5, 'CZE')).toBe(4)
+    expect(tier(5, 'UZB')).toBe(3)
+    expect(tier(5, 'FIN')).toBe(3)
+    expect(tier(5, 'DNK')).toBe(3)
+    expect(tier(5, 'TWN')).toBe(3)
+    expect(tier(5, 'NOR')).toBe(3)
+    expect(has(6, 'RUS')).toBe(true)
+    expect(has(6, 'MEX')).toBe(true)
+    expect(has(6, 'USA')).toBe(false)
+    expect(tier(6, 'MHL')).toBe(4)
   })
 
   it('keeps the first expedition open on the first unlock day and locks the rest', () => {

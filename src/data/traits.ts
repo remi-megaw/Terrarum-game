@@ -743,3 +743,62 @@ export const MICHELIN_RESTAURANT = setOf('michelin-restaurant', [
   'LVA', 'MCO', 'MEX', 'MLT', 'MYS', 'NLD', 'NOR', 'NZL', 'PHL', 'POL', 'PRT', 'QAT', 'SAU', 'SGP',
   'SRB', 'SVN', 'SWE', 'THA', 'TUR', 'TWN', 'USA', 'VNM',
 ])
+
+/**
+ * A tropical or temperate rainforest on the country's land.
+ * French Guiana counts for France. Kenya's Kakamega Forest counts.
+ * Sudan and Zimbabwe are left out because no named rainforest is confirmed there.
+ */
+export const RAINFOREST = setOf('rainforest', [
+  'AGO', 'ARG', 'AUS', 'AZE', 'BDI', 'BEN', 'BGD', 'BGR', 'BIH', 'BLZ', 'BOL', 'BRA', 'BRN', 'CAF',
+  'CAN', 'CHL', 'CHN', 'CIV', 'CMR', 'COD', 'COG', 'COL', 'CRI', 'ECU', 'ESP', 'FJI', 'FRA', 'GAB',
+  'GBR', 'GEO', 'GHA', 'GIN', 'GNQ', 'GTM', 'GUY', 'HND', 'IDN', 'IND', 'IRL', 'IRN', 'JPN', 'KEN',
+  'KHM', 'LAO', 'LBR', 'LKA', 'MDG', 'MEX', 'MMR', 'MOZ', 'MYS', 'NGA', 'NIC', 'NOR', 'NZL', 'PAN',
+  'PER', 'PHL', 'PNG', 'PRK', 'PRY', 'RUS', 'RWA', 'SGP', 'SLB', 'SLE', 'SLV', 'STP', 'SUR', 'TGO',
+  'THA', 'TUR', 'TWN', 'TZA', 'UGA', 'USA', 'VEN', 'VNM', 'VUT', 'ZMB',
+])
+
+/**
+ * The standard national flag shows the coat of arms.
+ * A plain civil flag does not count, even when a separate state flag carries the arms.
+ * A crown, shield, or national emblem that is not the coat of arms does not count.
+ */
+export const FLAG_COAT_OF_ARMS = setOf('flag-coat-of-arms', [
+  'AND', 'BLZ', 'BRN', 'DOM', 'ECU', 'EGY', 'ESP', 'FJI', 'GNQ', 'GTM', 'HRV', 'HTI', 'MDA', 'MEX',
+  'MNE', 'NIC', 'PRT', 'PRY', 'SLV', 'SMR', 'SRB', 'SVK', 'SVN', 'VAT',
+])
+
+/** The Tropic of Capricorn crosses the country's land. An ocean crossing does not count. */
+export const TROPIC_CAPRICORN = setOf('tropic-capricorn', [
+  'ARG', 'AUS', 'BRA', 'BWA', 'CHL', 'MDG', 'MOZ', 'NAM', 'PRY', 'ZAF',
+])
+
+/**
+ * At least one player born in the country has played an NBA regular-season or playoff game.
+ * Birthplace counts, including a territory of that country. ABA-only careers do not count.
+ */
+export const NBA_PLAYER = setOf('nba-player', [
+  'AGO', 'ARG', 'ATG', 'AUS', 'AUT', 'BEL', 'BGR', 'BHS', 'BIH', 'BRA', 'CAN', 'CHE', 'CHN', 'CMR',
+  'COD', 'COG', 'COL', 'CPV', 'CUB', 'CYP', 'CZE', 'DEU', 'DMA', 'DNK', 'DOM', 'EGY', 'ESP', 'EST',
+  'FIN', 'FRA', 'GAB', 'GBR', 'GEO', 'GHA', 'GIN', 'GRC', 'GUY', 'HRV', 'HTI', 'HUN', 'IRL', 'IRN',
+  'ISL', 'ISR', 'ITA', 'JAM', 'JPN', 'KOR', 'LBN', 'LCA', 'LTU', 'LUX', 'LVA', 'MAR', 'MEX', 'MLI',
+  'MNE', 'NGA', 'NIC', 'NLD', 'NOR', 'NZL', 'PAN', 'POL', 'PRT', 'ROU', 'RUS', 'SDN', 'SEN', 'SRB',
+  'SSD', 'SVK', 'SVN', 'SWE', 'TTO', 'TUN', 'TUR', 'TWN', 'TZA', 'UKR', 'URY', 'USA', 'UZB', 'VCT',
+  'VEN', 'ZAF',
+])
+
+/** Operational passenger rail that reaches at least 200 km/h. Hong Kong counts for China. */
+export const HIGH_SPEED_RAIL = setOf('high-speed-rail', [
+  'AUT', 'BEL', 'CHE', 'CHN', 'CZE', 'DEU', 'DNK', 'ESP', 'FIN', 'FRA', 'GBR', 'GRC', 'IDN', 'ITA',
+  'JPN', 'KOR', 'MAR', 'NLD', 'NOR', 'POL', 'PRT', 'RUS', 'SAU', 'SRB', 'SWE', 'TUR', 'TWN', 'USA',
+  'UZB',
+])
+
+/**
+ * Arabic is an official language at the national level.
+ * A working language, national language, or special status does not count.
+ */
+export const ARABIC_OFFICIAL = setOf('arabic-official', [
+  'ARE', 'BHR', 'COM', 'DJI', 'DZA', 'EGY', 'IRQ', 'JOR', 'KWT', 'LBN', 'LBY', 'MAR', 'MLI', 'MRT',
+  'OMN', 'PSE', 'QAT', 'SAU', 'SDN', 'SOM', 'SYR', 'TCD', 'TUN', 'YEM',
+])

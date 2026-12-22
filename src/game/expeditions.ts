@@ -74,6 +74,11 @@ import {
   MORE_VOWELS,
   WILD_COBRA,
   MICHELIN_RESTAURANT,
+  RAINFOREST,
+  FLAG_COAT_OF_ARMS,
+  TROPIC_CAPRICORN,
+  NBA_PLAYER,
+  HIGH_SPEED_RAIL,
 } from '../data/traits.ts'
 import { rarityByIndex } from './scoring.ts'
 import { TERRARUM_FACTS } from './terrarumFacts.ts'
@@ -2174,6 +2179,150 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
       },
     ],
   },
+  {
+    title: 'Journey',
+    legs: [
+      {
+        id: 'rainforest',
+        prompt: 'Name a country that has a rainforest.',
+        clue: 'A tropical or temperate rainforest.',
+        scope: 'A tropical or temperate rainforest on the country’s land. French Guiana counts for France.',
+        aside: 'Tropical and temperate rainforests both count. An overseas territory counts.',
+        kind: 'country',
+        pick: (country) => RAINFOREST.has(country.id),
+        tierOverrides: {
+          BRA: 0, IDN: 0, COD: 0, USA: 0, AUS: 0, IND: 0, CHN: 0,
+          MEX: 1, COL: 1, PER: 1, MYS: 1, CAN: 1, NZL: 1, JPN: 1, GBR: 1, FRA: 1, PHL: 1, VNM: 1, THA: 1, ARG: 1, CHL: 1,
+          NGA: 2, BGD: 2, RUS: 2, IRN: 2, TUR: 2, TZA: 2, KEN: 2, MMR: 2, UGA: 2, ESP: 2, AGO: 2, MOZ: 2, GHA: 2, MDG: 2, CIV: 2, CMR: 2, VEN: 2, ZMB: 2, LKA: 2, GTM: 2, ECU: 2, KHM: 2, GIN: 2, BEN: 2, RWA: 2, BDI: 2, BOL: 2, HND: 2, PNG: 2, LAO: 2, PRY: 2, NIC: 2, COG: 2, BGR: 2, SLV: 2, LBR: 2, NOR: 2, CAF: 2, IRL: 2, CRI: 2, PAN: 2, GEO: 2, TWN: 2,
+          GNQ: 3, FJI: 3, SLB: 3, GUY: 3, SUR: 3, BLZ: 3, VUT: 3, STP: 3, AZE: 3, BIH: 3, SGP: 3, SLE: 3, PRK: 3, GAB: 3, BRN: 3,
+          TGO: 4,
+        },
+        terrarumNotes: {
+          TGO: 'Togo’s humid forests in the southwest Togo Mountains are part of the Upper Guinean forest.',
+        },
+        fact: (country) => `${country.name} has a rainforest.`,
+      },
+      {
+        id: 'flag-coat-of-arms',
+        prompt: 'Name a country whose national flag contains a coat of arms.',
+        clue: 'The coat of arms is on the standard national flag.',
+        scope: 'The standard national flag shows the coat of arms. A plain civil flag does not count.',
+        aside: 'The standard national flag must show the coat of arms.',
+        kind: 'country',
+        pick: (country) => FLAG_COAT_OF_ARMS.has(country.id),
+        tierOverrides: {
+          MEX: 0, EGY: 0, ESP: 0,
+          PRT: 1, GTM: 1, ECU: 1, DOM: 1, HTI: 1,
+          PRY: 2, NIC: 2, SRB: 2, SLV: 2, SVK: 2, HRV: 2, MDA: 2, SVN: 2, FJI: 2, BRN: 2, BLZ: 2,
+          AND: 3, SMR: 3, MNE: 3, GNQ: 3,
+          VAT: 4,
+        },
+        terrarumNotes: {
+          VAT: 'Vatican City’s flag shows the crossed keys and tiara of the papal coat of arms.',
+        },
+        fact: (country) => `${country.name} has a coat of arms on its national flag.`,
+      },
+      {
+        id: 'ten-letters',
+        prompt: 'Name a country whose name contains exactly 10 letters.',
+        clue: 'Ten letters in the English name.',
+        scope: 'The common English name. Spaces and punctuation are not counted.',
+        aside: 'Spaces and punctuation do not count.',
+        kind: 'country',
+        pick: (country) => named(country).length === 10,
+        tierOverrides: {
+          BGD: 0, KOR: 0, MOZ: 0,
+          KAZ: 1, UZB: 1, PRK: 1, MDG: 1, NZL: 1,
+          AZE: 2, SLV: 2, CIV: 2, KGZ: 2, MNE: 2, SSD: 2, TJK: 2, LUX: 2,
+          LCA: 3, FSM: 3, MRT: 3, SYC: 3,
+          TLS: 4,
+        },
+        terrarumNotes: {
+          TLS: 'Timor-Leste occupies the eastern half of Timor and the nearby island of Atauro.',
+        },
+        fact: (country) => `${country.name} has exactly ten letters.`,
+      },
+      {
+        id: 'tropic-capricorn',
+        prompt: 'Name a country that the Tropic of Capricorn passes through.',
+        clue: 'The line crosses the country’s land.',
+        scope: 'The Tropic of Capricorn crosses the country’s land. An ocean crossing does not count.',
+        kind: 'country',
+        pick: (country) => TROPIC_CAPRICORN.has(country.id),
+        tierOverrides: {
+          BRA: 0, AUS: 0, ZAF: 0,
+          ARG: 1, CHL: 1, MDG: 1,
+          MOZ: 2, PRY: 2,
+          BWA: 3,
+          NAM: 4,
+        },
+        terrarumNotes: {
+          NAM: 'The Tropic of Capricorn crosses Namibia south of Windhoek, through the Namib Desert.',
+        },
+        fact: (country) => `The Tropic of Capricorn passes through ${country.name}.`,
+      },
+      {
+        id: 'nba-player',
+        prompt: 'Name a country that has produced an NBA player.',
+        clue: 'A player born in the country who played in the NBA.',
+        scope: 'At least one player born in the country has played an NBA regular-season or playoff game. A territory counts for the country that owns it.',
+        aside: 'The player must have been born in the country.',
+        kind: 'country',
+        pick: (country) => NBA_PLAYER.has(country.id),
+        tierOverrides: {
+          USA: 0, FRA: 0, ESP: 0, CAN: 0, AUS: 0, DEU: 0, BRA: 0, CHN: 0,
+          GBR: 1, ITA: 1, ARG: 1, NGA: 1, SRB: 1, LTU: 1, HRV: 1, GRC: 1, TUR: 1, JPN: 1, MEX: 1, SEN: 1, AGO: 1,
+          RUS: 2, EGY: 2, IRN: 2, TZA: 2, ZAF: 2, COL: 2, KOR: 2, SDN: 2, UKR: 2, MAR: 2, UZB: 2, POL: 2, GHA: 2, CMR: 2, VEN: 2, ROU: 2, NLD: 2, GIN: 2, SSD: 2, BEL: 2, HTI: 2, DOM: 2, CUB: 2, CZE: 2, PRT: 2, SWE: 2, ISR: 2, HUN: 2, AUT: 2, CHE: 2, NIC: 2, BGR: 2, DNK: 2, LBN: 2, FIN: 2, NOR: 2, IRL: 2, SVK: 2, NZL: 2, PAN: 2, GEO: 2, URY: 2, BIH: 2, JAM: 2, GAB: 2, SVN: 2, EST: 2, TWN: 2,
+          GUY: 3, LUX: 3, MNE: 3, BHS: 3, LCA: 3, VCT: 3, ATG: 3, DMA: 3, COD: 3, CYP: 3, LVA: 3, MLI: 3, COG: 3, TTO: 3, TUN: 3,
+          ISL: 4, CPV: 4,
+        },
+        terrarumNotes: {
+          ISL: 'Pétur Guðmundsson was born in Reykjavík and became the first Icelander to play in the NBA.',
+          CPV: 'Walter Tavares was born on Maio and played for the Atlanta Hawks.',
+        },
+        fact: (country) => `${country.name} has produced an NBA player.`,
+      },
+      {
+        id: 'high-speed-rail',
+        prompt: 'Name a country that has an operational high-speed railway reaching 200 km/h (124 mph).',
+        clue: 'Passenger trains at 200 km/h (124 mph) or faster.',
+        scope: 'Operational passenger rail that reaches at least 200 km/h (124 mph). Hong Kong counts for China.',
+        aside: 'Passenger trains at 200 km/h (124 mph) or faster.',
+        kind: 'country',
+        pick: (country) => HIGH_SPEED_RAIL.has(country.id),
+        tierOverrides: {
+          CHN: 0, JPN: 0, FRA: 0, DEU: 0, ESP: 0, USA: 0,
+          GBR: 1, ITA: 1, KOR: 1, RUS: 1, TUR: 1, IDN: 1,
+          MAR: 2, SAU: 2, POL: 2, NLD: 2, BEL: 2, PRT: 2, SWE: 2, GRC: 2, AUT: 2, CHE: 2,
+          SRB: 3, UZB: 3, FIN: 3, DNK: 3, TWN: 3, NOR: 3,
+          CZE: 4,
+        },
+        terrarumNotes: {
+          CZE: 'Czech Railways began 200 km/h passenger service between Prague and České Budějovice in 2025.',
+        },
+        fact: (country) => `${country.name} has an operational high-speed railway.`,
+      },
+      {
+        id: 'capital-m',
+        prompt: 'Name a country whose capital starts with an M.',
+        clue: 'The first letter of the capital’s English name.',
+        scope: 'The first letter of the capital’s English name.',
+        kind: 'country',
+        pick: (country) => capitalOf(country).startsWith('m'),
+        tierOverrides: {
+          RUS: 0, MEX: 0, PHL: 0, ESP: 0,
+          MOZ: 1, SOM: 1, BLR: 1,
+          NIC: 2, LBR: 2, OMN: 2, URY: 2, LSO: 2,
+          BHR: 3, COM: 3, MDV: 3, MCO: 3,
+          MHL: 4,
+        },
+        terrarumNotes: {
+          MHL: 'The Marshall Islands are a group of coral atolls in the central Pacific.',
+        },
+        fact: (country) => `${country.capital} is the capital of ${country.name}.`,
+      },
+    ],
+  },
 ]
 
 function withTier(answer: TableAnswer, tier: 0 | 1 | 2 | 3 | 4, aboutCapital: boolean): TableAnswer {
@@ -2241,6 +2390,7 @@ const MIXED_DAYS: readonly (readonly string[])[] = [
   ['heritage-danger', 'no-river', 'no-letter-u', 'flag-sun-moon', 'eurovision-host', 'native-monkey', 'drinking-age'],
   ['indian-ocean', 'building-300', 'wild-elephant', 'borders-germany', 'three-syllables', 'nolan-filmed', 'roman-empire'],
   ['coast-5000', 'no-military', 'portuguese-colony', 'flag-plant', 'more-vowels', 'wild-cobra', 'michelin-restaurant'],
+  ['rainforest', 'flag-coat-of-arms', 'ten-letters', 'tropic-capricorn', 'nba-player', 'high-speed-rail', 'capital-m'],
 ]
 
 const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
@@ -2268,6 +2418,7 @@ const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
     'capital-island': ['GMB'],
     'peak-5000': ['TJK'],
   },
+  {},
   {},
   {},
   {},
