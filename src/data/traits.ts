@@ -802,3 +802,67 @@ export const ARABIC_OFFICIAL = setOf('arabic-official', [
   'ARE', 'BHR', 'COM', 'DJI', 'DZA', 'EGY', 'IRQ', 'JOR', 'KWT', 'LBN', 'LBY', 'MAR', 'MLI', 'MRT',
   'OMN', 'PSE', 'QAT', 'SAU', 'SDN', 'SOM', 'SYR', 'TCD', 'TUN', 'YEM',
 ])
+
+/**
+ * A wild rhinoceros population, from the 2026 State of the Rhino range-country table.
+ * Angola is left out because that table no longer lists a wild population.
+ */
+export const WILD_RHINO = setOf('wild-rhino', [
+  'BWA', 'CIV', 'COD', 'IDN', 'IND', 'KEN', 'MOZ', 'MWI', 'NAM', 'NPL', 'RWA', 'SEN', 'SWZ', 'TCD',
+  'TZA', 'UGA', 'ZAF', 'ZMB', 'ZWE',
+])
+
+/**
+ * Hosted a UFC event, through UFC 335 on December 12, 2026.
+ * Puerto Rico counts for the United States. Macau counts for China.
+ */
+export const UFC_HOST = setOf('ufc-host', [
+  'ARE', 'ARG', 'AUS', 'AZE', 'BRA', 'CAN', 'CHL', 'CHN', 'CZE', 'DEU', 'DNK', 'FRA', 'GBR',
+  'HRV', 'IRL', 'JPN', 'KOR', 'MEX', 'NLD', 'NZL', 'PHL', 'POL', 'QAT', 'RUS', 'SAU', 'SGP', 'SRB',
+  'SWE', 'URY', 'USA',
+])
+
+/**
+ * An IKEA store that is open, from IKEA’s national sites on December 23, 2026.
+ * Hong Kong and Macau count for China. Puerto Rico counts for the United States.
+ * Ukraine is left out because its store is closed. Russia is left out because retail has exited.
+ */
+export const IKEA_STORE = setOf('ikea-store', [
+  'ARE', 'AUS', 'AUT', 'BEL', 'BGR', 'BHR', 'CAN', 'CHE', 'CHL', 'CHN', 'COL', 'CYP', 'CZE', 'DEU',
+  'DNK', 'DOM', 'EGY', 'ESP', 'EST', 'FIN', 'FRA', 'GBR', 'GRC', 'HRV', 'HUN', 'IDN', 'IND', 'IRL',
+  'ISL', 'ISR', 'ITA', 'JOR', 'JPN', 'KOR', 'KWT', 'LTU', 'LVA', 'MAR', 'MEX', 'MYS', 'NLD', 'NOR',
+  'NZL', 'OMN', 'PHL', 'POL', 'PRT', 'QAT', 'ROU', 'SAU', 'SGP', 'SRB', 'SVK', 'SVN', 'SWE', 'THA',
+  'TUR', 'TWN', 'USA',
+])
+
+/**
+ * A citizen has crossed the Kármán line at 100 km.
+ * Dual citizens count for each country of citizenship. Puerto Rico counts for the United States.
+ * A flight between 80 km and 100 km does not count. The Soviet Union counts for Russia.
+ * Czechoslovakia counts for Czechia.
+ */
+export const CITIZEN_IN_SPACE = setOf('citizen-in-space', [
+  'AFG', 'ARE', 'AUS', 'AUT', 'BEL', 'BGR', 'BHS', 'BLR', 'BRA', 'CAN', 'CHE', 'CHN', 'CUB', 'CZE',
+  'DEU', 'DNK', 'EGY', 'ESP', 'FRA', 'GBR', 'HUN', 'IND', 'IRN', 'ISR', 'ITA', 'JPN', 'KAZ', 'KNA',
+  'KOR', 'MEX', 'MLT', 'MNG', 'MYS', 'NGA', 'NLD', 'NOR', 'NZL', 'PAK', 'PAN', 'POL', 'ROU', 'RUS',
+  'SAU', 'SGP', 'SVK', 'SWE', 'SYR', 'TUR', 'UKR', 'USA', 'VNM', 'ZAF',
+])
+
+/**
+ * A naturally occurring geyser that is active or dormant.
+ * A hot spring or a drilled well does not count. Extinct-only fields do not count.
+ * The Azores count for Portugal.
+ */
+export const NATURAL_GEYSER = setOf('natural-geyser', [
+  'BOL', 'CHL', 'CHN', 'ETH', 'FJI', 'GTM', 'IDN', 'ISL', 'JPN', 'KEN', 'MEX', 'MMR', 'NZL', 'PER',
+  'PNG', 'PRT', 'RUS', 'SLB', 'THA', 'TUR', 'USA',
+])
+
+/**
+ * Won the Eurovision Song Contest, through 2026.
+ * Yugoslavia’s 1989 win is not given to a successor country.
+ */
+export const EUROVISION_WINNER = setOf('eurovision-winner', [
+  'AUT', 'AZE', 'BEL', 'BGR', 'CHE', 'DEU', 'DNK', 'ESP', 'EST', 'FIN', 'FRA', 'GBR', 'GRC', 'IRL',
+  'ISR', 'ITA', 'LUX', 'LVA', 'MCO', 'NLD', 'NOR', 'PRT', 'RUS', 'SRB', 'SWE', 'TUR', 'UKR',
+])

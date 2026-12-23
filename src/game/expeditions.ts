@@ -79,6 +79,12 @@ import {
   TROPIC_CAPRICORN,
   NBA_PLAYER,
   HIGH_SPEED_RAIL,
+  WILD_RHINO,
+  UFC_HOST,
+  IKEA_STORE,
+  CITIZEN_IN_SPACE,
+  NATURAL_GEYSER,
+  EUROVISION_WINNER,
 } from '../data/traits.ts'
 import { rarityByIndex } from './scoring.ts'
 import { TERRARUM_FACTS } from './terrarumFacts.ts'
@@ -2323,6 +2329,147 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
       },
     ],
   },
+  {
+    title: 'Journey',
+    legs: [
+      {
+        id: 'letter-d',
+        prompt: 'Name a country that contains the letter D in its English name.',
+        clue: 'D in the English name.',
+        scope: 'The common English name.',
+        kind: 'country',
+        pick: (country) => named(country).includes('d'),
+        tierOverrides: {
+          IND: 0, USA: 0, IDN: 0, BGD: 0, GBR: 0, CAN: 0,
+          THA: 1, COD: 1, SDN: 1, UGA: 1, SAU: 1, POL: 1, MDG: 1, NLD: 1, ISL: 1,
+          TCD: 2, ECU: 2, KHM: 2, RWA: 2, BDI: 2, SSD: 2, JOR: 2, DOM: 2, ARE: 2, HND: 2, SWE: 2, CHE: 2, SLV: 2, DNK: 2, FIN: 2, IRL: 2, NZL: 2, BIH: 2, MDA: 2, MKD: 2, TTO: 2, DJI: 2, GRD: 2, DMA: 2,
+          SLB: 3, MDV: 3, CPV: 3, BRB: 3, STP: 3, VCT: 3, ATG: 3, AND: 3, KNA: 3,
+          MHL: 4,
+        },
+        terrarumNotes: {
+          MHL: 'The Marshall Islands are named for British captain John Marshall, who visited in 1788.',
+        },
+        fact: (country) => `${country.name} contains the letter D.`,
+      },
+      {
+        id: 'wild-rhino',
+        prompt: 'Name a country that has wild rhinos.',
+        clue: 'Wild rhinos.',
+        scope: 'A wild rhinoceros population. A zoo or a private collection does not count.',
+        aside: 'Wild rhinos only.',
+        kind: 'country',
+        pick: (country) => WILD_RHINO.has(country.id),
+        tierOverrides: {
+          IND: 0, ZAF: 0, KEN: 0, IDN: 0,
+          NPL: 1, TZA: 1, ZWE: 1, NAM: 1, BWA: 1,
+          ZMB: 2, MOZ: 2, UGA: 2, RWA: 2, SWZ: 2, COD: 2,
+          TCD: 3, SEN: 3, MWI: 3,
+          CIV: 4,
+        },
+        terrarumNotes: {
+          CIV: 'Ivory Coast’s last reported wild rhino is a single white rhino.',
+        },
+        fact: (country) => `${country.name} has wild rhinos.`,
+      },
+      {
+        id: 'ufc-host',
+        prompt: 'Name a country that has hosted a UFC event.',
+        clue: 'A UFC event held in the country.',
+        scope: 'A UFC event held in the country. Puerto Rico counts for the United States. Macau counts for China.',
+        kind: 'country',
+        pick: (country) => UFC_HOST.has(country.id),
+        tierOverrides: {
+          USA: 0, BRA: 0, CAN: 0, GBR: 0, AUS: 0,
+          ARE: 1, CHN: 1, JPN: 1, MEX: 1, DEU: 1, FRA: 1,
+          SGP: 2, SWE: 2, IRL: 2, NZL: 2, RUS: 2, SAU: 2, NLD: 2, POL: 2, KOR: 2, ARG: 2,
+          AZE: 3, QAT: 3, CHL: 3, HRV: 3, CZE: 3, DNK: 3, PHL: 3, SRB: 3,
+          URY: 4,
+        },
+        terrarumNotes: {
+          URY: 'Uruguay hosted UFC Fight Night in Montevideo in 2019.',
+        },
+        fact: (country) => `${country.name} has hosted a UFC event.`,
+      },
+      {
+        id: 'ikea-store',
+        prompt: 'Name a country that has an IKEA store.',
+        clue: 'An open IKEA store.',
+        scope: 'An open IKEA store. Hong Kong counts for China. Puerto Rico counts for the United States.',
+        aside: 'An open store counts.',
+        kind: 'country',
+        pick: (country) => IKEA_STORE.has(country.id),
+        tierOverrides: {
+          USA: 0, DEU: 0, FRA: 0, CHN: 0, GBR: 0, ESP: 0, ITA: 0,
+          SWE: 1, CAN: 1, NLD: 1, JPN: 1, IND: 1, AUS: 1, POL: 1, KOR: 1,
+          AUT: 2, BEL: 2, CHE: 2, CZE: 2, DNK: 2, FIN: 2, GRC: 2, HUN: 2, IRL: 2, NOR: 2, PRT: 2, ROU: 2, SVK: 2, HRV: 2, BGR: 2, SRB: 2, TUR: 2, SAU: 2, ARE: 2, EGY: 2, MAR: 2, ISR: 2, JOR: 2, IDN: 2, MYS: 2, PHL: 2, THA: 2, SGP: 2, NZL: 2, MEX: 2, CHL: 2, COL: 2, TWN: 2,
+          ISL: 3, BHR: 3, OMN: 3, EST: 3, LVA: 3, LTU: 3, SVN: 3, QAT: 3, KWT: 3, DOM: 3,
+          CYP: 4,
+        },
+        terrarumNotes: {
+          CYP: 'Cyprus has an IKEA store in Strovolos, in the Nicosia district.',
+        },
+        fact: (country) => `${country.name} has an IKEA store.`,
+      },
+      {
+        id: 'citizen-space',
+        prompt: 'Name a country that has sent a citizen to space.',
+        clue: 'A citizen who has crossed the Kármán line.',
+        scope: 'A citizen has crossed the Kármán line at 100 km. Dual citizens count. Puerto Rico counts for the United States.',
+        kind: 'country',
+        pick: (country) => CITIZEN_IN_SPACE.has(country.id),
+        tierOverrides: {
+          USA: 0, RUS: 0, CHN: 0, IND: 0,
+          JPN: 1, CAN: 1, DEU: 1, FRA: 1, GBR: 1, ITA: 1, BRA: 1,
+          PAK: 2, NGA: 2, MEX: 2, EGY: 2, VNM: 2, IRN: 2, TUR: 2, ZAF: 2, KOR: 2, ESP: 2, AFG: 2, UKR: 2, SAU: 2, POL: 2, MYS: 2, AUS: 2, KAZ: 2, ROU: 2, NLD: 2, BEL: 2, ARE: 2, CZE: 2, SWE: 2, ISR: 2, HUN: 2, AUT: 2, CHE: 2, BLR: 2, BGR: 2,
+          MLT: 3, BHS: 3, MNG: 3, PAN: 3, NZL: 3, SGP: 3, SVK: 3, NOR: 3, DNK: 3, CUB: 3, SYR: 3,
+          KNA: 4,
+        },
+        terrarumNotes: {
+          KNA: 'Justin Sun, a citizen of Saint Kitts and Nevis, flew to space on Blue Origin in 2025.',
+        },
+        fact: (country) => `${country.name} has sent a citizen to space.`,
+      },
+      {
+        id: 'natural-geyser',
+        prompt: 'Name a country that has naturally occurring geysers.',
+        clue: 'A natural geyser.',
+        scope: 'A naturally occurring geyser that is active or dormant. A hot spring does not count. The Azores count for Portugal.',
+        aside: 'Hot springs do not count.',
+        kind: 'country',
+        pick: (country) => NATURAL_GEYSER.has(country.id),
+        tierOverrides: {
+          USA: 0, RUS: 0, NZL: 0, ISL: 0, CHL: 0,
+          JPN: 1, IDN: 1, MEX: 1, CHN: 1, KEN: 1,
+          PER: 2, ETH: 2, TUR: 2, PRT: 2, THA: 2, PNG: 2,
+          FJI: 3, BOL: 3, GTM: 3, MMR: 3,
+          SLB: 4,
+        },
+        terrarumNotes: {
+          SLB: 'Savo Island in the Solomon Islands has naturally occurring geysers.',
+        },
+        fact: (country) => `${country.name} has naturally occurring geysers.`,
+      },
+      {
+        id: 'eurovision-winner',
+        prompt: 'Name a country that has a Eurovision winner.',
+        clue: 'A winning Eurovision country.',
+        scope: 'Won the Eurovision Song Contest. Yugoslavia’s 1989 win is not given to a successor country.',
+        kind: 'country',
+        pick: (country) => EUROVISION_WINNER.has(country.id),
+        tierOverrides: {
+          SWE: 0, IRL: 0, GBR: 0, FRA: 0,
+          ITA: 1, NLD: 1, DEU: 1, ESP: 1, NOR: 1,
+          CHE: 2, AUT: 2, DNK: 2, UKR: 2, ISR: 2, PRT: 2, GRC: 2, FIN: 2, BEL: 2, TUR: 2, RUS: 2, SRB: 2,
+          EST: 3, LVA: 3, AZE: 3, BGR: 3, LUX: 3,
+          MCO: 4,
+        },
+        terrarumNotes: {
+          MCO: 'Monaco won the Eurovision Song Contest in 1971 with Séverine’s “Un banc, un arbre, une rue.”',
+        },
+        fact: (country) => `${country.name} has won the Eurovision Song Contest.`,
+      },
+    ],
+  },
 ]
 
 function withTier(answer: TableAnswer, tier: 0 | 1 | 2 | 3 | 4, aboutCapital: boolean): TableAnswer {
@@ -2391,6 +2538,7 @@ const MIXED_DAYS: readonly (readonly string[])[] = [
   ['indian-ocean', 'building-300', 'wild-elephant', 'borders-germany', 'three-syllables', 'nolan-filmed', 'roman-empire'],
   ['coast-5000', 'no-military', 'portuguese-colony', 'flag-plant', 'more-vowels', 'wild-cobra', 'michelin-restaurant'],
   ['rainforest', 'flag-coat-of-arms', 'ten-letters', 'tropic-capricorn', 'nba-player', 'high-speed-rail', 'capital-m'],
+  ['letter-d', 'wild-rhino', 'ufc-host', 'ikea-store', 'citizen-space', 'natural-geyser', 'eurovision-winner'],
 ]
 
 const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
@@ -2418,6 +2566,7 @@ const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
     'capital-island': ['GMB'],
     'peak-5000': ['TJK'],
   },
+  {},
   {},
   {},
   {},
