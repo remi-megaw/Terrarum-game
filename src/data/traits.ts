@@ -866,3 +866,82 @@ export const EUROVISION_WINNER = setOf('eurovision-winner', [
   'AUT', 'AZE', 'BEL', 'BGR', 'CHE', 'DEU', 'DNK', 'ESP', 'EST', 'FIN', 'FRA', 'GBR', 'GRC', 'IRL',
   'ISR', 'ITA', 'LUX', 'LVA', 'MCO', 'NLD', 'NOR', 'PRT', 'RUS', 'SRB', 'SWE', 'TUR', 'UKR',
 ])
+
+/**
+ * Black appears on the current official flag, including an emblem.
+ * Afghanistan uses the flag with the black Shahada. Syria’s current flag has a black stripe.
+ */
+export const FLAG_BLACK = setOf('flag-black', [
+  'AFG', 'AGO', 'ALB', 'ARE', 'ATG', 'BEL', 'BHS', 'BRB', 'BRN', 'BWA', 'DEU', 'DMA', 'EGY', 'EST',
+  'GHA', 'GNB', 'GUY', 'IRQ', 'JAM', 'JOR', 'KEN', 'KNA', 'KOR', 'KWT', 'LCA', 'LBY', 'LSO', 'MOZ',
+  'MWI', 'PNG', 'PSE', 'SDN', 'SSD', 'STP', 'SWZ', 'SYR', 'TLS', 'TTO', 'TZA', 'UGA', 'VUT', 'YEM',
+  'ZAF', 'ZMB', 'ZWE',
+])
+
+/**
+ * A Mission: Impossible movie was filmed in the country.
+ * A scene set in the country but filmed elsewhere does not count.
+ * Belarus, Yemen, and Spain are left out because the matching scenes were filmed elsewhere.
+ */
+export const MI_FILMED = setOf('mi-filmed', [
+  'ARE', 'AUS', 'AUT', 'CAN', 'CHN', 'CUB', 'CZE', 'DEU', 'FRA', 'GBR', 'HUN', 'IND', 'ITA', 'MAR',
+  'MLT', 'NLD', 'NOR', 'NZL', 'RUS', 'USA', 'VAT', 'ZAF',
+])
+
+/**
+ * At least one operational commercial nuclear power reactor, IAEA at 31 December 2025.
+ * Bangladesh, Egypt, and Türkiye are left out because their reactors were still under construction.
+ */
+export const NUCLEAR_POWER = setOf('nuclear-power', [
+  'ARE', 'ARG', 'ARM', 'BEL', 'BGR', 'BLR', 'BRA', 'CAN', 'CHE', 'CHN', 'CZE', 'ESP', 'FIN', 'FRA',
+  'GBR', 'HUN', 'IND', 'IRN', 'JPN', 'KOR', 'MEX', 'NLD', 'PAK', 'ROU', 'RUS', 'SVK', 'SVN', 'SWE',
+  'UKR', 'USA', 'ZAF',
+])
+
+/**
+ * Documented sugar-beet production in 2024, or documented beetroot production.
+ * Beetroot additions are New Zealand and European countries with a reported beetroot crop.
+ */
+export const GROWS_BEETS = setOf('grows-beets', [
+  'AFG', 'ALB', 'ARM', 'AUS', 'AUT', 'AZE', 'BEL', 'BGR', 'BIH', 'BLR', 'CAN', 'CHE', 'CHL', 'CHN',
+  'COL', 'CZE', 'DEU', 'DNK', 'ECU', 'EGY', 'ESP', 'EST', 'FIN', 'FRA', 'GBR', 'GRC', 'HRV', 'HUN',
+  'IRN', 'IRQ', 'ITA', 'JPN', 'KAZ', 'KGZ', 'LBN', 'LTU', 'LUX', 'LVA', 'MAR', 'MDA', 'MEX', 'MKD',
+  'MLI', 'NLD', 'NZL', 'PAK', 'POL', 'PRT', 'ROU', 'RUS', 'SRB', 'SVK', 'SVN', 'SWE', 'SYR', 'TKM',
+  'TUN', 'TUR', 'UKR', 'USA', 'UZB', 'VEN',
+])
+
+/**
+ * A distinct triangle on the current flag, including a pennant or a geometric division.
+ * A diagonal band that cuts the field into triangles counts. A lozenge does not.
+ */
+export const FLAG_TRIANGLE = setOf('flag-triangle', [
+  'ATG', 'BDI', 'BHR', 'BHS', 'BIH', 'BTN', 'COD', 'COG', 'COM', 'CUB', 'CZE', 'DJI', 'ERI', 'GNQ',
+  'GRD', 'GUY', 'JAM', 'JOR', 'KNA', 'LCA', 'MHL', 'MOZ', 'NAM', 'NPL', 'PHL', 'PNG', 'PSE', 'QAT',
+  'SDN', 'SLB', 'SSD', 'STP', 'SYC', 'TLS', 'TTO', 'TZA', 'VUT', 'ZAF', 'ZWE',
+])
+
+/**
+ * A player born in the country appeared in an official MLB game.
+ * Puerto Rico, Guam, and the U.S. Virgin Islands count for the United States.
+ * Aruba and Curaçao count for the Netherlands. Hong Kong counts for China.
+ */
+export const MLB_PLAYER = setOf('mlb-player', [
+  'AFG', 'AUS', 'AUT', 'BEL', 'BHS', 'BLZ', 'BRA', 'CAN', 'CHN', 'COL', 'CUB', 'CZE', 'DEU', 'DNK',
+  'DOM', 'ESP', 'FIN', 'FRA', 'GBR', 'GRC', 'HND', 'IDN', 'IRL', 'ITA', 'JAM', 'JPN', 'KOR', 'LTU',
+  'LVA', 'MEX', 'NIC', 'NLD', 'NOR', 'PAN', 'PER', 'PHL', 'POL', 'PRT', 'RUS', 'SAU', 'SGP', 'SVK',
+  'SWE', 'CHE', 'TWN', 'UKR', 'USA', 'VEN', 'VNM', 'ZAF',
+])
+
+/**
+ * Wild flamingos of any of the six species, including regular migratory and non-breeding range.
+ * A vagrant record does not count. Caribbean territories count for the parent country.
+ */
+export const WILD_FLAMINGO = setOf('wild-flamingo', [
+  'AFG', 'AGO', 'ARE', 'ARG', 'ARM', 'AZE', 'BDI', 'BGD', 'BHR', 'BHS', 'BOL', 'BRA', 'BWA', 'CHL',
+  'CMR', 'COD', 'COL', 'COM', 'CPV', 'CUB', 'CYP', 'DJI', 'DOM', 'DZA', 'ECU', 'EGY', 'ERI', 'ESP',
+  'ETH', 'FRA', 'GAB', 'GIN', 'GMB', 'GNB', 'GRC', 'GUY', 'HTI', 'IND', 'IRN', 'IRQ', 'ISR', 'ITA',
+  'JAM', 'JOR', 'KAZ', 'KEN', 'KHM', 'KWT', 'LBN', 'LBY', 'MAR', 'MDG', 'MDV', 'MEX', 'MKD', 'MOZ',
+  'MRT', 'MWI', 'NAM', 'NLD', 'NPL', 'OMN', 'PAK', 'PER', 'PRT', 'PRY', 'PSE', 'QAT', 'RUS', 'SAU',
+  'SDN', 'SEN', 'SLE', 'SOM', 'SUR', 'SVN', 'SYC', 'SYR', 'TTO', 'TUN', 'TUR', 'TZA', 'TKM', 'UGA',
+  'URY', 'USA', 'UZB', 'VEN', 'YEM', 'ZAF', 'ZMB', 'ZWE', 'LKA',
+])

@@ -85,6 +85,13 @@ import {
   CITIZEN_IN_SPACE,
   NATURAL_GEYSER,
   EUROVISION_WINNER,
+  FLAG_BLACK,
+  MI_FILMED,
+  NUCLEAR_POWER,
+  GROWS_BEETS,
+  FLAG_TRIANGLE,
+  MLB_PLAYER,
+  WILD_FLAMINGO,
 } from '../data/traits.ts'
 import { rarityByIndex } from './scoring.ts'
 import { TERRARUM_FACTS } from './terrarumFacts.ts'
@@ -2470,6 +2477,149 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
       },
     ],
   },
+  {
+    title: 'Journey',
+    legs: [
+      {
+        id: 'flag-black',
+        prompt: 'Name a country that has black on its flag.',
+        clue: 'Black on the flag.',
+        scope: 'Black appears on the current official flag, including an emblem.',
+        aside: 'Black in an emblem counts.',
+        kind: 'country',
+        pick: (country) => FLAG_BLACK.has(country.id),
+        tierOverrides: {
+          DEU: 0, ZAF: 0, KOR: 0, IRQ: 0, AFG: 0, SDN: 0,
+          KEN: 1, UGA: 1, GHA: 1, MOZ: 1, AGO: 1, YEM: 1, SYR: 1, ARE: 1, BEL: 1, ZMB: 1, ZWE: 1, TZA: 1,
+          SSD: 2, MWI: 2, JOR: 2, KWT: 2, PSE: 2, LBY: 2, ALB: 2, JAM: 2, TTO: 2, BWA: 2, EST: 2, PNG: 2, GNB: 2, LSO: 2, GUY: 2, SWZ: 2,
+          BHS: 3, BRB: 3, BRN: 3, DMA: 3, KNA: 3, LCA: 3, TLS: 3, VUT: 3, ATG: 3,
+          STP: 4,
+        },
+        terrarumNotes: {
+          STP: 'São Tomé and Príncipe’s flag has two black stars on a yellow band.',
+        },
+        fact: (country) => `${country.name} has black on its flag.`,
+      },
+      {
+        id: 'mi-filmed',
+        prompt: 'Name a country where a Mission: Impossible movie was filmed.',
+        clue: 'A Mission: Impossible filming location.',
+        scope: 'A Mission: Impossible movie was filmed in the country. A scene set there but filmed elsewhere does not count.',
+        kind: 'country',
+        pick: (country) => MI_FILMED.has(country.id),
+        tierOverrides: {
+          USA: 0, GBR: 0, FRA: 0, CHN: 0, IND: 0,
+          ITA: 1, DEU: 1, AUS: 1, ARE: 1, ZAF: 1, RUS: 1,
+          AUT: 2, NOR: 2, NZL: 2, MAR: 2, NLD: 2, CAN: 2, CUB: 2,
+          MLT: 3, CZE: 3, HUN: 3,
+          VAT: 4,
+        },
+        terrarumNotes: {
+          VAT: 'Mission: Impossible III filmed Ethan Hunt’s Vatican infiltration in Vatican City.',
+        },
+        fact: (country) => `A Mission: Impossible movie was filmed in ${country.name}.`,
+      },
+      {
+        id: 'nuclear-power',
+        prompt: 'Name a country that has an operational nuclear power plant.',
+        clue: 'An operating nuclear power plant.',
+        scope: 'At least one operational commercial nuclear power reactor. A reactor still under construction does not count.',
+        kind: 'country',
+        pick: (country) => NUCLEAR_POWER.has(country.id),
+        tierOverrides: {
+          USA: 0, CHN: 0, FRA: 0, RUS: 0, IND: 0, JPN: 0,
+          KOR: 1, CAN: 1, GBR: 1, UKR: 1, ESP: 1, PAK: 1, BRA: 1,
+          MEX: 2, ZAF: 2, ARG: 2, SWE: 2, BEL: 2, CHE: 2, CZE: 2, NLD: 2, ROU: 2, HUN: 2, ARE: 2, SVK: 2,
+          SVN: 3, FIN: 3, BGR: 3, BLR: 3, IRN: 3,
+          ARM: 4,
+        },
+        terrarumNotes: {
+          ARM: 'Armenia’s Metsamor plant is the country’s only operational nuclear power station.',
+        },
+        fact: (country) => `${country.name} has an operational nuclear power plant.`,
+      },
+      {
+        id: 'grows-beets',
+        prompt: 'Name a country that grows beets.',
+        clue: 'Sugar beets or beetroot.',
+        scope: 'Documented production of sugar beets or beetroot.',
+        aside: 'Sugar beets or beetroot.',
+        kind: 'country',
+        pick: (country) => GROWS_BEETS.has(country.id),
+        tierOverrides: {
+          CHN: 0, USA: 0, RUS: 0, DEU: 0, FRA: 0, TUR: 0,
+          EGY: 1, UKR: 1, GBR: 1, POL: 1, IRN: 1, JPN: 1, ESP: 1, ITA: 1, CAN: 1,
+          NLD: 2, BEL: 2, CZE: 2, BLR: 2, AUT: 2, DNK: 2, SWE: 2, SRB: 2, SVK: 2, KAZ: 2, MAR: 2, CHE: 2, LTU: 2, ROU: 2, HUN: 2, CHL: 2, FIN: 2, HRV: 2, PAK: 2, COL: 2, AUS: 2, GRC: 2, MEX: 2, NZL: 2, PRT: 2, BGR: 2, UZB: 2, AZE: 2, TUN: 2, SYR: 2, AFG: 2,
+          KGZ: 3, MDA: 3, TKM: 3, ARM: 3, IRQ: 3, VEN: 3, ALB: 3, LBN: 3, SVN: 3, MLI: 3, ECU: 3, LUX: 3, BIH: 3, EST: 3, LVA: 3,
+          MKD: 4,
+        },
+        terrarumNotes: {
+          MKD: 'North Macedonia still reports a small sugar-beet crop.',
+        },
+        fact: (country) => `${country.name} grows beets.`,
+      },
+      {
+        id: 'flag-triangle',
+        prompt: 'Name a country whose flag features a triangular design.',
+        clue: 'A triangle on the flag.',
+        scope: 'A distinct triangle, including a pennant or a geometric division of the flag.',
+        aside: 'A triangle made by the flag’s divisions counts.',
+        kind: 'country',
+        pick: (country) => FLAG_TRIANGLE.has(country.id),
+        tierOverrides: {
+          PHL: 0, ZAF: 0, CUB: 0,
+          CZE: 1, JOR: 1, MOZ: 1, NPL: 1, QAT: 1, SDN: 1, TZA: 1,
+          BHR: 2, BTN: 2, BIH: 2, DJI: 2, COD: 2, ERI: 2, GUY: 2, JAM: 2, NAM: 2, PSE: 2, PNG: 2, COG: 2, SSD: 2, BHS: 2, TLS: 2, ZWE: 2,
+          ATG: 3, BDI: 3, COM: 3, GNQ: 3, GRD: 3, MHL: 3, KNA: 3, LCA: 3, STP: 3, SLB: 3, TTO: 3, VUT: 3,
+          SYC: 4,
+        },
+        terrarumNotes: {
+          SYC: 'Seychelles’ flag is built from five bands that radiate as triangles from the lower hoist.',
+        },
+        fact: (country) => `${country.name}’s flag features a triangular design.`,
+      },
+      {
+        id: 'mlb-player',
+        prompt: 'Name a country that has produced an MLB player.',
+        clue: 'A player born in the country.',
+        scope: 'A player born in the country appeared in an official MLB game. Puerto Rico counts for the United States.',
+        kind: 'country',
+        pick: (country) => MLB_PLAYER.has(country.id),
+        tierOverrides: {
+          USA: 0, DOM: 0, VEN: 0, MEX: 0, JPN: 0,
+          CUB: 1, CAN: 1, COL: 1, KOR: 1, AUS: 1, PAN: 1,
+          TWN: 2, NIC: 2, NLD: 2, DEU: 2, ITA: 2, GBR: 2, BRA: 2, JAM: 2, IRL: 2, FRA: 2, ESP: 2, POL: 2, CZE: 2, RUS: 2, UKR: 2, CHN: 2, PHL: 2, HND: 2, ZAF: 2, SWE: 2, AUT: 2, PER: 2, SGP: 2, NOR: 2,
+          BHS: 3, LTU: 3, LVA: 3, SVK: 3, IDN: 3, VNM: 3, SAU: 3, AFG: 3, BEL: 3, DNK: 3, FIN: 3, GRC: 3, PRT: 3, CHE: 3,
+          BLZ: 4,
+        },
+        terrarumNotes: {
+          BLZ: 'Chito Martínez, born in Belize, played in the major leagues in the 1990s.',
+        },
+        fact: (country) => `${country.name} has produced an MLB player.`,
+      },
+      {
+        id: 'wild-flamingo',
+        prompt: 'Name a country that has wild flamingos.',
+        clue: 'Wild flamingos.',
+        scope: 'Naturally occurring wild flamingos, including migratory populations. A zoo bird does not count.',
+        aside: 'Wild flamingos, including migrants.',
+        kind: 'country',
+        pick: (country) => WILD_FLAMINGO.has(country.id),
+        tierOverrides: {
+          IND: 0, USA: 0, BRA: 0, MEX: 0, FRA: 0, ESP: 0, TUR: 0, ZAF: 0, EGY: 0,
+          KEN: 1, TZA: 1, ARG: 1, CHL: 1, COL: 1, PER: 1, MAR: 1, ITA: 1, PAK: 1, IRN: 1, SAU: 1, VEN: 1, CUB: 1,
+          KAZ: 2, UZB: 2, DZA: 2, TUN: 2, GRC: 2, PRT: 2, NLD: 2, RUS: 2, ECU: 2, BOL: 2, URY: 2, PRY: 2, DOM: 2, HTI: 2, JAM: 2, BHS: 2, TTO: 2, GUY: 2, SEN: 2, NAM: 2, BWA: 2, MOZ: 2, AGO: 2, ETH: 2, UGA: 2, SDN: 2, YEM: 2, OMN: 2, ARE: 2, ISR: 2, JOR: 2, LBN: 2, IRQ: 2, AFG: 2, BGD: 2, LKA: 2, NPL: 2, MDG: 2, CMR: 2, COD: 2, GIN: 2, MRT: 2, LBY: 2, AZE: 2, TKM: 2, CYP: 2, SVN: 2, MKD: 2, BHR: 2, QAT: 2, KWT: 2, PSE: 2, SOM: 2, MWI: 2, ZMB: 2, ZWE: 2,
+          SYC: 3, COM: 3, SUR: 3, BDI: 3, GAB: 3, KHM: 3, ARM: 3, DJI: 3, ERI: 3, GMB: 3, SLE: 3, GNB: 3,
+          MDV: 4, CPV: 4,
+        },
+        terrarumNotes: {
+          MDV: 'Greater flamingos occur in the Maldives as part of their wider Indian Ocean range.',
+          CPV: 'Greater flamingos occur on the salt pans of Cape Verde.',
+        },
+        fact: (country) => `${country.name} has wild flamingos.`,
+      },
+    ],
+  },
 ]
 
 function withTier(answer: TableAnswer, tier: 0 | 1 | 2 | 3 | 4, aboutCapital: boolean): TableAnswer {
@@ -2539,6 +2689,7 @@ const MIXED_DAYS: readonly (readonly string[])[] = [
   ['coast-5000', 'no-military', 'portuguese-colony', 'flag-plant', 'more-vowels', 'wild-cobra', 'michelin-restaurant'],
   ['rainforest', 'flag-coat-of-arms', 'ten-letters', 'tropic-capricorn', 'nba-player', 'high-speed-rail', 'capital-m'],
   ['letter-d', 'wild-rhino', 'ufc-host', 'ikea-store', 'citizen-space', 'natural-geyser', 'eurovision-winner'],
+  ['flag-black', 'mi-filmed', 'nuclear-power', 'grows-beets', 'flag-triangle', 'mlb-player', 'wild-flamingo'],
 ]
 
 const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
@@ -2566,6 +2717,7 @@ const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
     'capital-island': ['GMB'],
     'peak-5000': ['TJK'],
   },
+  {},
   {},
   {},
   {},
