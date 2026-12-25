@@ -933,6 +933,83 @@ export const MLB_PLAYER = setOf('mlb-player', [
 ])
 
 /**
+ * A coast on the Pacific Ocean, including the South China Sea, the Sea of Japan,
+ * the Yellow Sea, the Gulf of Thailand, and the Tasman Sea.
+ * French Polynesia, New Caledonia, and Wallis and Futuna count for France.
+ * The Pitcairn Islands count for the United Kingdom.
+ */
+export const PACIFIC = setOf('pacific', [
+  'AUS', 'BRN', 'CAN', 'CHL', 'CHN', 'COL', 'CRI', 'ECU', 'SLV', 'FJI', 'FRA', 'GBR', 'GTM', 'HND',
+  'IDN', 'JPN', 'KHM', 'KIR', 'KOR', 'MEX', 'MHL', 'FSM', 'MYS', 'NRU', 'NZL', 'NIC', 'PAN', 'PER',
+  'PHL', 'PLW', 'PNG', 'PRK', 'RUS', 'SGP', 'SLB', 'THA', 'TLS', 'TON', 'TUV', 'TWN', 'USA', 'VNM',
+  'VUT', 'WSM',
+])
+
+/**
+ * Wild reindeer or caribou, including the feral herds in Iceland and on the Kerguelen Islands.
+ * Greenland counts for Denmark. A herded or semi-domesticated reindeer does not count,
+ * so China, Sweden, and the managed Falklands herds are left out.
+ */
+export const WILD_REINDEER = setOf('wild-reindeer', [
+  'CAN', 'DNK', 'FIN', 'FRA', 'ISL', 'MNG', 'NOR', 'RUS', 'USA',
+])
+
+/**
+ * Hosted a Formula One World Championship Grand Prix on home soil, from the
+ * Wikipedia host-nation table through the 2026 season. Switzerland hosted
+ * the Swiss Grand Prix at Bremgarten in 1950–1954. The 1982 Swiss Grand Prix
+ * was held in France. Luxembourg’s Grands Prix were held in Germany.
+ */
+export const F1_HOST = setOf('f1-host', [
+  'ARE', 'ARG', 'AUS', 'AUT', 'AZE', 'BEL', 'BHR', 'BRA', 'CAN', 'CHE', 'CHN', 'DEU', 'ESP', 'FRA',
+  'GBR', 'HUN', 'IND', 'ITA', 'JPN', 'KOR', 'MAR', 'MCO', 'MEX', 'MYS', 'NLD', 'PRT', 'QAT', 'RUS',
+  'SAU', 'SGP', 'SWE', 'TUR', 'USA', 'ZAF',
+])
+
+/**
+ * Commercial cranberry production. The 2024 FAO table lists the United States,
+ * Canada, Azerbaijan, Ukraine, North Macedonia, Tunisia, and Belarus.
+ * Chile harvested about 26,000 tonnes in 2024. Turkey reported production in 2022 and 2023.
+ * Poland and Latvia have documented commercial harvests.
+ */
+export const GROWS_CRANBERRIES = setOf('grows-cranberries', [
+  'AZE', 'BLR', 'CAN', 'CHL', 'LVA', 'MKD', 'POL', 'TUN', 'TUR', 'UKR', 'USA',
+])
+
+/**
+ * An operating metro, subway, or underground, from the Wikipedia list of metro systems
+ * as of 16 November 2026: 63 countries. A system still under construction does not count,
+ * so Ivory Coast and Serbia are left out. Taiwan is included.
+ */
+export const METRO_SYSTEM = setOf('metro-system', [
+  'ARE', 'ARG', 'ARM', 'AUS', 'AUT', 'AZE', 'BEL', 'BGD', 'BGR', 'BLR', 'BRA', 'CAN', 'CHE', 'CHL',
+  'CHN', 'COL', 'CZE', 'DEU', 'DNK', 'DOM', 'DZA', 'ECU', 'EGY', 'ESP', 'FIN', 'FRA', 'GBR', 'GEO',
+  'GRC', 'HUN', 'IDN', 'IND', 'IRN', 'ITA', 'JPN', 'KAZ', 'KOR', 'MEX', 'MYS', 'NGA', 'NLD', 'NOR',
+  'PAK', 'PAN', 'PER', 'PHL', 'POL', 'PRK', 'PRT', 'QAT', 'ROU', 'RUS', 'SAU', 'SGP', 'SWE', 'THA',
+  'TUR', 'TWN', 'UKR', 'USA', 'UZB', 'VEN', 'VNM',
+])
+
+/**
+ * Documented nutmeg production. FAO’s combined nutmeg, mace, and cardamom series
+ * is not used on its own, because Guatemala, Laos, Nepal, and Bhutan grow cardamom.
+ * Caribbean and Southeast Asian reporters in that series are included where nutmeg
+ * is the crop those islands and producers are known for. Tanzania grows nutmeg on Zanzibar.
+ */
+export const PRODUCES_NUTMEG = setOf('produces-nutmeg', [
+  'DMA', 'GRD', 'IDN', 'IND', 'LCA', 'LKA', 'MYS', 'PNG', 'TTO', 'TZA', 'VCT',
+])
+
+/**
+ * Entirely south of the equator, so 25 December falls in summer, and Christmas
+ * is observed. Comoros is left out because Christmas is not a public celebration there.
+ */
+export const CHRISTMAS_SUMMER = setOf('christmas-summer', [
+  'AGO', 'ARG', 'AUS', 'BOL', 'BWA', 'BDI', 'CHL', 'SWZ', 'FJI', 'LSO', 'MDG', 'MWI', 'MUS',
+  'MOZ', 'NAM', 'NRU', 'NZL', 'PNG', 'PRY', 'RWA', 'WSM', 'SYC', 'SLB', 'ZAF', 'TLS', 'TON', 'TUV',
+  'URY', 'VUT', 'ZMB', 'ZWE',
+])
+
+/**
  * Wild flamingos of any of the six species, including regular migratory and non-breeding range.
  * A vagrant record does not count. Caribbean territories count for the parent country.
  */

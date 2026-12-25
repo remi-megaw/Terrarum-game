@@ -92,6 +92,13 @@ import {
   FLAG_TRIANGLE,
   MLB_PLAYER,
   WILD_FLAMINGO,
+  PACIFIC,
+  WILD_REINDEER,
+  F1_HOST,
+  GROWS_CRANBERRIES,
+  METRO_SYSTEM,
+  PRODUCES_NUTMEG,
+  CHRISTMAS_SUMMER,
 } from '../data/traits.ts'
 import { rarityByIndex } from './scoring.ts'
 import { TERRARUM_FACTS } from './terrarumFacts.ts'
@@ -2620,6 +2627,151 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
       },
     ],
   },
+  {
+    title: 'Journey',
+    legs: [
+      {
+        id: 'pacific',
+        prompt: 'Name a country that borders the Pacific Ocean.',
+        clue: 'A Pacific coast.',
+        scope: 'A coast on the Pacific Ocean, including the South China Sea, the Sea of Japan, the Yellow Sea, the Gulf of Thailand, and the Tasman Sea. French Polynesia counts for France. The Pitcairn Islands count for the United Kingdom.',
+        aside: 'Pacific marginal seas count. An overseas territory counts.',
+        kind: 'country',
+        pick: (country) => PACIFIC.has(country.id),
+        tierOverrides: {
+          USA: 0, CHN: 0, JPN: 0, AUS: 0, CAN: 0, MEX: 0, RUS: 0,
+          KOR: 1, CHL: 1, PER: 1, PHL: 1, IDN: 1, NZL: 1, VNM: 1, COL: 1, THA: 1,
+          ECU: 2, PAN: 2, CRI: 2, GTM: 2, MYS: 2, SGP: 2, TWN: 2, PRK: 2, KHM: 2, HND: 2, NIC: 2, SLV: 2, PNG: 2, FJI: 2, FRA: 2, GBR: 2,
+          TLS: 3, SLB: 3, VUT: 3, WSM: 3, TON: 3, KIR: 3, PLW: 3, FSM: 3, MHL: 3, TUV: 3, NRU: 3,
+          BRN: 4,
+        },
+        terrarumNotes: {
+          BRN: 'Brunei’s coast faces the South China Sea, a marginal sea of the Pacific Ocean.',
+        },
+        fact: (country) => `${country.name} borders the Pacific Ocean.`,
+      },
+      {
+        id: 'wild-reindeer',
+        prompt: 'Name a country that has wild reindeer.',
+        clue: 'Wild reindeer.',
+        scope: 'Wild reindeer or caribou. Greenland counts for Denmark. Feral herds in Iceland and on the Kerguelen Islands count. A herded reindeer does not.',
+        aside: 'Caribou count. A herded reindeer does not.',
+        kind: 'country',
+        minAnswers: 9,
+        pick: (country) => WILD_REINDEER.has(country.id),
+        tierOverrides: {
+          CAN: 0, USA: 0, RUS: 0,
+          NOR: 1, FIN: 1,
+          DNK: 2, ISL: 2,
+          FRA: 3,
+          MNG: 4,
+        },
+        terrarumNotes: {
+          MNG: 'Wild reindeer still live in the taiga of northern Mongolia, near the border with Russia.',
+        },
+        fact: (country) => `${country.name} has wild reindeer.`,
+      },
+      {
+        id: 'f1-host',
+        prompt: 'Name a country that has hosted a Formula 1 Grand Prix.',
+        clue: 'A Formula 1 Grand Prix.',
+        scope: 'Hosted a Formula One World Championship Grand Prix on home soil, including races no longer on the calendar. A Grand Prix named for the country but held elsewhere does not count.',
+        kind: 'country',
+        pick: (country) => F1_HOST.has(country.id),
+        tierOverrides: {
+          ITA: 0, GBR: 0, USA: 0, DEU: 0, FRA: 0, BRA: 0, JPN: 0, MCO: 0,
+          AUS: 1, ESP: 1, CAN: 1, MEX: 1, NLD: 1, BEL: 1, AUT: 1, SGP: 1,
+          HUN: 2, ARE: 2, CHN: 2, ZAF: 2, MYS: 2, KOR: 2, TUR: 2, RUS: 2, PRT: 2, ARG: 2, CHE: 2, SAU: 2,
+          QAT: 3, AZE: 3, IND: 3, SWE: 3, MAR: 3,
+          BHR: 4,
+        },
+        terrarumNotes: {
+          BHR: 'Bahrain hosted its first Formula One World Championship race, the Bahrain Grand Prix, in 2004.',
+        },
+        fact: (country) => `${country.name} has hosted a Formula 1 Grand Prix.`,
+      },
+      {
+        id: 'grows-cranberries',
+        prompt: 'Name a country that grows cranberries.',
+        clue: 'Cranberry growers.',
+        scope: 'Commercial cranberry production. The 2024 FAO figures, Chile’s 2024 harvest, Turkey’s recent crop, and documented growers in Poland and Latvia all count.',
+        aside: 'A commercial cranberry harvest counts.',
+        kind: 'country',
+        pick: (country) => GROWS_CRANBERRIES.has(country.id),
+        tierOverrides: {
+          USA: 0, CAN: 0,
+          CHL: 1, TUR: 1,
+          AZE: 2, POL: 2, UKR: 2,
+          LVA: 3, MKD: 3, BLR: 3,
+          TUN: 4,
+        },
+        terrarumNotes: {
+          TUN: 'Tunisia is one of the few countries outside North America with a recorded cranberry crop, about 186 tonnes in 2024.',
+        },
+        fact: (country) => `${country.name} grows cranberries.`,
+      },
+      {
+        id: 'metro-system',
+        prompt: 'Name a country that has a metro system.',
+        clue: 'A metro system.',
+        scope: 'An operating metro, subway, or underground. A system still under construction does not count. Taiwan is included.',
+        aside: 'A subway or underground counts.',
+        kind: 'country',
+        pick: (country) => METRO_SYSTEM.has(country.id),
+        tierOverrides: {
+          USA: 0, GBR: 0, FRA: 0, JPN: 0, CHN: 0, DEU: 0, RUS: 0, ESP: 0,
+          KOR: 1, ITA: 1, CAN: 1, AUS: 1, BRA: 1, IND: 1, MEX: 1, TUR: 1, SGP: 1,
+          NLD: 2, BEL: 2, AUT: 2, CHE: 2, SWE: 2, NOR: 2, PRT: 2, GRC: 2, POL: 2, CZE: 2, HUN: 2, UKR: 2, CHL: 2, ARG: 2, COL: 2, PER: 2, MYS: 2, THA: 2, IDN: 2, PHL: 2, TWN: 2, ARE: 2, EGY: 2, IRN: 2, SAU: 2, VNM: 2, FIN: 2, DNK: 2, ROU: 2,
+          BGD: 3, PAK: 3, KAZ: 3, UZB: 3, AZE: 3, GEO: 3, ARM: 3, BLR: 3, BGR: 3, DZA: 3, NGA: 3, PAN: 3, DOM: 3, ECU: 3, VEN: 3, QAT: 3,
+          PRK: 4,
+        },
+        terrarumNotes: {
+          PRK: 'Pyongyang’s metro opened in 1973 and is one of the deepest underground systems in the world.',
+        },
+        fact: (country) => `${country.name} has a metro system.`,
+      },
+      {
+        id: 'produces-nutmeg',
+        prompt: 'Name a country that produces nutmeg.',
+        clue: 'Nutmeg producers.',
+        scope: 'Documented nutmeg production. A country that grows only cardamom does not count, even though FAO reports nutmeg and cardamom together.',
+        aside: 'Cardamom alone does not count.',
+        kind: 'country',
+        pick: (country) => PRODUCES_NUTMEG.has(country.id),
+        tierOverrides: {
+          IDN: 0, IND: 0,
+          LKA: 1, GRD: 1,
+          MYS: 2, PNG: 2, TTO: 2,
+          VCT: 3, LCA: 3, TZA: 3,
+          DMA: 4,
+        },
+        terrarumNotes: {
+          DMA: 'Dominica grows a small nutmeg crop, reported at about 3 tonnes in 2024.',
+        },
+        fact: (country) => `${country.name} produces nutmeg.`,
+      },
+      {
+        id: 'christmas-summer',
+        prompt: 'Name a country that celebrates Christmas during the summer.',
+        clue: 'Christmas in summer.',
+        scope: 'The country lies entirely south of the equator, so 25 December falls in summer, and Christmas is observed there. A country the equator crosses is left out.',
+        aside: 'December is summer south of the equator.',
+        kind: 'country',
+        pick: (country) => CHRISTMAS_SUMMER.has(country.id),
+        tierOverrides: {
+          AUS: 0, NZL: 0, ZAF: 0, ARG: 0,
+          CHL: 1, URY: 1,
+          BOL: 2, PRY: 2, MOZ: 2, NAM: 2, BWA: 2, ZMB: 2, ZWE: 2, MDG: 2, FJI: 2, PNG: 2,
+          AGO: 3, MWI: 3, LSO: 3, SWZ: 3, RWA: 3, BDI: 3, MUS: 3, SYC: 3, TLS: 3, SLB: 3, VUT: 3, WSM: 3, TON: 3, NRU: 3,
+          TUV: 4,
+        },
+        terrarumNotes: {
+          TUV: 'Tuvalu lies entirely south of the equator, so Christmas Day falls in the southern summer.',
+        },
+        fact: (country) => `${country.name} celebrates Christmas during the summer.`,
+      },
+    ],
+  },
 ]
 
 function withTier(answer: TableAnswer, tier: 0 | 1 | 2 | 3 | 4, aboutCapital: boolean): TableAnswer {
@@ -2690,6 +2842,7 @@ const MIXED_DAYS: readonly (readonly string[])[] = [
   ['rainforest', 'flag-coat-of-arms', 'ten-letters', 'tropic-capricorn', 'nba-player', 'high-speed-rail', 'capital-m'],
   ['letter-d', 'wild-rhino', 'ufc-host', 'ikea-store', 'citizen-space', 'natural-geyser', 'eurovision-winner'],
   ['flag-black', 'mi-filmed', 'nuclear-power', 'grows-beets', 'flag-triangle', 'mlb-player', 'wild-flamingo'],
+  ['pacific', 'wild-reindeer', 'f1-host', 'grows-cranberries', 'metro-system', 'produces-nutmeg', 'christmas-summer'],
 ]
 
 const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
@@ -2717,6 +2870,7 @@ const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
     'capital-island': ['GMB'],
     'peak-5000': ['TJK'],
   },
+  {},
   {},
   {},
   {},
