@@ -2755,7 +2755,6 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
         prompt: 'Name a country that celebrates Christmas during the summer.',
         clue: 'Christmas in summer.',
         scope: 'The country lies entirely south of the equator, so 25 December falls in summer, and Christmas is observed there. A country the equator crosses is left out.',
-        aside: 'December is summer south of the equator.',
         kind: 'country',
         pick: (country) => CHRISTMAS_SUMMER.has(country.id),
         tierOverrides: {

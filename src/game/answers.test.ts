@@ -999,6 +999,7 @@ describe('expeditions', () => {
     expect(has(6, 'BRA')).toBe(false)
     expect(has(6, 'COM')).toBe(false)
     expect(tier(6, 'TUV')).toBe(4)
+    expect(day.legs[6].aside).toBeUndefined()
   })
 
   it('keeps the first expedition open on the first unlock day and locks the rest', () => {
