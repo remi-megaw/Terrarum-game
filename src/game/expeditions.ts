@@ -99,6 +99,13 @@ import {
   METRO_SYSTEM,
   PRODUCES_NUTMEG,
   CHRISTMAS_SUMMER,
+  CAPITAL_NOT_LARGEST,
+  WILD_TIGER,
+  OLYMPIC_HOST,
+  PRODUCES_OLIVE_OIL,
+  GROWS_COFFEE,
+  FAST_FILMED,
+  PORTUGUESE_OFFICIAL,
 } from '../data/traits.ts'
 import { rarityByIndex } from './scoring.ts'
 import { TERRARUM_FACTS } from './terrarumFacts.ts'
@@ -2771,6 +2778,146 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
       },
     ],
   },
+  {
+    title: 'Journey',
+    legs: [
+      {
+        id: 'capital-not-largest',
+        prompt: 'Name a country whose capital isn’t the most populous city.',
+        clue: 'The capital is not the largest city.',
+        scope: 'The capital is not the most populous city, counted by city population rather than the wider metro area.',
+        kind: 'country',
+        pick: (country) => CAPITAL_NOT_LARGEST.has(country.id),
+        tierOverrides: {
+          USA: 0, CHN: 0, BRA: 0, IND: 0, AUS: 0, CAN: 0, TUR: 0,
+          ZAF: 1, PAK: 1, NGA: 1, VNM: 1, MAR: 1, NZL: 1, CHE: 1, PHL: 1,
+          ECU: 2, CMR: 2, TZA: 2, BOL: 2, KAZ: 2, ARE: 2, ISR: 2, TWN: 2, MMR: 2, CIV: 2, BEN: 2, BLZ: 2,
+          BDI: 3, GNQ: 3, LIE: 3, FSM: 3, MLT: 3, NRU: 3, PSE: 3, SMR: 3, TTO: 3, PLW: 3,
+          GMB: 4,
+        },
+        terrarumNotes: {
+          GMB: 'Serrekunda is larger than Banjul, and the two cities sit in the same urban area.',
+        },
+        fact: (country) => `${country.name}’s capital is not its most populous city.`,
+      },
+      {
+        id: 'wild-tiger',
+        prompt: 'Name a country that has wild tigers.',
+        clue: 'Wild tigers.',
+        scope: 'A confirmed wild breeding tiger population. A zoo tiger does not count. Former range countries where tigers are extinct do not count.',
+        aside: 'A zoo tiger does not count.',
+        kind: 'country',
+        pick: (country) => WILD_TIGER.has(country.id),
+        tierOverrides: {
+          IND: 0, CHN: 0, RUS: 0,
+          THA: 1, IDN: 1, NPL: 1,
+          MYS: 2, BGD: 2,
+          BTN: 3,
+          MMR: 4,
+        },
+        terrarumNotes: {
+          MMR: 'Myanmar still has a small confirmed wild tiger population, mostly dependent on animals moving in from Thailand.',
+        },
+        fact: (country) => `${country.name} has wild tigers.`,
+      },
+      {
+        id: 'olympic-host',
+        prompt: 'Name a country that has hosted the Olympic Games.',
+        clue: 'An Olympic host.',
+        scope: 'Hosted a Summer or Winter Olympic Games that was held, through 2026. A cancelled Games does not count. Sarajevo 1984 counts for Bosnia and Herzegovina.',
+        kind: 'country',
+        pick: (country) => OLYMPIC_HOST.has(country.id),
+        tierOverrides: {
+          USA: 0, FRA: 0, GBR: 0, JPN: 0, ITA: 0, CHN: 0, AUS: 0,
+          DEU: 1, CAN: 1, RUS: 1, KOR: 1, ESP: 1, BRA: 1, GRC: 1,
+          NOR: 2, CHE: 2, SWE: 2, NLD: 2, MEX: 2, FIN: 2,
+          AUT: 3, BEL: 3,
+          BIH: 4,
+        },
+        terrarumNotes: {
+          BIH: 'Bosnia and Herzegovina hosted the 1984 Winter Olympics in Sarajevo, when the city was part of Yugoslavia.',
+        },
+        fact: (country) => `${country.name} has hosted the Olympic Games.`,
+      },
+      {
+        id: 'produces-olive-oil',
+        prompt: 'Name a country that produces olive oil.',
+        clue: 'Olive oil producers.',
+        scope: 'Olive oil production above zero in the FAOSTAT food-balance figures for 2024.',
+        kind: 'country',
+        pick: (country) => PRODUCES_OLIVE_OIL.has(country.id),
+        tierOverrides: {
+          ESP: 0, ITA: 0, GRC: 0, TUR: 0, PRT: 0, USA: 0,
+          MAR: 1, TUN: 1, FRA: 1, AUS: 1, ARG: 1, EGY: 1, CHL: 1,
+          DZA: 2, SYR: 2, JOR: 2, LBN: 2, LBY: 2, IRN: 2, ISR: 2, CYP: 2, MEX: 2, HRV: 2, ALB: 2,
+          AZE: 3, SAU: 3, SVN: 3, URY: 3, AFG: 3, SLV: 3,
+          MKD: 4,
+        },
+        terrarumNotes: {
+          MKD: 'In 2018 North Macedonia took that name in the Prespa agreement, settling a long dispute with Greece.',
+        },
+        fact: (country) => `${country.name} produces olive oil.`,
+      },
+      {
+        id: 'grows-coffee',
+        prompt: 'Name a country that grows coffee.',
+        clue: 'Coffee growers.',
+        scope: 'A recorded green-coffee harvest in FAOSTAT 2024. Nicaragua’s latest figure is from 2023. Puerto Rico counts for the United States. French Polynesia and New Caledonia count for France.',
+        kind: 'country',
+        pick: (country) => GROWS_COFFEE.has(country.id),
+        tierOverrides: {
+          BRA: 0, VNM: 0, COL: 0, IDN: 0, ETH: 0, IND: 0, MEX: 0,
+          PER: 1, UGA: 1, HND: 1, GTM: 1, CHN: 1, KEN: 1, CRI: 1, USA: 1, PHL: 1,
+          TZA: 2, CIV: 2, COD: 2, VEN: 2, PNG: 2, MDG: 2, CMR: 2, SLV: 2, YEM: 2, DOM: 2, BOL: 2, THA: 2, ECU: 2, CUB: 2, JAM: 2, PAN: 2, NIC: 2, LAO: 2, GIN: 2, CAF: 2, AGO: 2, MMR: 2, LKA: 2, NGA: 2, GHA: 2, FRA: 2, KHM: 2, DMA: 2, FJI: 2, SAU: 2, TWN: 2,
+          TGO: 3, RWA: 3, MWI: 3, TLS: 3, BDI: 3, HTI: 3, GNQ: 3, COG: 3, MYS: 3, SLE: 3, MOZ: 3, TTO: 3, LBR: 3, ZWE: 3, NPL: 3, PRY: 3, VCT: 3, GUY: 3, COM: 3, GAB: 3, BLZ: 3, BEN: 3, TON: 3, CPV: 3, VUT: 3, WSM: 3, SUR: 3, STP: 3,
+          ZMB: 4,
+        },
+        terrarumNotes: {
+          ZMB: 'Zambia grows coffee, with a recorded harvest of about 8,800 tonnes in 2024.',
+        },
+        fact: (country) => `${country.name} grows coffee.`,
+      },
+      {
+        id: 'fast-filmed',
+        prompt: 'Name a country that was used to film the Fast and Furious series.',
+        clue: 'A Fast and Furious filming location.',
+        scope: 'A Fast and Furious film was filmed in the country. A scene set there but filmed elsewhere does not count. Puerto Rico counts for the United States.',
+        aside: 'A scene set there but filmed elsewhere does not count.',
+        kind: 'country',
+        pick: (country) => FAST_FILMED.has(country.id),
+        tierOverrides: {
+          USA: 0, GBR: 0, JPN: 0,
+          BRA: 1, MEX: 1, ESP: 1, ITA: 1,
+          ARE: 2, CUB: 2, THA: 2, PRT: 2,
+          ISL: 3,
+          GEO: 4,
+        },
+        terrarumNotes: {
+          GEO: 'F9 filmed scenes in Tbilisi, Georgia, alongside its shoots in the United Kingdom and Thailand.',
+        },
+        fact: (country) => `A Fast and Furious film was filmed in ${country.name}.`,
+      },
+      {
+        id: 'portuguese-official',
+        prompt: 'Name a country where Portuguese is an official language.',
+        clue: 'Portuguese is official.',
+        scope: 'Portuguese is an official language. Macau counts for China.',
+        kind: 'country',
+        pick: (country) => PORTUGUESE_OFFICIAL.has(country.id),
+        tierOverrides: {
+          BRA: 0, PRT: 0,
+          AGO: 1, MOZ: 1,
+          CPV: 2, TLS: 2, CHN: 2,
+          GNB: 3, STP: 3,
+          GNQ: 4,
+        },
+        terrarumNotes: {
+          GNQ: 'Equatorial Guinea added Portuguese as an official language in 2010, alongside Spanish and French.',
+        },
+        fact: (country) => `Portuguese is an official language of ${country.name}.`,
+      },
+    ],
+  },
 ]
 
 function withTier(answer: TableAnswer, tier: 0 | 1 | 2 | 3 | 4, aboutCapital: boolean): TableAnswer {
@@ -2842,6 +2989,7 @@ const MIXED_DAYS: readonly (readonly string[])[] = [
   ['letter-d', 'wild-rhino', 'ufc-host', 'ikea-store', 'citizen-space', 'natural-geyser', 'eurovision-winner'],
   ['flag-black', 'mi-filmed', 'nuclear-power', 'grows-beets', 'flag-triangle', 'mlb-player', 'wild-flamingo'],
   ['pacific', 'wild-reindeer', 'f1-host', 'grows-cranberries', 'metro-system', 'produces-nutmeg', 'christmas-summer'],
+  ['capital-not-largest', 'wild-tiger', 'olympic-host', 'produces-olive-oil', 'grows-coffee', 'fast-filmed', 'portuguese-official'],
 ]
 
 const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
@@ -2869,6 +3017,7 @@ const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
     'capital-island': ['GMB'],
     'peak-5000': ['TJK'],
   },
+  {},
   {},
   {},
   {},

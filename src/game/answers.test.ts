@@ -214,6 +214,13 @@ describe('expeditions', () => {
           'metro-system',
           'produces-nutmeg',
           'christmas-summer',
+          'capital-not-largest',
+          'wild-tiger',
+          'olympic-host',
+          'produces-olive-oil',
+          'grows-coffee',
+          'fast-filmed',
+          'portuguese-official',
         ])
         if (!placedByHand.has(leg.id)) {
           expect(odyssey).toBe(Math.max(0, Math.min(count - terrarumCount - 1, odysseyWanted)))
@@ -999,6 +1006,59 @@ describe('expeditions', () => {
     expect(has(6, 'BRA')).toBe(false)
     expect(has(6, 'COM')).toBe(false)
     expect(tier(6, 'TUV')).toBe(4)
+    expect(day.legs[6].aside).toBeUndefined()
+  })
+
+  it('builds the December 26 journey', () => {
+    const day = dailyChapter(new Date('2026-12-26T17:00:00-05:00'))
+    expect(day.legs.map((leg) => leg.prompt)).toEqual([
+      'Name a country whose capital isn’t the most populous city.',
+      'Name a country that has wild tigers.',
+      'Name a country that has hosted the Olympic Games.',
+      'Name a country that produces olive oil.',
+      'Name a country that grows coffee.',
+      'Name a country that was used to film the Fast and Furious series.',
+      'Name a country where Portuguese is an official language.',
+    ])
+    const tier = (leg: number, id: string) => day.legs[leg].answers.find((answer) => answer.countryId === id)?.tier
+    const has = (leg: number, id: string) => tier(leg, id) != null
+    expect(has(0, 'USA')).toBe(true)
+    expect(has(0, 'FRA')).toBe(false)
+    expect(tier(0, 'GMB')).toBe(4)
+    expect(tier(0, 'PLW')).toBe(3)
+    expect(tier(0, 'BLZ')).toBe(2)
+    expect(tier(0, 'BEN')).toBe(2)
+    expect(day.legs[0].aside).toBeUndefined()
+    expect(has(1, 'IND')).toBe(true)
+    expect(has(1, 'KHM')).toBe(false)
+    expect(tier(1, 'MMR')).toBe(4)
+    expect(day.legs[1].answers).toHaveLength(10)
+    expect(has(2, 'FRA')).toBe(true)
+    expect(has(2, 'BIH')).toBe(true)
+    expect(tier(2, 'BIH')).toBe(4)
+    expect(tier(2, 'BEL')).toBe(3)
+    expect(tier(2, 'AUT')).toBe(3)
+    expect(has(3, 'ESP')).toBe(true)
+    expect(has(3, 'PER')).toBe(false)
+    expect(tier(3, 'MKD')).toBe(4)
+    expect(tier(3, 'SLV')).toBe(3)
+    expect(has(4, 'BRA')).toBe(true)
+    expect(has(4, 'FRA')).toBe(true)
+    expect(tier(4, 'ZMB')).toBe(4)
+    expect(tier(4, 'STP')).toBe(3)
+    expect(tier(4, 'KHM')).toBe(2)
+    expect(tier(4, 'DMA')).toBe(2)
+    expect(tier(4, 'FJI')).toBe(2)
+    expect(tier(4, 'SAU')).toBe(2)
+    expect(tier(4, 'TWN')).toBe(2)
+    expect(day.legs[4].aside).toBeUndefined()
+    expect(has(5, 'USA')).toBe(true)
+    expect(has(5, 'DOM')).toBe(false)
+    expect(tier(5, 'GEO')).toBe(4)
+    expect(tier(5, 'ISL')).toBe(3)
+    expect(has(6, 'PRT')).toBe(true)
+    expect(has(6, 'CHN')).toBe(true)
+    expect(tier(6, 'GNQ')).toBe(4)
     expect(day.legs[6].aside).toBeUndefined()
   })
 

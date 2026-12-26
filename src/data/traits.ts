@@ -1013,6 +1013,77 @@ export const CHRISTMAS_SUMMER = setOf('christmas-summer', [
  * Wild flamingos of any of the six species, including regular migratory and non-breeding range.
  * A vagrant record does not count. Caribbean territories count for the parent country.
  */
+/**
+ * The capital is not the country’s most populous city, by city population,
+ * from Wikipedia’s list updated 19 November 2026.
+ * Equatorial Guinea’s capital moved to Ciudad de la Paz in January 2026.
+ * Palestine’s stored capital is Ramallah, which is smaller than Gaza City.
+ */
+export const CAPITAL_NOT_LARGEST = setOf('capital-not-largest', [
+  'ARE', 'AUS', 'BEN', 'BDI', 'BLZ', 'BOL', 'BRA', 'CAN', 'CHE', 'CHN', 'CIV', 'CMR', 'ECU', 'FSM',
+  'GMB', 'GNQ', 'IND', 'ISR', 'KAZ', 'LIE', 'MAR', 'MLT', 'MMR', 'NGA', 'NRU', 'NZL', 'PAK', 'PHL',
+  'PLW', 'PSE', 'SMR', 'TUR', 'TWN', 'TZA', 'TTO', 'USA', 'VNM', 'ZAF',
+])
+
+/**
+ * A confirmed wild breeding tiger population, IUCN 2022.
+ * Cambodia, Laos, Vietnam, and Pakistan are left out because tigers are extinct there.
+ */
+export const WILD_TIGER = setOf('wild-tiger', [
+  'BGD', 'BTN', 'CHN', 'IDN', 'IND', 'MMR', 'MYS', 'NPL', 'RUS', 'THA',
+])
+
+/**
+ * Hosted a Summer or Winter Olympic Games that was held, through Milano Cortina 2026.
+ * A cancelled Games does not count. Sarajevo 1984 counts for Bosnia and Herzegovina.
+ * Moscow 1980 and Sochi 2014 count for Russia. Stockholm’s 1956 equestrian events count for Sweden.
+ */
+export const OLYMPIC_HOST = setOf('olympic-host', [
+  'AUS', 'AUT', 'BEL', 'BIH', 'BRA', 'CAN', 'CHE', 'CHN', 'DEU', 'ESP', 'FIN', 'FRA', 'GBR', 'GRC',
+  'ITA', 'JPN', 'KOR', 'MEX', 'NLD', 'NOR', 'RUS', 'SWE', 'USA',
+])
+
+/**
+ * Olive oil production above zero in the FAOSTAT food-balance figures for 2024.
+ * Growing olives without a recorded oil figure does not count.
+ */
+export const PRODUCES_OLIVE_OIL = setOf('produces-olive-oil', [
+  'AFG', 'ALB', 'ARG', 'AUS', 'AZE', 'CHL', 'CYP', 'DZA', 'EGY', 'ESP', 'FRA', 'GRC', 'HRV', 'IRN',
+  'ISR', 'ITA', 'JOR', 'LBN', 'LBY', 'MAR', 'MEX', 'MKD', 'PRT', 'SAU', 'SLV', 'SVN', 'SYR', 'TUN',
+  'TUR', 'URY', 'USA',
+])
+
+/**
+ * A recorded green-coffee harvest in FAOSTAT 2024.
+ * Puerto Rico counts for the United States. French Polynesia and New Caledonia count for France.
+ * Nicaragua’s latest figure is 2023 and is included.
+ */
+export const GROWS_COFFEE = setOf('grows-coffee', [
+  'AGO', 'BDI', 'BEN', 'BLZ', 'BOL', 'BRA', 'CAF', 'CHN', 'CIV', 'CMR', 'COD', 'COG', 'COL', 'COM',
+  'CPV', 'CRI', 'CUB', 'DMA', 'DOM', 'ECU', 'ETH', 'FJI', 'FRA', 'GAB', 'GHA', 'GIN', 'GNQ', 'GTM',
+  'GUY', 'HND', 'HTI', 'IDN', 'IND', 'JAM', 'KEN', 'KHM', 'LAO', 'LBR', 'LKA', 'MDG', 'MEX', 'MMR',
+  'MOZ', 'MWI', 'MYS', 'NGA', 'NIC', 'NPL', 'PAN', 'PER', 'PHL', 'PNG', 'PRY', 'RWA', 'SAU', 'SLE',
+  'SLV', 'STP', 'SUR', 'TGO', 'THA', 'TLS', 'TON', 'TTO', 'TWN', 'TZA', 'UGA', 'USA', 'VCT', 'VEN', 'VNM',
+  'VUT', 'WSM', 'YEM', 'ZMB', 'ZWE',
+])
+
+/**
+ * A Fast and Furious film was filmed in the country.
+ * Puerto Rico counts for the United States. The Dominican Republic is left out
+ * because those scenes were filmed in California. Canada is left out because
+ * the Vancouver work was visual effects, not filming.
+ */
+export const FAST_FILMED = setOf('fast-filmed', [
+  'ARE', 'BRA', 'CUB', 'ESP', 'GBR', 'GEO', 'ISL', 'ITA', 'JPN', 'MEX', 'PRT', 'THA', 'USA',
+])
+
+/**
+ * Portuguese is an official language. Macau counts for China.
+ */
+export const PORTUGUESE_OFFICIAL = setOf('portuguese-official', [
+  'AGO', 'BRA', 'CHN', 'CPV', 'GNB', 'GNQ', 'MOZ', 'PRT', 'STP', 'TLS',
+])
+
 export const WILD_FLAMINGO = setOf('wild-flamingo', [
   'AFG', 'AGO', 'ARE', 'ARG', 'ARM', 'AZE', 'BDI', 'BGD', 'BHR', 'BHS', 'BOL', 'BRA', 'BWA', 'CHL',
   'CMR', 'COD', 'COL', 'COM', 'CPV', 'CUB', 'CYP', 'DJI', 'DOM', 'DZA', 'ECU', 'EGY', 'ERI', 'ESP',
