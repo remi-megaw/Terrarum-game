@@ -1084,6 +1084,70 @@ export const PORTUGUESE_OFFICIAL = setOf('portuguese-official', [
   'AGO', 'BRA', 'CHN', 'CPV', 'GNB', 'GNQ', 'MOZ', 'PRT', 'STP', 'TLS',
 ])
 
+/**
+ * A theatrical Marvel Comics film was filmed in the country.
+ * A scene set there but filmed elsewhere does not count.
+ */
+export const MARVEL_FILMED = setOf('marvel-filmed', [
+  'ARG', 'AUS', 'BGD', 'BRA', 'CAN', 'CHN', 'CZE', 'DEU', 'EGY', 'ESP', 'GBR', 'ISL', 'ITA', 'JPN',
+  'KOR', 'MCO', 'MEX', 'MYS', 'NPL', 'NZL', 'PHL', 'ROU', 'RUS', 'TUR', 'UGA', 'USA',
+])
+
+/**
+ * The country won the Academy Award for Best International Feature Film,
+ * previously Best Foreign Language Film. Czechoslovakia wins count for Slovakia
+ * or Czechia, Soviet wins for Russia, and West German wins for Germany.
+ */
+export const OSCAR_INTERNATIONAL = setOf('oscar-international', [
+  'ARG', 'AUT', 'BIH', 'BRA', 'CAN', 'CHE', 'CHL', 'CIV', 'CZE', 'DEU', 'DNK', 'DZA', 'ESP', 'FRA',
+  'GBR', 'HUN', 'IRN', 'ITA', 'JPN', 'KOR', 'MEX', 'NLD', 'NOR', 'POL', 'RUS', 'SVK', 'SWE', 'TWN',
+  'ZAF',
+])
+
+/**
+ * A player representing the country won the Wimbledon men’s or women’s singles title.
+ * Jan Kodeš’s win for Czechoslovakia counts for Czechia.
+ */
+export const WIMBLEDON_SINGLES = setOf('wimbledon-singles', [
+  'AUS', 'BRA', 'CHE', 'CZE', 'DEU', 'EGY', 'ESP', 'FRA', 'GBR', 'HRV', 'ITA', 'KAZ', 'NLD', 'NZL',
+  'POL', 'ROU', 'RUS', 'SRB', 'SWE', 'USA',
+])
+
+/**
+ * A dish, cuisine, bread, cheese, or named culinary tradition from the country
+ * is on UNESCO’s Representative List or Urgent Safeguarding List. Drinks do not count.
+ */
+export const UNESCO_DISH = setOf('unesco-dish', [
+  'ARE', 'ARM', 'AZE', 'BEL', 'BRA', 'CHN', 'CMR', 'CUB', 'CYP', 'DOM', 'DZA',
+  'EGY', 'ESP', 'EST', 'FRA', 'GRC', 'HND', 'HRV', 'HTI', 'IDN', 'IRN', 'ITA', 'JOR', 'JPN', 'KAZ',
+  'KGZ', 'KOR', 'LAO', 'LBN', 'MAR', 'MEX', 'MLT', 'MRT', 'MWI', 'MYS', 'OMN', 'PER', 'PRK', 'PRT',
+  'PSE', 'QAT', 'SAU', 'SEN', 'SGP', 'THA', 'TJK', 'TUN', 'TUR', 'UKR', 'VEN', 'CIV',
+])
+
+/**
+ * The national rugby team has played at the Rugby World Cup.
+ * England, Scotland, and Wales count for the United Kingdom. Hong Kong counts for China.
+ */
+export const RUGBY_WORLD_CUP = setOf('rugby-world-cup', [
+  'ARG', 'AUS', 'CAN', 'CHL', 'CHN', 'CIV', 'ESP', 'FJI', 'FRA', 'GBR', 'GEO', 'IRL', 'ITA', 'JPN',
+  'NAM', 'NZL', 'PRT', 'ROU', 'RUS', 'TON', 'URY', 'USA', 'WSM', 'ZAF', 'ZWE',
+])
+
+/**
+ * The country has a chess grandmaster on the FIDE December 2026 list.
+ * England and Scotland count for the United Kingdom. The Faroe Islands count for Denmark.
+ * Chinese Taipei counts for Taiwan.
+ */
+export const CHESS_GRANDMASTER = setOf('chess-grandmaster', [
+  'ALB', 'AND', 'ARE', 'ARG', 'ARM', 'AUS', 'AUT', 'AZE', 'BEL', 'BGD', 'BGR', 'BIH', 'BLR', 'BOL',
+  'BRA', 'CAN', 'CHE', 'CHL', 'CHN', 'COL', 'CRI', 'CUB', 'CYP', 'CZE', 'DEU', 'DNK', 'DOM', 'DZA',
+  'ECU', 'EGY', 'ESP', 'EST', 'FIN', 'FRA', 'GBR', 'GEO', 'GRC', 'HRV', 'HUN', 'IDN', 'IND', 'IRL',
+  'IRN', 'ISL', 'ISR', 'ITA', 'JOR', 'KAZ', 'KOR', 'LTU', 'LVA', 'MAR', 'MCO', 'MDA', 'MEX', 'MKD',
+  'MNE', 'MNG', 'MYS', 'NLD', 'NOR', 'NZL', 'PER', 'PHL', 'POL', 'PRT', 'PRY', 'QAT', 'ROU', 'RUS',
+  'SEN', 'SGP', 'SRB', 'SVK', 'SVN', 'SWE', 'TJK', 'TKM', 'TUN', 'TUR', 'TWN', 'UKR', 'URY', 'USA',
+  'UZB', 'VEN', 'VNM', 'ZAF', 'ZMB',
+])
+
 export const WILD_FLAMINGO = setOf('wild-flamingo', [
   'AFG', 'AGO', 'ARE', 'ARG', 'ARM', 'AZE', 'BDI', 'BGD', 'BHR', 'BHS', 'BOL', 'BRA', 'BWA', 'CHL',
   'CMR', 'COD', 'COL', 'COM', 'CPV', 'CUB', 'CYP', 'DJI', 'DOM', 'DZA', 'ECU', 'EGY', 'ERI', 'ESP',

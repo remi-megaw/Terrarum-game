@@ -221,6 +221,13 @@ describe('expeditions', () => {
           'grows-coffee',
           'fast-filmed',
           'portuguese-official',
+          'marvel-filmed',
+          'oscar-international',
+          'wimbledon-singles',
+          'unesco-dish',
+          'starts-c',
+          'rugby-world-cup',
+          'chess-grandmaster',
         ])
         if (!placedByHand.has(leg.id)) {
           expect(odyssey).toBe(Math.max(0, Math.min(count - terrarumCount - 1, odysseyWanted)))
@@ -1060,6 +1067,80 @@ describe('expeditions', () => {
     expect(has(6, 'CHN')).toBe(true)
     expect(tier(6, 'GNQ')).toBe(4)
     expect(day.legs[6].aside).toBeUndefined()
+  })
+
+  it('builds the December 27 journey', () => {
+    const day = dailyChapter(new Date('2026-12-27T17:00:00-05:00'))
+    expect(day.legs.map((leg) => leg.prompt)).toEqual([
+      'Name a country where a Marvel movie was filmed.',
+      'Name a country that has won an Oscar for Best International Feature Film.',
+      'Name a country that has produced a Wimbledon singles champion.',
+      'Name a country that has a dish or cuisine on UNESCO’s intangible cultural heritage list.',
+      'Name a country that starts with C.',
+      'Name a country whose national team has played at the Rugby World Cup.',
+      'Name a country that has a chess grandmaster.',
+    ])
+    const tier = (leg: number, id: string) => day.legs[leg].answers.find((answer) => answer.countryId === id)?.tier
+    const has = (leg: number, id: string) => tier(leg, id) != null
+    expect(day.legs[0].answers).toHaveLength(26)
+    expect(has(0, 'USA')).toBe(true)
+    expect(has(0, 'FRA')).toBe(false)
+    expect(tier(0, 'BGD')).toBe(2)
+    expect(tier(0, 'MYS')).toBe(3)
+    expect(tier(0, 'MCO')).toBe(4)
+    expect(day.legs[0].aside).toBe('A scene set there but filmed elsewhere does not count.')
+    expect(day.legs[0].answers.find((answer) => answer.countryId === 'MCO')?.note).toContain('Iron Man 2')
+    expect(day.legs[1].answers).toHaveLength(29)
+    expect(has(1, 'SVK')).toBe(true)
+    expect(has(1, 'ISL')).toBe(false)
+    expect(tier(1, 'SVK')).toBe(4)
+    expect(tier(1, 'TWN')).toBe(3)
+    expect(day.legs[1].aside).toBeUndefined()
+    expect(day.legs[1].answers.find((answer) => answer.countryId === 'SVK')?.note).toContain('Shop on Main Street')
+    expect(day.legs[2].answers).toHaveLength(20)
+    expect(has(2, 'KAZ')).toBe(true)
+    expect(has(2, 'TUN')).toBe(false)
+    expect(tier(2, 'KAZ')).toBe(4)
+    expect(day.legs[2].aside).toBe('Men’s and women’s singles both count.')
+    expect(day.legs[3].answers).toHaveLength(51)
+    expect(has(3, 'EST')).toBe(true)
+    expect(has(3, 'KEN')).toBe(false)
+    expect(tier(3, 'EST')).toBe(4)
+    expect(day.legs[3].aside).toBe('Drinks do not count.')
+    expect(day.legs[4].answers).toHaveLength(16)
+    expect(has(4, 'CAN')).toBe(true)
+    expect(has(4, 'BRA')).toBe(false)
+    expect(tier(4, 'CPV')).toBe(4)
+    expect(tier(4, 'COG')).toBe(3)
+    expect(day.legs[4].answers.find((answer) => answer.countryId === 'COG')?.label).toBe('Republic of the Congo')
+    expect(day.legs[4].aside).toBeUndefined()
+    expect(day.legs[5].answers).toHaveLength(25)
+    expect(has(5, 'TON')).toBe(true)
+    expect(has(5, 'KEN')).toBe(false)
+    expect(tier(5, 'TON')).toBe(4)
+    expect(day.legs[5].aside).toBeUndefined()
+    expect(day.legs[6].answers).toHaveLength(89)
+    expect(has(6, 'NOR')).toBe(true)
+    expect(has(6, 'KGZ')).toBe(false)
+    expect(tier(6, 'NOR')).toBe(0)
+    expect(tier(6, 'VNM')).toBe(1)
+    expect(tier(6, 'UKR')).toBe(1)
+    expect(tier(6, 'TUR')).toBe(1)
+    expect(tier(6, 'PHL')).toBe(1)
+    expect(tier(6, 'IDN')).toBe(1)
+    expect(tier(6, 'DEU')).toBe(1)
+    expect(tier(6, 'EGY')).toBe(1)
+    expect(tier(6, 'BGD')).toBe(1)
+    expect(tier(6, 'MAR')).toBe(2)
+    expect(tier(6, 'IRN')).toBe(2)
+    expect(tier(6, 'COL')).toBe(2)
+    expect(tier(6, 'ARG')).toBe(1)
+    expect(tier(6, 'ZAF')).toBe(1)
+    expect(tier(6, 'AND')).toBe(4)
+    expect(tier(6, 'MNE')).toBe(4)
+    expect(day.legs[6].aside).toBeUndefined()
+    expect(day.legs[6].answers.find((answer) => answer.countryId === 'AND')?.note).toContain('grandmaster')
+    expect(day.legs[6].answers.find((answer) => answer.countryId === 'MNE')?.note).toContain('Djukic')
   })
 
   it('keeps the first expedition open on the first unlock day and locks the rest', () => {

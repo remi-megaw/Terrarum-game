@@ -106,6 +106,12 @@ import {
   GROWS_COFFEE,
   FAST_FILMED,
   PORTUGUESE_OFFICIAL,
+  MARVEL_FILMED,
+  OSCAR_INTERNATIONAL,
+  WIMBLEDON_SINGLES,
+  UNESCO_DISH,
+  RUGBY_WORLD_CUP,
+  CHESS_GRANDMASTER,
 } from '../data/traits.ts'
 import { rarityByIndex } from './scoring.ts'
 import { TERRARUM_FACTS } from './terrarumFacts.ts'
@@ -2918,6 +2924,157 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
       },
     ],
   },
+  {
+    title: 'Journey',
+    legs: [
+      {
+        id: 'marvel-filmed',
+        prompt: 'Name a country where a Marvel movie was filmed.',
+        clue: 'A Marvel filming location.',
+        scope: 'A theatrical Marvel Comics film was filmed in the country. A scene set there but filmed elsewhere does not count.',
+        aside: 'A scene set there but filmed elsewhere does not count.',
+        kind: 'country',
+        pick: (country) => MARVEL_FILMED.has(country.id),
+        tierOverrides: {
+          BRA: 0, CHN: 0, DEU: 0, JPN: 0, MEX: 0, RUS: 0, GBR: 0, USA: 0,
+          CAN: 1, EGY: 1, ITA: 1, PHL: 1, ESP: 1, TUR: 1,
+          ARG: 2, AUS: 2, BGD: 2, CZE: 2, NZL: 2, ROU: 2, KOR: 2,
+          ISL: 3, MYS: 3, NPL: 3, UGA: 3,
+          MCO: 4,
+        },
+        terrarumNotes: {
+          MCO: 'Iron Man 2 filmed driving plates in Monaco for its Grand Prix sequence, after permission to shoot during the race was withdrawn.',
+        },
+        fact: (country) => `A Marvel movie was filmed in ${country.name}.`,
+      },
+      {
+        id: 'oscar-international',
+        prompt: 'Name a country that has won an Oscar for Best International Feature Film.',
+        clue: 'An Oscar for Best International Feature Film.',
+        scope: 'A win for Best International Feature Film, including the earlier Best Foreign Language Film award. A Czechoslovakia win counts for Czechia or Slovakia, a Soviet win for Russia, and a West German win for Germany.',
+        kind: 'country',
+        pick: (country) => OSCAR_INTERNATIONAL.has(country.id),
+        tierOverrides: {
+          BRA: 0, FRA: 0, DEU: 0, ITA: 0, JPN: 0, MEX: 0, RUS: 0, ESP: 0, GBR: 0,
+          DZA: 1, ARG: 1, CAN: 1, IRN: 1, NLD: 1, POL: 1, ZAF: 1, KOR: 1,
+          AUT: 2, CHL: 2, CZE: 2, DNK: 2, HUN: 2, NOR: 2, SWE: 2, CHE: 2,
+          BIH: 3, CIV: 3, TWN: 3,
+          SVK: 4,
+        },
+        terrarumNotes: {
+          SVK: 'The Shop on Main Street, filmed in Sabinov, Slovakia, won the Oscar for Best Foreign Language Film in 1966.',
+        },
+        fact: (country) => `${country.name} has won an Oscar for Best International Feature Film.`,
+      },
+      {
+        id: 'wimbledon-singles',
+        prompt: 'Name a country that has produced a Wimbledon singles champion.',
+        clue: 'A Wimbledon singles champion.',
+        scope: 'A player representing the country won the men’s or women’s singles title. Jan Kodeš’s win for Czechoslovakia counts for Czechia.',
+        aside: 'Men’s and women’s singles both count.',
+        kind: 'country',
+        pick: (country) => WIMBLEDON_SINGLES.has(country.id),
+        tierOverrides: {
+          BRA: 0, FRA: 0, DEU: 0, RUS: 0, GBR: 0, USA: 0,
+          AUS: 1, EGY: 1, ITA: 1, POL: 1, ESP: 1,
+          CZE: 2, NLD: 2, ROU: 2, SWE: 2, CHE: 2,
+          HRV: 3, NZL: 3, SRB: 3,
+          KAZ: 4,
+        },
+        terrarumNotes: {
+          KAZ: 'Elena Rybakina won the 2022 Wimbledon women’s singles title, the first Grand Slam singles title for a player from Kazakhstan.',
+        },
+        fact: (country) => `${country.name} has produced a Wimbledon singles champion.`,
+      },
+      {
+        id: 'unesco-dish',
+        prompt: 'Name a country that has a dish or cuisine on UNESCO’s intangible cultural heritage list.',
+        clue: 'A dish or cuisine on the UNESCO list.',
+        scope: 'A dish, cuisine, bread, cheese, or named culinary tradition is on the Representative List or the Urgent Safeguarding List. Drinks do not count.',
+        aside: 'Drinks do not count.',
+        kind: 'country',
+        pick: (country) => UNESCO_DISH.has(country.id),
+        tierOverrides: {
+          BRA: 0, CHN: 0, EGY: 0, FRA: 0, IDN: 0, IRN: 0, ITA: 0, JPN: 0, MEX: 0, MAR: 0, KOR: 0, ESP: 0, THA: 0, TUR: 0, UKR: 0,
+          DZA: 1, AZE: 1, BEL: 1, CUB: 1, DOM: 1, GRC: 1, LBN: 1, MYS: 1, PRK: 1, PER: 1, PRT: 1, SAU: 1, SGP: 1, ARE: 1, VEN: 1,
+          CMR: 2, HRV: 2, HTI: 2, HND: 2, CIV: 2, JOR: 2, KAZ: 2, MRT: 2, OMN: 2, PSE: 2, QAT: 2, SEN: 2, TJK: 2, TUN: 2,
+          ARM: 3, CYP: 3, KGZ: 3, LAO: 3, MWI: 3, MLT: 3,
+          EST: 4,
+        },
+        terrarumNotes: {
+          EST: 'In 2024 UNESCO inscribed cooking and eating Mulgi puder, a mashed potato and barley dish from Estonia’s Mulgimaa region.',
+        },
+        fact: (country) => `${country.name} has a dish or cuisine on UNESCO’s intangible cultural heritage list.`,
+      },
+      {
+        id: 'starts-c',
+        prompt: 'Name a country that starts with C.',
+        clue: 'The first letter of the English name.',
+        scope: 'The common English name.',
+        kind: 'country',
+        pick: (country) => named(country).startsWith('c'),
+        tierOverrides: {
+          CAN: 0, CHN: 0, COL: 0, CUB: 0,
+          CHL: 1, CRI: 1, HRV: 1, CZE: 1,
+          KHM: 2, CMR: 2, TCD: 2, CYP: 2,
+          CAF: 3, COM: 3, COG: 3,
+          CPV: 4,
+        },
+        terrarumNotes: {
+          CPV: 'Cape Verde became independent from Portugal in 1975. The islands sit in the Atlantic, west of Senegal.',
+        },
+        fact: (country) => `${country.name} starts with C.`,
+      },
+      {
+        id: 'rugby-world-cup',
+        prompt: 'Name a country whose national team has played at the Rugby World Cup.',
+        clue: 'A Rugby World Cup appearance.',
+        scope: 'The national team has played at the Rugby World Cup. England, Scotland, and Wales count for the United Kingdom. Hong Kong counts for China.',
+        kind: 'country',
+        pick: (country) => RUGBY_WORLD_CUP.has(country.id),
+        extraAliases: {
+          GBR: ['England', 'Scotland', 'Wales'],
+          CHN: ['Hong Kong'],
+        },
+        tierOverrides: {
+          CHN: 0, FRA: 0, ITA: 0, JPN: 0, RUS: 0, GBR: 0, USA: 0,
+          ARG: 1, AUS: 1, CAN: 1, CHL: 1, PRT: 1, ZAF: 1, ESP: 1,
+          IRL: 2, CIV: 2, NAM: 2, NZL: 2, ROU: 2, URY: 2, ZWE: 2,
+          FJI: 3, GEO: 3, WSM: 3,
+          TON: 4,
+        },
+        terrarumNotes: {
+          TON: 'Tonga played at the first Rugby World Cup in 1987 and has appeared at every tournament since, missing only 1991.',
+        },
+        fact: (country) => `${country.name}’s national team has played at the Rugby World Cup.`,
+      },
+      {
+        id: 'chess-grandmaster',
+        prompt: 'Name a country that has a chess grandmaster.',
+        clue: 'A chess grandmaster.',
+        scope: 'A grandmaster on the FIDE December 2026 list. England and Scotland count for the United Kingdom. The Faroe Islands count for Denmark. Chinese Taipei counts for Taiwan.',
+        kind: 'country',
+        pick: (country) => CHESS_GRANDMASTER.has(country.id),
+        extraAliases: {
+          GBR: ['England', 'Scotland'],
+          DNK: ['Faroe Islands', 'Faroes'],
+          TWN: ['Chinese Taipei'],
+        },
+        tierOverrides: {
+          AUS: 0, BRA: 0, CAN: 0, CHN: 0, FRA: 0, IND: 0, ITA: 0, MEX: 0, NOR: 0, POL: 0, RUS: 0, KOR: 0, ESP: 0, GBR: 0, USA: 0,
+          DZA: 1, ARG: 1, AUT: 1, BGD: 1, BEL: 1, BOL: 1, BGR: 1, CHL: 1, CUB: 1, CZE: 1, DNK: 1, ECU: 1, EGY: 1, FIN: 1, DEU: 1, GRC: 1, HUN: 1, IDN: 1, IRL: 1, ISR: 1, MYS: 1, NLD: 1, NZL: 1, PER: 1, PHL: 1, PRT: 1, ROU: 1, SGP: 1, ZAF: 1, SWE: 1, CHE: 1, TUR: 1, UKR: 1, ARE: 1, VEN: 1, VNM: 1,
+          ALB: 2, ARM: 2, AZE: 2, BLR: 2, BIH: 2, COL: 2, CRI: 2, HRV: 2, CYP: 2, DOM: 2, GEO: 2, ISL: 2, IRN: 2, JOR: 2, KAZ: 2, LTU: 2, MNG: 2, MAR: 2, PRY: 2, QAT: 2, SEN: 2, SRB: 2, SVK: 2, TWN: 2, TJK: 2, TUN: 2, TKM: 2, URY: 2, UZB: 2, ZMB: 2,
+          EST: 3, LVA: 3, MDA: 3, MCO: 3, MKD: 3, SVN: 3,
+          AND: 4, MNE: 4,
+        },
+        terrarumNotes: {
+          AND: 'Óscar de la Riva Aguado has represented Andorra as a chess grandmaster since receiving the title in 2004.',
+          MNE: 'Nikola Djukic became a chess grandmaster in 2005 and represents Montenegro.',
+        },
+        fact: (country) => `${country.name} has a chess grandmaster.`,
+      },
+    ],
+  },
 ]
 
 function withTier(answer: TableAnswer, tier: 0 | 1 | 2 | 3 | 4, aboutCapital: boolean): TableAnswer {
@@ -2990,6 +3147,7 @@ const MIXED_DAYS: readonly (readonly string[])[] = [
   ['flag-black', 'mi-filmed', 'nuclear-power', 'grows-beets', 'flag-triangle', 'mlb-player', 'wild-flamingo'],
   ['pacific', 'wild-reindeer', 'f1-host', 'grows-cranberries', 'metro-system', 'produces-nutmeg', 'christmas-summer'],
   ['capital-not-largest', 'wild-tiger', 'olympic-host', 'produces-olive-oil', 'grows-coffee', 'fast-filmed', 'portuguese-official'],
+  ['marvel-filmed', 'oscar-international', 'wimbledon-singles', 'unesco-dish', 'starts-c', 'rugby-world-cup', 'chess-grandmaster'],
 ]
 
 const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
@@ -3017,6 +3175,7 @@ const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
     'capital-island': ['GMB'],
     'peak-5000': ['TJK'],
   },
+  {},
   {},
   {},
   {},
