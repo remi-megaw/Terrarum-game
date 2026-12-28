@@ -101,7 +101,7 @@ describe('expeditions', () => {
     for (const chapter of CHAPTERS) {
       expect(chapter.legs).toHaveLength(7)
       for (const leg of chapter.legs) {
-        const minimum = leg.id === 'flag-no-rwb' ? 1 : leg.id === 'jurassic-filmed' ? 6 : leg.id === 'borders-germany' || leg.id === 'wild-reindeer' ? 9 : 10
+        const minimum = leg.id === 'flag-no-rwb' ? 1 : leg.id === 'borders-germany' || leg.id === 'wild-reindeer' ? 9 : 10
         expect(leg.answers.length).toBeGreaterThanOrEqual(minimum)
         expect(leg.answers.some((answer) => answer.id === leg.exampleId)).toBe(true)
         const terrarum = leg.answers.filter((answer) => answer.tier === 4)
@@ -228,13 +228,6 @@ describe('expeditions', () => {
           'starts-c',
           'rugby-world-cup',
           'chess-grandmaster',
-          'jurassic-filmed',
-          'palme-dor',
-          'davis-cup',
-          'wild-gorilla',
-          'starts-m',
-          'rome-settlement',
-          'islands-1000',
         ])
         if (!placedByHand.has(leg.id)) {
           expect(odyssey).toBe(Math.max(0, Math.min(count - terrarumCount - 1, odysseyWanted)))
@@ -1148,73 +1141,6 @@ describe('expeditions', () => {
     expect(day.legs[6].aside).toBeUndefined()
     expect(day.legs[6].answers.find((answer) => answer.countryId === 'AND')?.note).toContain('grandmaster')
     expect(day.legs[6].answers.find((answer) => answer.countryId === 'MNE')?.note).toContain('Djukic')
-  })
-
-  it('builds the December 28 journey', () => {
-    const day = dailyChapter(new Date('2026-12-28T17:00:00-05:00'))
-    expect(day.legs.map((leg) => leg.prompt)).toEqual([
-      'Name a country that was used to film the Jurassic Park series.',
-      'Name a country that has won the Palme d’Or.',
-      'Name a country that has won the Davis Cup.',
-      'Name a country that has wild gorillas.',
-      'Name a country that starts with M.',
-      'Name a country that contains a settlement named Rome or Roma.',
-      'Name a country that has at least 1,000 islands.',
-    ])
-    const tier = (leg: number, id: string) => day.legs[leg].answers.find((answer) => answer.countryId === id)?.tier
-    const has = (leg: number, id: string) => tier(leg, id) != null
-    expect(day.legs[0].answers).toHaveLength(6)
-    expect(has(0, 'USA')).toBe(true)
-    expect(has(0, 'NZL')).toBe(false)
-    expect(tier(0, 'CAN')).toBe(1)
-    expect(tier(0, 'THA')).toBe(2)
-    expect(tier(0, 'CHE')).toBe(3)
-    expect(tier(0, 'MLT')).toBe(4)
-    expect(day.legs[0].aside).toBe('Only the seven feature films count. A country that was only scouted, or that a scene was set in, does not count.')
-    expect(day.legs[0].answers.find((answer) => answer.countryId === 'MLT')?.note).toContain('Malta Film Studios')
-    expect(day.legs[1].answers).toHaveLength(29)
-    expect(has(1, 'BIH')).toBe(true)
-    expect(has(1, 'MEX')).toBe(false)
-    expect(tier(1, 'BIH')).toBe(4)
-    expect(tier(1, 'LUX')).toBe(3)
-    expect(day.legs[1].aside).toBeUndefined()
-    expect(day.legs[1].answers.find((answer) => answer.countryId === 'BIH')?.note).toContain('Palme d’Or')
-    expect(day.legs[2].answers).toHaveLength(17)
-    expect(has(2, 'NZL')).toBe(true)
-    expect(has(2, 'IND')).toBe(false)
-    expect(tier(2, 'HRV')).toBe(4)
-    expect(tier(2, 'CZE')).toBe(3)
-    expect(day.legs[2].aside).toBeUndefined()
-    expect(day.legs[2].answers.find((answer) => answer.countryId === 'HRV')?.note).toContain('2005')
-    expect(day.legs[3].answers).toHaveLength(10)
-    expect(has(3, 'CAF')).toBe(true)
-    expect(has(3, 'KEN')).toBe(false)
-    expect(tier(3, 'CAF')).toBe(4)
-    expect(day.legs[3].aside).toBe('Wild gorillas only. Zoo animals do not count.')
-    expect(day.legs[3].answers.find((answer) => answer.countryId === 'COG')?.label).toBe('Republic of the Congo')
-    expect(day.legs[4].answers).toHaveLength(18)
-    expect(has(4, 'MUS')).toBe(true)
-    expect(has(4, 'CAN')).toBe(false)
-    expect(tier(4, 'MUS')).toBe(4)
-    expect(tier(4, 'MHL')).toBe(3)
-    expect(tier(4, 'MRT')).toBe(2)
-    expect(tier(4, 'MOZ')).toBe(2)
-    expect(day.legs[4].aside).toBeUndefined()
-    expect(day.legs[4].answers.find((answer) => answer.countryId === 'MUS')?.note).toContain('starts with M')
-    expect(day.legs[5].answers).toHaveLength(15)
-    expect(has(5, 'LSO')).toBe(true)
-    expect(has(5, 'BRA')).toBe(false)
-    expect(tier(5, 'LSO')).toBe(4)
-    expect(tier(5, 'JAM')).toBe(3)
-    expect(day.legs[5].aside).toBeUndefined()
-    expect(day.legs[5].answers.find((answer) => answer.countryId === 'LSO')?.note).toContain('Roma in Lesotho')
-    expect(day.legs[6].answers).toHaveLength(30)
-    expect(has(6, 'MDV')).toBe(true)
-    expect(has(6, 'SLB')).toBe(false)
-    expect(tier(6, 'MDV')).toBe(4)
-    expect(tier(6, 'SAU')).toBe(3)
-    expect(day.legs[6].aside).toBeUndefined()
-    expect(day.legs[6].answers.find((answer) => answer.countryId === 'MDV')?.note).toContain('1,192')
   })
 
   it('keeps the first expedition open on the first unlock day and locks the rest', () => {

@@ -112,12 +112,6 @@ import {
   UNESCO_DISH,
   RUGBY_WORLD_CUP,
   CHESS_GRANDMASTER,
-  JURASSIC_FILMED,
-  PALME_DOR,
-  DAVIS_CUP,
-  WILD_GORILLA,
-  ROME_SETTLEMENT,
-  ISLANDS_1000,
 } from '../data/traits.ts'
 import { rarityByIndex } from './scoring.ts'
 import { TERRARUM_FACTS } from './terrarumFacts.ts'
@@ -3081,147 +3075,6 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
       },
     ],
   },
-  {
-    title: 'Journey',
-    legs: [
-      {
-        id: 'jurassic-filmed',
-        prompt: 'Name a country that was used to film the Jurassic Park series.',
-        clue: 'A Jurassic Park filming location.',
-        scope: 'One of the seven feature films was filmed in the country. A country that was only scouted, or that a scene was set in, does not count.',
-        aside: 'Only the seven feature films count. A country that was only scouted, or that a scene was set in, does not count.',
-        kind: 'country',
-        minAnswers: 6,
-        pick: (country) => JURASSIC_FILMED.has(country.id),
-        tierOverrides: {
-          GBR: 0, USA: 0,
-          CAN: 1,
-          THA: 2,
-          CHE: 3,
-          MLT: 4,
-        },
-        terrarumNotes: {
-          MLT: 'Jurassic World Dominion filmed its Valletta chase in Malta, and Rebirth filmed the Mosasaurus attack at Malta Film Studios.',
-        },
-        fact: (country) => `A Jurassic Park series film was filmed in ${country.name}.`,
-      },
-      {
-        id: 'palme-dor',
-        prompt: 'Name a country that has won the Palme d’Or.',
-        clue: 'A Palme d’Or winner.',
-        scope: 'Only years when the top prize was the Palme d’Or count. A co-production country listed for the winning film counts. A Soviet win counts for Russia, a West German win for Germany, and a Hong Kong win for China. The 1985 Yugoslav win counts for Bosnia and Herzegovina, and the 1995 Yugoslav win counts for Serbia.',
-        kind: 'country',
-        pick: (country) => PALME_DOR.has(country.id),
-        tierOverrides: {
-          BRA: 0, CHN: 0, FRA: 0, DEU: 0, ITA: 0, JPN: 0, RUS: 0, GBR: 0, USA: 0,
-          DZA: 1, AUS: 1, IRN: 1, POL: 1, KOR: 1, ESP: 1, THA: 1, TUR: 1,
-          AUT: 2, BEL: 2, DNK: 2, GRC: 2, IRL: 2, NOR: 2, ROU: 2, SWE: 2,
-          LUX: 3, NZL: 3, SRB: 3,
-          BIH: 4,
-        },
-        terrarumNotes: {
-          BIH: 'When Father Was Away on Business, produced by Sarajevo companies, won the Palme d’Or at Cannes in 1985.',
-        },
-        fact: (country) => `${country.name} has won the Palme d’Or.`,
-      },
-      {
-        id: 'davis-cup',
-        prompt: 'Name a country that has won the Davis Cup.',
-        clue: 'A Davis Cup champion.',
-        scope: 'Australasia counts for Australia and New Zealand. Czechoslovakia counts for Czechia. West Germany counts for Germany. British Isles and Great Britain count for the United Kingdom.',
-        kind: 'country',
-        pick: (country) => DAVIS_CUP.has(country.id),
-        tierOverrides: {
-          FRA: 0, DEU: 0, RUS: 0, GBR: 0, USA: 0,
-          CAN: 1, ITA: 1, ZAF: 1, ESP: 1,
-          ARG: 2, AUS: 2, SWE: 2, CHE: 2,
-          CZE: 3, NZL: 3, SRB: 3,
-          HRV: 4,
-        },
-        terrarumNotes: {
-          HRV: 'Croatia won its first Davis Cup in 2005, defeating Slovakia 3–2 in the final in Bratislava.',
-        },
-        fact: (country) => `${country.name} has won the Davis Cup.`,
-      },
-      {
-        id: 'wild-gorilla',
-        prompt: 'Name a country that has wild gorillas.',
-        clue: 'Wild gorillas.',
-        scope: 'Wild gorillas live in the country. Zoo animals do not count.',
-        aside: 'Wild gorillas only. Zoo animals do not count.',
-        kind: 'country',
-        pick: (country) => WILD_GORILLA.has(country.id),
-        tierOverrides: {
-          COD: 0, NGA: 0, UGA: 0,
-          AGO: 1, RWA: 1,
-          CMR: 2, COG: 2,
-          GNQ: 3, GAB: 3,
-          CAF: 4,
-        },
-        terrarumNotes: {
-          CAF: 'Western lowland gorillas live wild in the Dzanga-Sangha forest of the Central African Republic.',
-        },
-        fact: (country) => `Wild gorillas live in ${country.name}.`,
-      },
-      {
-        id: 'starts-m',
-        prompt: 'Name a country that starts with M.',
-        clue: 'The first letter of the English name.',
-        scope: 'The common English name.',
-        kind: 'country',
-        pick: (country) => named(country).startsWith('m'),
-        tierOverrides: {
-          MDG: 0, MYS: 0, MEX: 0, MAR: 0, MMR: 0,
-          MWI: 1, MLI: 1, MNG: 1,
-          MLT: 2, MRT: 2, MDA: 2, MCO: 2, MOZ: 2,
-          MDV: 3, MHL: 3, FSM: 3, MNE: 3,
-          MUS: 4,
-        },
-        terrarumNotes: {
-          MUS: 'Mauritius starts with M and is an island country in the Indian Ocean, east of Madagascar.',
-        },
-        fact: (country) => `${country.name} starts with M.`,
-      },
-      {
-        id: 'rome-settlement',
-        prompt: 'Name a country that contains a settlement named Rome or Roma.',
-        clue: 'A settlement named Rome or Roma.',
-        scope: 'The settlement must be named exactly Rome or Roma.',
-        kind: 'country',
-        pick: (country) => ROME_SETTLEMENT.has(country.id),
-        tierOverrides: {
-          IDN: 0, ITA: 0, MEX: 0, USA: 0,
-          AUS: 1, PER: 1, ZAF: 1, ESP: 1,
-          BEL: 2, NLD: 2, ROU: 2, SWE: 2,
-          JAM: 3, ZMB: 3,
-          LSO: 4,
-        },
-        terrarumNotes: {
-          LSO: 'Roma in Lesotho was founded in 1862 by Catholic missionaries and later housed the National University of Lesotho.',
-        },
-        fact: (country) => `${country.name} contains a settlement named Rome or Roma.`,
-      },
-      {
-        id: 'islands-1000',
-        prompt: 'Name a country that has at least 1,000 islands.',
-        clue: 'At least 1,000 islands.',
-        scope: 'The country has at least 1,000 islands.',
-        kind: 'country',
-        pick: (country) => ISLANDS_1000.has(country.id),
-        tierOverrides: {
-          BRA: 0, CHN: 0, IND: 0, IDN: 0, JPN: 0, MEX: 0, RUS: 0, GBR: 0, USA: 0,
-          AUS: 1, CAN: 1, EGY: 1, FRA: 1, PHL: 1, KOR: 1, THA: 1, VNM: 1,
-          CHL: 2, CUB: 2, FIN: 2, GRC: 2, PRK: 2, NOR: 2, SWE: 2,
-          HRV: 3, EST: 3, ISL: 3, LAO: 3, SAU: 3,
-          MDV: 4,
-        },
-        terrarumNotes: {
-          MDV: 'The Maldives has 1,192 islands across its atolls, and 187 of those islands are inhabited.',
-        },
-        fact: (country) => `${country.name} has at least 1,000 islands.`,
-      },
-    ],
-  },
 ]
 
 function withTier(answer: TableAnswer, tier: 0 | 1 | 2 | 3 | 4, aboutCapital: boolean): TableAnswer {
@@ -3295,7 +3148,6 @@ const MIXED_DAYS: readonly (readonly string[])[] = [
   ['pacific', 'wild-reindeer', 'f1-host', 'grows-cranberries', 'metro-system', 'produces-nutmeg', 'christmas-summer'],
   ['capital-not-largest', 'wild-tiger', 'olympic-host', 'produces-olive-oil', 'grows-coffee', 'fast-filmed', 'portuguese-official'],
   ['marvel-filmed', 'oscar-international', 'wimbledon-singles', 'unesco-dish', 'starts-c', 'rugby-world-cup', 'chess-grandmaster'],
-  ['jurassic-filmed', 'palme-dor', 'davis-cup', 'wild-gorilla', 'starts-m', 'rome-settlement', 'islands-1000'],
 ]
 
 const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
@@ -3323,7 +3175,6 @@ const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
     'capital-island': ['GMB'],
     'peak-5000': ['TJK'],
   },
-  {},
   {},
   {},
   {},
