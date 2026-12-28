@@ -1148,6 +1148,61 @@ export const CHESS_GRANDMASTER = setOf('chess-grandmaster', [
   'UZB', 'VEN', 'VNM', 'ZAF', 'ZMB',
 ])
 
+/**
+ * A Jurassic Park series feature film was filmed in the country.
+ * The seven films are Jurassic Park, The Lost World, Jurassic Park III,
+ * Jurassic World, Fallen Kingdom, Dominion, and Rebirth.
+ * A country that was only scouted, or that a scene was set in, does not count.
+ * Hawaii counts for the United States.
+ */
+export const JURASSIC_FILMED = setOf('jurassic-filmed', [
+  'CAN', 'CHE', 'GBR', 'MLT', 'THA', 'USA',
+])
+
+/**
+ * The country won the Palme d’Or. Only years when the top prize was the Palme d’Or count.
+ * A co-production country listed for the winning film counts.
+ * A Soviet win counts for Russia, a West German win for Germany, and a Hong Kong win for China.
+ * The 1985 Yugoslav win counts for Bosnia and Herzegovina. The 1995 Yugoslav win counts for Serbia.
+ */
+export const PALME_DOR = setOf('palme-dor', [
+  'AUS', 'AUT', 'BEL', 'BIH', 'BRA', 'CHN', 'DEU', 'DNK', 'DZA', 'ESP', 'FRA', 'GBR', 'GRC',
+  'IRL', 'IRN', 'ITA', 'JPN', 'KOR', 'LUX', 'NOR', 'NZL', 'POL', 'ROU', 'RUS', 'SRB', 'SWE',
+  'THA', 'TUR', 'USA',
+])
+
+/**
+ * The country won the Davis Cup.
+ * Australasia counts for Australia and New Zealand. Czechoslovakia counts for Czechia.
+ * West Germany counts for Germany. British Isles and Great Britain count for the United Kingdom.
+ */
+export const DAVIS_CUP = setOf('davis-cup', [
+  'ARG', 'AUS', 'CAN', 'CHE', 'CZE', 'DEU', 'ESP', 'FRA', 'GBR', 'HRV', 'ITA', 'NZL', 'RUS',
+  'SRB', 'SWE', 'USA', 'ZAF',
+])
+
+/** Wild gorillas live in the country. Zoo animals do not count. */
+export const WILD_GORILLA = setOf('wild-gorilla', [
+  'AGO', 'CAF', 'CMR', 'COD', 'COG', 'GAB', 'GNQ', 'NGA', 'RWA', 'UGA',
+])
+
+/**
+ * The country contains a settlement named exactly Rome or Roma.
+ */
+export const ROME_SETTLEMENT = setOf('rome-settlement', [
+  'AUS', 'BEL', 'ESP', 'IDN', 'ITA', 'JAM', 'LSO', 'MEX', 'NLD', 'PER', 'ROU', 'SWE', 'USA',
+  'ZAF', 'ZMB',
+])
+
+/**
+ * The country has at least 1,000 islands on Wikipedia’s list of countries by number of islands.
+ */
+export const ISLANDS_1000 = setOf('islands-1000', [
+  'AUS', 'BRA', 'CAN', 'CHL', 'CHN', 'CUB', 'EGY', 'EST', 'FIN', 'FRA', 'GBR', 'GRC', 'HRV',
+  'IDN', 'IND', 'ISL', 'JPN', 'KOR', 'LAO', 'MDV', 'MEX', 'NOR', 'PHL', 'PRK', 'RUS', 'SAU',
+  'SWE', 'THA', 'USA', 'VNM',
+])
+
 export const WILD_FLAMINGO = setOf('wild-flamingo', [
   'AFG', 'AGO', 'ARE', 'ARG', 'ARM', 'AZE', 'BDI', 'BGD', 'BHR', 'BHS', 'BOL', 'BRA', 'BWA', 'CHL',
   'CMR', 'COD', 'COL', 'COM', 'CPV', 'CUB', 'CYP', 'DJI', 'DOM', 'DZA', 'ECU', 'EGY', 'ERI', 'ESP',
