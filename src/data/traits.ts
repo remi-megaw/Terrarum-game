@@ -1203,6 +1203,61 @@ export const ISLANDS_1000 = setOf('islands-1000', [
   'SWE', 'THA', 'USA', 'VNM',
 ])
 
+/**
+ * A royal palace still used by a reigning monarch.
+ * A former palace, or a palace kept only as a museum, does not count.
+ */
+export const ROYAL_PALACE = setOf('royal-palace', [
+  'ARE', 'BEL', 'BHR', 'BRN', 'BTN', 'DNK', 'ESP', 'GBR', 'JOR', 'JPN', 'KHM', 'KWT', 'LIE',
+  'LSO', 'LUX', 'MAR', 'MCO', 'MYS', 'NLD', 'NOR', 'OMN', 'QAT', 'SAU', 'SWE', 'SWZ', 'THA',
+  'TON',
+])
+
+/**
+ * A Tour de France general-classification winner, by the country the rider represented.
+ * Team nationality and a stage win alone do not count.
+ */
+export const TOUR_DE_FRANCE = setOf('tour-de-france', [
+  'AUS', 'BEL', 'CHE', 'COL', 'DEU', 'DNK', 'ESP', 'FRA', 'GBR', 'IRL', 'ITA', 'LUX', 'NLD',
+  'SVN', 'USA',
+])
+
+/**
+ * The country lies in at least three of the four hemispheres, counting overseas territories.
+ * Crossing the equator, the prime meridian, or the 180th meridian can place a country
+ * in a further hemisphere.
+ */
+export const THREE_HEMISPHERES = setOf('three-hemispheres', [
+  'BFA', 'BRA', 'COD', 'COG', 'COL', 'DNK', 'DZA', 'ECU', 'ESP', 'FJI', 'FRA', 'GAB', 'GBR',
+  'GHA', 'GNQ', 'IDN', 'KEN', 'KIR', 'MDV', 'MLI', 'NLD', 'NOR', 'NZL', 'RUS', 'SOM', 'STP',
+  'TGO', 'UGA', 'USA',
+])
+
+/**
+ * Hosted a Winter Olympic Games that was held, through Milano Cortina 2026.
+ * Sarajevo 1984 counts for Bosnia and Herzegovina. A cancelled Games does not count.
+ */
+export const WINTER_OLYMPICS_HOST = setOf('winter-olympics-host', [
+  'AUT', 'BIH', 'CAN', 'CHE', 'CHN', 'DEU', 'FRA', 'ITA', 'JPN', 'KOR', 'NOR', 'RUS', 'USA',
+])
+
+/**
+ * An ancient Roman amphitheater on the country’s land.
+ * A Roman theatre does not count. The building has to be an amphitheater.
+ */
+export const ROMAN_AMPHITHEATER = setOf('roman-amphitheater', [
+  'ALB', 'AUT', 'BGR', 'CHE', 'CYP', 'DEU', 'DZA', 'ESP', 'FRA', 'GBR', 'GRC', 'HRV', 'HUN',
+  'ISR', 'ITA', 'LBY', 'MAR', 'PRT', 'PSE', 'ROU', 'SRB', 'SYR', 'TUN', 'TUR',
+])
+
+/**
+ * An ancient pyramid, including stepped temple pyramids outside Egypt.
+ * A modern pyramid-shaped building does not count.
+ */
+export const ANCIENT_PYRAMID = setOf('ancient-pyramid', [
+  'BLZ', 'BOL', 'CHN', 'EGY', 'GTM', 'HND', 'IDN', 'ITA', 'KHM', 'MEX', 'PER', 'SDN', 'SLV',
+])
+
 export const WILD_FLAMINGO = setOf('wild-flamingo', [
   'AFG', 'AGO', 'ARE', 'ARG', 'ARM', 'AZE', 'BDI', 'BGD', 'BHR', 'BHS', 'BOL', 'BRA', 'BWA', 'CHL',
   'CMR', 'COD', 'COL', 'COM', 'CPV', 'CUB', 'CYP', 'DJI', 'DOM', 'DZA', 'ECU', 'EGY', 'ERI', 'ESP',

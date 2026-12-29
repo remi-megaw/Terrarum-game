@@ -118,6 +118,12 @@ import {
   WILD_GORILLA,
   ROME_SETTLEMENT,
   ISLANDS_1000,
+  ROYAL_PALACE,
+  TOUR_DE_FRANCE,
+  THREE_HEMISPHERES,
+  WINTER_OLYMPICS_HOST,
+  ROMAN_AMPHITHEATER,
+  ANCIENT_PYRAMID,
 } from '../data/traits.ts'
 import { rarityByIndex } from './scoring.ts'
 import { TERRARUM_FACTS } from './terrarumFacts.ts'
@@ -3222,6 +3228,148 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
       },
     ],
   },
+  {
+    title: 'Journey',
+    legs: [
+      {
+        id: 'royal-palace',
+        prompt: 'Name a country that has a royal palace.',
+        clue: 'A palace still used by a reigning monarch.',
+        scope: 'Only a palace still used by a reigning monarch counts. Former palaces do not count.',
+        aside: 'Only a palace still used by a reigning monarch counts.',
+        kind: 'country',
+        pick: (country) => ROYAL_PALACE.has(country.id),
+        tierOverrides: {
+          JPN: 0, MYS: 0, MAR: 0, NLD: 0, SAU: 0, ESP: 0, THA: 0, GBR: 0,
+          BEL: 1, DNK: 1, KWT: 1, LUX: 1, NOR: 1, QAT: 1, SWE: 1, ARE: 1,
+          BTN: 2, BRN: 2, KHM: 2, JOR: 2, MCO: 2, OMN: 2,
+          BHR: 3, LSO: 3, LIE: 3, TON: 3,
+          SWZ: 4,
+        },
+        terrarumNotes: {
+          SWZ: 'King Mswati III uses Lozitha Palace in Eswatini for official receptions.',
+        },
+        fact: (country) => `${country.name} has a royal palace still used by a reigning monarch.`,
+      },
+      {
+        id: 'tour-de-france',
+        prompt: 'Name a country that has produced a Tour de France winner.',
+        clue: 'A Tour de France winner.',
+        scope: 'The rider represented the country when winning the Tour de France general classification.',
+        kind: 'country',
+        pick: (country) => TOUR_DE_FRANCE.has(country.id),
+        tierOverrides: {
+          FRA: 0, DEU: 0, GBR: 0, USA: 0,
+          AUS: 1, COL: 1, ITA: 1, ESP: 1,
+          BEL: 2, IRL: 2, NLD: 2, CHE: 2,
+          DNK: 3, LUX: 3,
+          SVN: 4,
+        },
+        terrarumNotes: {
+          SVN: 'Tadej Pogačar won the Tour de France for Slovenia in 2020, 2021, 2024, 2025, and 2026.',
+        },
+        fact: (country) => `${country.name} has produced a Tour de France winner.`,
+      },
+      {
+        id: 'three-hemispheres',
+        prompt: 'Name a country that lies in at least three of the four hemispheres, including its overseas territories.',
+        clue: 'Land in at least three hemispheres.',
+        scope: 'Overseas territories count. A country can qualify by crossing the equator, the prime meridian, or the 180th meridian.',
+        aside: 'Overseas territories count, and a country can qualify by crossing the equator, the prime meridian, or the 180th meridian.',
+        kind: 'country',
+        pick: (country) => THREE_HEMISPHERES.has(country.id),
+        tierOverrides: {
+          BRA: 0, COL: 0, FRA: 0, IDN: 0, KEN: 0, RUS: 0, ESP: 0, GBR: 0, USA: 0,
+          DZA: 1, DNK: 1, ECU: 1, GHA: 1, NLD: 1, NZL: 1, NOR: 1, UGA: 1,
+          BFA: 2, COD: 2, FJI: 2, MDV: 2, MLI: 2, COG: 2, SOM: 2,
+          GNQ: 3, GAB: 3, STP: 3, TGO: 3,
+          KIR: 4,
+        },
+        terrarumNotes: {
+          KIR: 'Kiribati is the only country whose own islands lie in all four hemispheres.',
+        },
+        fact: (country) => `${country.name} lies in at least three of the four hemispheres.`,
+      },
+      {
+        id: 'winter-olympics-host',
+        prompt: 'Name a country that has hosted the Winter Olympics.',
+        clue: 'A Winter Olympics host.',
+        scope: 'Only Games already held, through 2026. Sarajevo counts for Bosnia and Herzegovina.',
+        kind: 'country',
+        pick: (country) => WINTER_OLYMPICS_HOST.has(country.id),
+        tierOverrides: {
+          CHN: 0, JPN: 0, RUS: 0, USA: 0,
+          FRA: 1, DEU: 1, ITA: 1,
+          CAN: 2, KOR: 2, CHE: 2,
+          AUT: 3, NOR: 3,
+          BIH: 4,
+        },
+        terrarumNotes: {
+          BIH: 'Sarajevo hosted the 1984 Winter Olympics and is in Bosnia and Herzegovina.',
+        },
+        fact: (country) => `${country.name} has hosted the Winter Olympics.`,
+      },
+      {
+        id: 'starts-b',
+        prompt: 'Name a country that starts with B.',
+        clue: 'The first letter of the English name.',
+        scope: 'The common English name.',
+        kind: 'country',
+        pick: (country) => named(country).startsWith('b'),
+        tierOverrides: {
+          BGD: 0, BEL: 0, BOL: 0, BRA: 0, BGR: 0,
+          BHR: 1, BLR: 1, BIH: 1, BWA: 1,
+          BRB: 2, BEN: 2, BRN: 2, BFA: 2,
+          BLZ: 3, BTN: 3, BHS: 3,
+          BDI: 4,
+        },
+        terrarumNotes: {
+          BDI: 'Burundi lies on the northeastern shore of Lake Tanganyika.',
+        },
+        fact: (country) => `${country.name} starts with B.`,
+      },
+      {
+        id: 'roman-amphitheater',
+        prompt: 'Name a country that has an ancient Roman amphitheater.',
+        clue: 'An ancient Roman amphitheater.',
+        scope: 'A Roman theatre does not count. The building has to be an amphitheater.',
+        aside: 'A Roman theatre does not count. The building has to be an amphitheater.',
+        kind: 'country',
+        pick: (country) => ROMAN_AMPHITHEATER.has(country.id),
+        tierOverrides: {
+          FRA: 0, DEU: 0, ITA: 0, MAR: 0, ESP: 0, TUR: 0, GBR: 0,
+          DZA: 1, AUT: 1, GRC: 1, ISR: 1, PRT: 1, ROU: 1, CHE: 1,
+          BGR: 2, HRV: 2, HUN: 2, LBY: 2, SRB: 2, SYR: 2,
+          ALB: 3, PSE: 3, TUN: 3,
+          CYP: 4,
+        },
+        terrarumNotes: {
+          CYP: 'Salamis in Cyprus has the excavated remains of a Roman amphitheatre.',
+        },
+        fact: (country) => `${country.name} has an ancient Roman amphitheater.`,
+      },
+      {
+        id: 'ancient-pyramid',
+        prompt: 'Name a country that has an ancient pyramid.',
+        clue: 'An ancient pyramid.',
+        scope: 'Ancient pyramids outside Egypt count, including stepped temple pyramids.',
+        aside: 'Ancient pyramids outside Egypt count, including stepped temple pyramids.',
+        kind: 'country',
+        pick: (country) => ANCIENT_PYRAMID.has(country.id),
+        tierOverrides: {
+          CHN: 0, EGY: 0, IDN: 0, MEX: 0,
+          ITA: 1, PER: 1, SDN: 1,
+          BOL: 2, KHM: 2, GTM: 2,
+          BLZ: 3, HND: 3,
+          SLV: 4,
+        },
+        terrarumNotes: {
+          SLV: 'Tazumal in El Salvador has a stepped Maya pyramid known as Structure 1.',
+        },
+        fact: (country) => `${country.name} has an ancient pyramid.`,
+      },
+    ],
+  },
 ]
 
 function withTier(answer: TableAnswer, tier: 0 | 1 | 2 | 3 | 4, aboutCapital: boolean): TableAnswer {
@@ -3296,6 +3444,7 @@ const MIXED_DAYS: readonly (readonly string[])[] = [
   ['capital-not-largest', 'wild-tiger', 'olympic-host', 'produces-olive-oil', 'grows-coffee', 'fast-filmed', 'portuguese-official'],
   ['marvel-filmed', 'oscar-international', 'wimbledon-singles', 'unesco-dish', 'starts-c', 'rugby-world-cup', 'chess-grandmaster'],
   ['jurassic-filmed', 'palme-dor', 'davis-cup', 'wild-gorilla', 'starts-m', 'rome-settlement', 'islands-1000'],
+  ['royal-palace', 'tour-de-france', 'three-hemispheres', 'winter-olympics-host', 'starts-b', 'roman-amphitheater', 'ancient-pyramid'],
 ]
 
 const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
@@ -3323,6 +3472,7 @@ const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
     'capital-island': ['GMB'],
     'peak-5000': ['TJK'],
   },
+  {},
   {},
   {},
   {},

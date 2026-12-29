@@ -235,6 +235,13 @@ describe('expeditions', () => {
           'starts-m',
           'rome-settlement',
           'islands-1000',
+          'royal-palace',
+          'tour-de-france',
+          'three-hemispheres',
+          'winter-olympics-host',
+          'starts-b',
+          'roman-amphitheater',
+          'ancient-pyramid',
         ])
         if (!placedByHand.has(leg.id)) {
           expect(odyssey).toBe(Math.max(0, Math.min(count - terrarumCount - 1, odysseyWanted)))
@@ -1215,6 +1222,126 @@ describe('expeditions', () => {
     expect(tier(6, 'SAU')).toBe(3)
     expect(day.legs[6].aside).toBeUndefined()
     expect(day.legs[6].answers.find((answer) => answer.countryId === 'MDV')?.note).toContain('1,192')
+  })
+
+  it('builds the December 29 journey', () => {
+    const day = dailyChapter(new Date('2026-12-29T17:00:00-05:00'))
+    expect(day.legs.map((leg) => leg.prompt)).toEqual([
+      'Name a country that has a royal palace.',
+      'Name a country that has produced a Tour de France winner.',
+      'Name a country that lies in at least three of the four hemispheres, including its overseas territories.',
+      'Name a country that has hosted the Winter Olympics.',
+      'Name a country that starts with B.',
+      'Name a country that has an ancient Roman amphitheater.',
+      'Name a country that has an ancient pyramid.',
+    ])
+    const tier = (leg: number, id: string) => day.legs[leg].answers.find((answer) => answer.countryId === id)?.tier
+    const has = (leg: number, id: string) => tier(leg, id) != null
+    const terrarum = day.legs.map((leg) =>
+      leg.answers
+        .filter((answer) => answer.tier === 4)
+        .map((answer) => answer.countryId)
+        .sort(),
+    )
+    expect(terrarum).toEqual([['SWZ'], ['SVN'], ['KIR'], ['BIH'], ['BDI'], ['CYP'], ['SLV']])
+    expect(new Set(terrarum.flat()).size).toBe(7)
+    for (const leg of day.legs) {
+      for (const answer of leg.answers.filter((item) => item.tier === 4)) {
+        expect(answer.note.length).toBeGreaterThan(30)
+        expect(answer.note.toLowerCase()).not.toContain('capital of')
+      }
+    }
+    expect(day.legs[0].answers).toHaveLength(27)
+    expect(has(0, 'GBR')).toBe(true)
+    expect(has(0, 'CAN')).toBe(false)
+    expect(tier(0, 'JPN')).toBe(0)
+    expect(tier(0, 'BEL')).toBe(1)
+    expect(tier(0, 'BTN')).toBe(2)
+    expect(tier(0, 'LIE')).toBe(3)
+    expect(tier(0, 'SWZ')).toBe(4)
+    expect(day.legs[0].aside).toBe('Only a palace still used by a reigning monarch counts.')
+    expect(day.legs[0].answers.find((answer) => answer.countryId === 'SWZ')?.note).toBe(
+      'King Mswati III uses Lozitha Palace in Eswatini for official receptions.',
+    )
+    expect(day.legs[1].answers).toHaveLength(15)
+    expect(has(1, 'FRA')).toBe(true)
+    expect(has(1, 'POL')).toBe(false)
+    expect(tier(1, 'USA')).toBe(0)
+    expect(tier(1, 'COL')).toBe(1)
+    expect(tier(1, 'IRL')).toBe(2)
+    expect(tier(1, 'LUX')).toBe(3)
+    expect(tier(1, 'SVN')).toBe(4)
+    expect(day.legs[1].aside).toBeUndefined()
+    expect(day.legs[1].answers.find((answer) => answer.countryId === 'SVN')?.note).toBe(
+      'Tadej Pogačar won the Tour de France for Slovenia in 2020, 2021, 2024, 2025, and 2026.',
+    )
+    expect(day.legs[2].answers).toHaveLength(29)
+    expect(has(2, 'FRA')).toBe(true)
+    expect(has(2, 'BRA')).toBe(true)
+    expect(has(2, 'AUS')).toBe(false)
+    expect(tier(2, 'USA')).toBe(0)
+    expect(tier(2, 'NZL')).toBe(1)
+    expect(tier(2, 'COD')).toBe(2)
+    expect(tier(2, 'COG')).toBe(2)
+    expect(tier(2, 'STP')).toBe(3)
+    expect(tier(2, 'KIR')).toBe(4)
+    expect(day.legs[2].aside).toBe(
+      'Overseas territories count, and a country can qualify by crossing the equator, the prime meridian, or the 180th meridian.',
+    )
+    expect(day.legs[2].answers.find((answer) => answer.countryId === 'COG')?.label).toBe('Republic of the Congo')
+    expect(day.legs[2].answers.find((answer) => answer.countryId === 'KIR')?.note).toBe(
+      'Kiribati is the only country whose own islands lie in all four hemispheres.',
+    )
+    expect(day.legs[3].answers).toHaveLength(13)
+    expect(has(3, 'BIH')).toBe(true)
+    expect(has(3, 'SWE')).toBe(false)
+    expect(tier(3, 'USA')).toBe(0)
+    expect(tier(3, 'ITA')).toBe(1)
+    expect(tier(3, 'CAN')).toBe(2)
+    expect(tier(3, 'NOR')).toBe(3)
+    expect(tier(3, 'BIH')).toBe(4)
+    expect(day.legs[3].aside).toBeUndefined()
+    expect(day.legs[3].answers.find((answer) => answer.countryId === 'BIH')?.note).toBe(
+      'Sarajevo hosted the 1984 Winter Olympics and is in Bosnia and Herzegovina.',
+    )
+    expect(day.legs[4].answers).toHaveLength(17)
+    expect(has(4, 'BRA')).toBe(true)
+    expect(has(4, 'CAN')).toBe(false)
+    expect(tier(4, 'BGD')).toBe(0)
+    expect(tier(4, 'BIH')).toBe(1)
+    expect(tier(4, 'BRN')).toBe(2)
+    expect(tier(4, 'BHS')).toBe(3)
+    expect(tier(4, 'BDI')).toBe(4)
+    expect(day.legs[4].aside).toBeUndefined()
+    expect(day.legs[4].answers.find((answer) => answer.countryId === 'BHS')?.label).toBe('The Bahamas')
+    expect(day.legs[4].answers.find((answer) => answer.countryId === 'BDI')?.note).toBe(
+      'Burundi lies on the northeastern shore of Lake Tanganyika.',
+    )
+    expect(day.legs[5].answers).toHaveLength(24)
+    expect(has(5, 'ITA')).toBe(true)
+    expect(has(5, 'EGY')).toBe(false)
+    expect(tier(5, 'TUR')).toBe(0)
+    expect(tier(5, 'GRC')).toBe(1)
+    expect(tier(5, 'HRV')).toBe(2)
+    expect(tier(5, 'PSE')).toBe(3)
+    expect(tier(5, 'CYP')).toBe(4)
+    expect(day.legs[5].aside).toBe('A Roman theatre does not count. The building has to be an amphitheater.')
+    expect(day.legs[5].answers.find((answer) => answer.countryId === 'CYP')?.note).toBe(
+      'Salamis in Cyprus has the excavated remains of a Roman amphitheatre.',
+    )
+    expect(day.legs[6].answers).toHaveLength(13)
+    expect(has(6, 'EGY')).toBe(true)
+    expect(has(6, 'SDN')).toBe(true)
+    expect(has(6, 'GRC')).toBe(false)
+    expect(tier(6, 'MEX')).toBe(0)
+    expect(tier(6, 'PER')).toBe(1)
+    expect(tier(6, 'GTM')).toBe(2)
+    expect(tier(6, 'HND')).toBe(3)
+    expect(tier(6, 'SLV')).toBe(4)
+    expect(day.legs[6].aside).toBe('Ancient pyramids outside Egypt count, including stepped temple pyramids.')
+    expect(day.legs[6].answers.find((answer) => answer.countryId === 'SLV')?.note).toBe(
+      'Tazumal in El Salvador has a stepped Maya pyramid known as Structure 1.',
+    )
   })
 
   it('keeps the first expedition open on the first unlock day and locks the rest', () => {
