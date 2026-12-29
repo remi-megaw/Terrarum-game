@@ -115,6 +115,8 @@ indexByIso.set('KOS', indexByIso.get('UNK') ?? 0)
 // Natural Earth uses SDS for South Sudan and SAH for Western Sahara.
 indexByIso.set('SDS', indexByIso.get('SSD') ?? 0)
 indexByIso.set('SAH', indexByIso.get('MAR') ?? 0)
+// Greenland is not a playable country. Paint it as Denmark, matching gameplay.
+indexByIso.set('GRL', indexByIso.get('DNK') ?? 0)
 
 const grid = new Uint8Array(WIDTH * HEIGHT)
 

@@ -7,13 +7,27 @@ const CONTINENTS: ContinentName[] = ['Africa', 'Asia', 'Europe', 'North America'
 const WORLD_FRAME = { x: 0, y: 0, w: COUNTRY_MAP_WIDTH, h: COUNTRY_MAP_HEIGHT }
 const continentFrames = new Map<ContinentName, { x: number; y: number; w: number; h: number }>()
 
+function countryAtMapIndex(index: number) {
+  const countryIndex = COUNTRY_MAP[index]
+  if (!countryIndex) return null
+  return COUNTRIES[countryIndex - 1] ?? null
+}
+
+function continentAtMapIndex(index: number): ContinentName | null {
+  const country = countryAtMapIndex(index)
+  if (!country) return null
+  const lon = (((index % COUNTRY_MAP_WIDTH) + 0.5) / COUNTRY_MAP_WIDTH) * 360 - 180
+  // Greenland is painted as Denmark, but it sits in North America.
+  if (country.id === 'DNK' && lon < -10) return 'North America'
+  return country.continent
+}
+
 function landFrame(continent: ContinentName) {
   const columns = new Uint8Array(COUNTRY_MAP_WIDTH)
   let minY = COUNTRY_MAP_HEIGHT
   let maxY = 0
   for (let index = 0; index < COUNTRY_MAP.length; index += 1) {
-    const countryIndex = COUNTRY_MAP[index]
-    if (!countryIndex || COUNTRIES[countryIndex - 1]?.continent !== continent) continue
+    if (continentAtMapIndex(index) !== continent) continue
     columns[index % COUNTRY_MAP_WIDTH] = 1
     const y = Math.floor(index / COUNTRY_MAP_WIDTH)
     if (y < minY) minY = y
@@ -84,16 +98,15 @@ function paintPassportMap(canvas: HTMLCanvasElement, continent: ContinentName | 
     for (let x = 0; x < frame.w; x += 1) {
       const mapX = (frame.x + x) % COUNTRY_MAP_WIDTH
       const index = (frame.y + y) * COUNTRY_MAP_WIDTH + mapX
-      const countryIndex = COUNTRY_MAP[index]
+      const country = countryAtMapIndex(index)
       const offset = (y * frame.w + x) * 4
-      if (!countryIndex) {
+      if (!country) {
         image.data[offset] = 36
         image.data[offset + 1] = 104
         image.data[offset + 2] = 158
       } else {
-        const country = COUNTRIES[countryIndex - 1]
-        const inView = !continent || country?.continent === continent
-        const known = country ? found.has(country.id) : false
+        const inView = !continent || continentAtMapIndex(index) === continent
+        const known = found.has(country.id)
         if (!inView) {
           image.data[offset] = 48
           image.data[offset + 1] = 56
