@@ -1258,6 +1258,57 @@ export const ANCIENT_PYRAMID = setOf('ancient-pyramid', [
   'BLZ', 'BOL', 'CHN', 'EGY', 'GTM', 'HND', 'IDN', 'ITA', 'KHM', 'MEX', 'PER', 'SDN', 'SLV',
 ])
 
+/**
+ * The Danube’s main course flows through the country or along its border.
+ * A tributary alone does not count.
+ */
+export const DANUBE = setOf('danube', [
+  'AUT', 'BGR', 'DEU', 'HRV', 'HUN', 'MDA', 'ROU', 'SRB', 'SVK', 'UKR',
+])
+
+/**
+ * An individual sovereign member of the G20 in 2025.
+ * The European Union and the African Union are organizations, not country answers.
+ */
+export const G20_2025 = setOf('g20-2025', [
+  'ARG', 'AUS', 'BRA', 'CAN', 'CHN', 'DEU', 'FRA', 'GBR', 'IDN', 'IND', 'ITA', 'JPN', 'KOR',
+  'MEX', 'RUS', 'SAU', 'TUR', 'USA', 'ZAF',
+])
+
+/**
+ * One of the 17 countries in the standard megadiverse biodiversity classification.
+ * The separate Like-Minded Megadiverse Countries group is not this list.
+ */
+export const MEGADIVERSE = setOf('megadiverse', [
+  'AUS', 'BRA', 'CHN', 'COD', 'COL', 'ECU', 'IDN', 'IND', 'MDG', 'MEX', 'MYS', 'PER', 'PHL',
+  'PNG', 'USA', 'VEN', 'ZAF',
+])
+
+/**
+ * The national flag shows at least five distinct star motifs outside a coat of arms or seal.
+ * Cropped stars still count. Five complete stars are enough.
+ */
+export const FLAG_FIVE_STARS = setOf('flag-five-stars', [
+  'AUS', 'BIH', 'BRA', 'CHN', 'CPV', 'DMA', 'GRD', 'HND', 'PNG', 'SGP', 'SLB', 'TJK', 'TKM',
+  'TUV', 'UNK', 'USA', 'UZB', 'VEN', 'WSM',
+])
+
+/**
+ * A wild jaguar population in an established range state.
+ * French Guiana counts for France. The United States, El Salvador, and Uruguay do not count.
+ */
+export const WILD_JAGUAR = setOf('wild-jaguar', [
+  'ARG', 'BLZ', 'BOL', 'BRA', 'COL', 'CRI', 'ECU', 'FRA', 'GTM', 'GUY', 'HND', 'MEX', 'NIC',
+  'PAN', 'PER', 'PRY', 'SUR', 'VEN',
+])
+
+/**
+ * One of the six countries designated by the Coral Triangle Initiative.
+ */
+export const CORAL_TRIANGLE = setOf('coral-triangle', [
+  'IDN', 'MYS', 'PHL', 'PNG', 'SLB', 'TLS',
+])
+
 export const WILD_FLAMINGO = setOf('wild-flamingo', [
   'AFG', 'AGO', 'ARE', 'ARG', 'ARM', 'AZE', 'BDI', 'BGD', 'BHR', 'BHS', 'BOL', 'BRA', 'BWA', 'CHL',
   'CMR', 'COD', 'COL', 'COM', 'CPV', 'CUB', 'CYP', 'DJI', 'DOM', 'DZA', 'ECU', 'EGY', 'ERI', 'ESP',

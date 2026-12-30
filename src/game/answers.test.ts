@@ -101,7 +101,7 @@ describe('expeditions', () => {
     for (const chapter of CHAPTERS) {
       expect(chapter.legs).toHaveLength(7)
       for (const leg of chapter.legs) {
-        const minimum = leg.id === 'flag-no-rwb' ? 1 : leg.id === 'jurassic-filmed' ? 6 : leg.id === 'borders-germany' || leg.id === 'wild-reindeer' ? 9 : 10
+        const minimum = leg.id === 'flag-no-rwb' ? 1 : leg.id === 'jurassic-filmed' || leg.id === 'coral-triangle' ? 6 : leg.id === 'borders-germany' || leg.id === 'wild-reindeer' ? 9 : 10
         expect(leg.answers.length).toBeGreaterThanOrEqual(minimum)
         expect(leg.answers.some((answer) => answer.id === leg.exampleId)).toBe(true)
         const terrarum = leg.answers.filter((answer) => answer.tier === 4)
@@ -242,6 +242,13 @@ describe('expeditions', () => {
           'starts-b',
           'roman-amphitheater',
           'ancient-pyramid',
+          'danube',
+          'capital-p',
+          'g20-2025',
+          'megadiverse',
+          'flag-five-stars',
+          'wild-jaguar',
+          'coral-triangle',
         ])
         if (!placedByHand.has(leg.id)) {
           expect(odyssey).toBe(Math.max(0, Math.min(count - terrarumCount - 1, odysseyWanted)))
@@ -1341,6 +1348,108 @@ describe('expeditions', () => {
     expect(day.legs[6].aside).toBe('Ancient pyramids outside Egypt count, including stepped temple pyramids.')
     expect(day.legs[6].answers.find((answer) => answer.countryId === 'SLV')?.note).toBe(
       'Tazumal in El Salvador has a stepped Maya pyramid known as Structure 1.',
+    )
+  })
+
+  it('builds the December 30 journey', () => {
+    const day = dailyChapter(new Date('2026-12-30T17:00:00-05:00'))
+    expect(day.legs.map((leg) => leg.prompt)).toEqual([
+      'Name a country that shares the Danube River.',
+      'Name a country whose capital begins with P.',
+      'Name a country that was an individual member of the G20 in 2025.',
+      'Name a country that is one of the countries recognized as megadiverse.',
+      'Name a country whose national flag contains at least 5 stars.',
+      'Name a country with a wild jaguar population.',
+      'Name a country that is part of the Coral Triangle.',
+    ])
+    const tier = (leg: number, id: string) => day.legs[leg].answers.find((answer) => answer.countryId === id)?.tier
+    const has = (leg: number, id: string) => tier(leg, id) != null
+    const terrarum = day.legs.map((leg) =>
+      leg.answers
+        .filter((answer) => answer.tier === 4)
+        .map((answer) => answer.countryId)
+        .sort(),
+    )
+    expect(terrarum).toEqual([['MDA'], ['CPV'], ['IDN'], ['PNG'], ['DMA'], ['FRA'], ['TLS']])
+    expect(new Set(terrarum.flat()).size).toBe(7)
+    for (const leg of day.legs) expect(leg.aside).toBeUndefined()
+    expect(day.legs[0].answers).toHaveLength(10)
+    expect(has(0, 'DEU')).toBe(true)
+    expect(has(0, 'SVN')).toBe(false)
+    expect(tier(0, 'DEU')).toBe(0)
+    expect(tier(0, 'AUT')).toBe(1)
+    expect(tier(0, 'ROU')).toBe(2)
+    expect(tier(0, 'HRV')).toBe(3)
+    expect(tier(0, 'MDA')).toBe(4)
+    expect(day.legs[0].answers.find((answer) => answer.countryId === 'MDA')?.note).toBe(
+      'Moldova has a tiny Danube frontage at Giurgiulești, giving the country access to the river.',
+    )
+    expect(day.legs[1].answers).toHaveLength(17)
+    expect(has(1, 'FRA')).toBe(true)
+    expect(has(1, 'ESP')).toBe(false)
+    expect(tier(1, 'CZE')).toBe(0)
+    expect(tier(1, 'PAN')).toBe(1)
+    expect(tier(1, 'PNG')).toBe(2)
+    expect(tier(1, 'FSM')).toBe(3)
+    expect(tier(1, 'CPV')).toBe(4)
+    expect(day.legs[1].answers.find((answer) => answer.countryId === 'CPV')?.note).toBe(
+      'Praia is the capital of Cape Verde. Praia stands on the island of Santiago.',
+    )
+    expect(day.legs[2].answers).toHaveLength(19)
+    expect(has(2, 'USA')).toBe(true)
+    expect(has(2, 'ESP')).toBe(false)
+    expect(tier(2, 'CHN')).toBe(0)
+    expect(tier(2, 'JPN')).toBe(1)
+    expect(tier(2, 'BRA')).toBe(2)
+    expect(tier(2, 'TUR')).toBe(3)
+    expect(tier(2, 'IDN')).toBe(4)
+    expect(day.legs[2].answers.find((answer) => answer.countryId === 'IDN')?.note).toBe(
+      'Indonesia hosted the G20 summit in Bali in 2022.',
+    )
+    expect(day.legs[3].answers).toHaveLength(17)
+    expect(has(3, 'BRA')).toBe(true)
+    expect(has(3, 'CRI')).toBe(false)
+    expect(tier(3, 'AUS')).toBe(0)
+    expect(tier(3, 'IND')).toBe(1)
+    expect(tier(3, 'VEN')).toBe(2)
+    expect(tier(3, 'COD')).toBe(3)
+    expect(tier(3, 'PNG')).toBe(4)
+    expect(day.legs[3].answers.find((answer) => answer.countryId === 'PNG')?.note).toBe(
+      'Papua New Guinea is one of the recognized megadiverse countries, reflecting its exceptional biodiversity.',
+    )
+    expect(day.legs[4].answers).toHaveLength(19)
+    expect(has(4, 'USA')).toBe(true)
+    expect(has(4, 'NZL')).toBe(false)
+    expect(tier(4, 'CHN')).toBe(0)
+    expect(tier(4, 'SGP')).toBe(1)
+    expect(tier(4, 'UZB')).toBe(2)
+    expect(tier(4, 'TUV')).toBe(3)
+    expect(tier(4, 'DMA')).toBe(4)
+    expect(day.legs[4].answers.find((answer) => answer.countryId === 'DMA')?.note).toBe(
+      'Dominica’s flag has ten green stars surrounding the central parrot emblem.',
+    )
+    expect(day.legs[5].answers).toHaveLength(18)
+    expect(has(5, 'BRA')).toBe(true)
+    expect(has(5, 'USA')).toBe(false)
+    expect(has(5, 'SLV')).toBe(false)
+    expect(tier(5, 'MEX')).toBe(0)
+    expect(tier(5, 'COL')).toBe(1)
+    expect(tier(5, 'GTM')).toBe(2)
+    expect(tier(5, 'SUR')).toBe(3)
+    expect(tier(5, 'FRA')).toBe(4)
+    expect(day.legs[5].answers.find((answer) => answer.countryId === 'FRA')?.note).toBe(
+      'France qualifies because jaguars occur in its overseas department of French Guiana in South America.',
+    )
+    expect(day.legs[6].answers).toHaveLength(6)
+    expect(has(6, 'IDN')).toBe(true)
+    expect(has(6, 'AUS')).toBe(false)
+    expect(tier(6, 'IDN')).toBe(0)
+    expect(tier(6, 'PHL')).toBe(1)
+    expect(tier(6, 'PNG')).toBe(2)
+    expect(tier(6, 'SLB')).toBe(3)
+    expect(tier(6, 'TLS')).toBe(4)
+    expect(day.legs[6].answers.find((answer) => answer.countryId === 'TLS')?.note).toBe(
+      'Timor-Leste is part of the Coral Triangle, one of Earth’s richest regions for marine biodiversity.',
     )
   })
 

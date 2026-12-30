@@ -124,6 +124,12 @@ import {
   WINTER_OLYMPICS_HOST,
   ROMAN_AMPHITHEATER,
   ANCIENT_PYRAMID,
+  DANUBE,
+  G20_2025,
+  MEGADIVERSE,
+  FLAG_FIVE_STARS,
+  WILD_JAGUAR,
+  CORAL_TRIANGLE,
 } from '../data/traits.ts'
 import { rarityByIndex } from './scoring.ts'
 import { TERRARUM_FACTS } from './terrarumFacts.ts'
@@ -3370,6 +3376,145 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
       },
     ],
   },
+  {
+    title: 'Journey',
+    legs: [
+      {
+        id: 'danube',
+        prompt: 'Name a country that shares the Danube River.',
+        clue: 'The Danube’s main course.',
+        scope: 'The main river must flow through the country or along its border. Tributaries do not count.',
+        kind: 'country',
+        pick: (country) => DANUBE.has(country.id),
+        tierOverrides: {
+          DEU: 0,
+          AUT: 1, HUN: 1,
+          ROU: 2, BGR: 2, SRB: 2, SVK: 2,
+          HRV: 3, UKR: 3,
+          MDA: 4,
+        },
+        terrarumNotes: {
+          MDA: 'Moldova has a tiny Danube frontage at Giurgiulești, giving the country access to the river.',
+        },
+        fact: (country) => `${country.name} shares the Danube River.`,
+      },
+      {
+        id: 'capital-p',
+        prompt: 'Name a country whose capital begins with P.',
+        clue: 'The first letter of the capital’s English name.',
+        scope: 'The game’s stored primary capital spelling. Type the country, not the city.',
+        kind: 'country',
+        pick: (country) => capitalOf(country).startsWith('p'),
+        tierOverrides: {
+          FRA: 0, CZE: 0,
+          PRK: 1, KHM: 1, PAN: 1,
+          ZAF: 2, HTI: 2, UNK: 2, MNE: 2, PNG: 2, TTO: 2,
+          SUR: 3, MUS: 3, VUT: 3, BEN: 3, FSM: 3,
+          CPV: 4,
+        },
+        terrarumNotes: {
+          CPV: 'Praia stands on the island of Santiago.',
+        },
+        fact: (country) => `${country.capital} is the capital of ${country.name}.`,
+      },
+      {
+        id: 'g20-2025',
+        prompt: 'Name a country that was an individual member of the G20 in 2025.',
+        clue: 'An individual G20 member in 2025.',
+        scope: 'Individual sovereign members. The EU and African Union are organizations, not country answers.',
+        kind: 'country',
+        pick: (country) => G20_2025.has(country.id),
+        tierOverrides: {
+          USA: 0, CHN: 0,
+          GBR: 1, DEU: 1, JPN: 1,
+          IND: 2, FRA: 2, RUS: 2, ITA: 2, CAN: 2, AUS: 2, BRA: 2,
+          KOR: 3, MEX: 3, SAU: 3, ZAF: 3, ARG: 3, TUR: 3,
+          IDN: 4,
+        },
+        terrarumNotes: {
+          IDN: 'Indonesia hosted the G20 summit in Bali in 2022.',
+        },
+        fact: (country) => `${country.name} was an individual member of the G20 in 2025.`,
+      },
+      {
+        id: 'megadiverse',
+        prompt: 'Name a country that is one of the countries recognized as megadiverse.',
+        clue: 'A recognized megadiverse country.',
+        scope: 'The standard 17-country biodiversity classification, not the Like-Minded Megadiverse Countries group.',
+        kind: 'country',
+        pick: (country) => MEGADIVERSE.has(country.id),
+        tierOverrides: {
+          BRA: 0, AUS: 0,
+          CHN: 1, USA: 1, IND: 1,
+          IDN: 2, MEX: 2, ZAF: 2, COL: 2, PER: 2, VEN: 2,
+          PHL: 3, MYS: 3, MDG: 3, ECU: 3, COD: 3,
+          PNG: 4,
+        },
+        terrarumNotes: {
+          PNG: 'Papua New Guinea is one of the recognized megadiverse countries, reflecting its exceptional biodiversity.',
+        },
+        fact: (country) => `${country.name} is one of the recognized megadiverse countries.`,
+      },
+      {
+        id: 'flag-five-stars',
+        prompt: 'Name a country whose national flag contains at least 5 stars.',
+        clue: 'At least five stars on the national flag.',
+        scope: 'Distinct star motifs outside coats of arms or seals. Five complete stars suffice, and cropped stars still count.',
+        kind: 'country',
+        pick: (country) => FLAG_FIVE_STARS.has(country.id),
+        tierOverrides: {
+          USA: 0, CHN: 0,
+          BRA: 1, AUS: 1, SGP: 1,
+          HND: 2, VEN: 2, PNG: 2, WSM: 2, BIH: 2, UNK: 2, UZB: 2,
+          CPV: 3, TJK: 3, TKM: 3, GRD: 3, SLB: 3, TUV: 3,
+          DMA: 4,
+        },
+        terrarumNotes: {
+          DMA: 'Dominica’s flag has ten green stars surrounding the central parrot emblem.',
+        },
+        fact: (country) => `${country.name}'s national flag contains at least five stars.`,
+      },
+      {
+        id: 'wild-jaguar',
+        prompt: 'Name a country with a wild jaguar population.',
+        clue: 'A wild jaguar population.',
+        scope: 'Established range states. French Guiana counts for France. The United States, El Salvador, and Uruguay do not count.',
+        kind: 'country',
+        pick: (country) => WILD_JAGUAR.has(country.id),
+        tierOverrides: {
+          BRA: 0, MEX: 0,
+          PER: 1, ARG: 1, COL: 1,
+          ECU: 2, BOL: 2, VEN: 2, PAN: 2, CRI: 2, GTM: 2,
+          PRY: 3, NIC: 3, HND: 3, GUY: 3, BLZ: 3, SUR: 3,
+          FRA: 4,
+        },
+        terrarumNotes: {
+          FRA: 'France qualifies because jaguars occur in its overseas department of French Guiana in South America.',
+        },
+        fact: (country) => `${country.name} has a wild jaguar population.`,
+      },
+      {
+        id: 'coral-triangle',
+        prompt: 'Name a country that is part of the Coral Triangle.',
+        clue: 'A Coral Triangle country.',
+        scope: 'The six countries designated by the Coral Triangle Initiative.',
+        kind: 'country',
+        minAnswers: 6,
+        pick: (country) => CORAL_TRIANGLE.has(country.id),
+        tierOverrides: {
+          IDN: 0,
+          PHL: 1,
+          MYS: 2, PNG: 2,
+          SLB: 3,
+          TLS: 4,
+        },
+        terrarumNotes: {
+          TLS: 'Timor-Leste is part of the Coral Triangle, one of Earth’s richest regions for marine biodiversity.',
+        },
+        fact: (country) => `${country.name} is part of the Coral Triangle.`,
+      },
+    ],
+  },
 ]
 
 function withTier(answer: TableAnswer, tier: 0 | 1 | 2 | 3 | 4, aboutCapital: boolean): TableAnswer {
@@ -3445,6 +3590,7 @@ const MIXED_DAYS: readonly (readonly string[])[] = [
   ['marvel-filmed', 'oscar-international', 'wimbledon-singles', 'unesco-dish', 'starts-c', 'rugby-world-cup', 'chess-grandmaster'],
   ['jurassic-filmed', 'palme-dor', 'davis-cup', 'wild-gorilla', 'starts-m', 'rome-settlement', 'islands-1000'],
   ['royal-palace', 'tour-de-france', 'three-hemispheres', 'winter-olympics-host', 'starts-b', 'roman-amphitheater', 'ancient-pyramid'],
+  ['danube', 'capital-p', 'g20-2025', 'megadiverse', 'flag-five-stars', 'wild-jaguar', 'coral-triangle'],
 ]
 
 const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
@@ -3472,6 +3618,7 @@ const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
     'capital-island': ['GMB'],
     'peak-5000': ['TJK'],
   },
+  {},
   {},
   {},
   {},
