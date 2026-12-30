@@ -16,6 +16,7 @@ type TopBarProps = {
   onToggleTheme: () => void
   onVolume: (volume: number) => void
   onOpenPassport: () => void
+  onOpenPlus: () => void
   onHome: () => void
 }
 
@@ -31,6 +32,7 @@ export function TopBar({
   onToggleTheme,
   onVolume,
   onOpenPassport,
+  onOpenPlus,
   onHome,
 }: TopBarProps) {
   const compact = useMedia(COMPACT_QUERY)
@@ -84,6 +86,13 @@ export function TopBar({
           </button>
         </div>
         <div className="tool-row">
+          <button type="button" className="plus-lock" aria-haspopup="dialog" onClick={onOpenPlus}>
+            <span className="plus-lock-title">
+              TERRARUM+
+              <PixelSprite sprite={ICONS.lock} scale={1} className="plus-lock-icon" />
+            </span>
+            <span className="plus-lock-soon">JANUARY 3</span>
+          </button>
           <div className="music-menu" ref={menuRef}>
             <button
               type="button"

@@ -5,6 +5,7 @@ import { AnswerField } from './components/AnswerField.tsx'
 import { CountdownBar } from './components/CountdownBar.tsx'
 import { EarthGlobe } from './components/EarthGlobe.tsx'
 import { PassportDialog } from './components/PassportDialog.tsx'
+import { PlusComingSoon, plusTeaserHidden } from './components/PlusComingSoon.tsx'
 import { QuestionProgress } from './components/QuestionProgress.tsx'
 import { QuestionPrompt } from './components/QuestionPrompt.tsx'
 import { RarityScale } from './components/RarityScale.tsx'
@@ -27,6 +28,7 @@ export default function App() {
   const [muted, setMuted] = useState(stored.current.muted)
   const [musicVolume, setMusicVolume] = useState(stored.current.musicVolume)
   const [passportOpen, setPassportOpen] = useState(false)
+  const [plusSoonOpen, setPlusSoonOpen] = useState(() => !plusTeaserHidden())
   const [entered, setEntered] = useState(
     () => openFinished(stored.current, easternDate(), LEGS_PER_CHAPTER) != null,
   )
@@ -36,6 +38,7 @@ export default function App() {
   const motionOn = !usePrefersReducedMotion()
   const game = useExpedition(audio.current)
   const closePassport = useCallback(() => setPassportOpen(false), [])
+  const closePlusSoon = useCallback(() => setPlusSoonOpen(false), [])
 
   useLayoutEffect(() => {
     document.body.dataset.theme = theme
@@ -165,6 +168,7 @@ export default function App() {
           }}
           onToggleTheme={() => setTheme((current) => (current === 'day' ? 'night' : 'day'))}
           onOpenPassport={() => setPassportOpen(true)}
+          onOpenPlus={() => setPlusSoonOpen(true)}
           onHome={openSite}
         />
 
@@ -277,6 +281,7 @@ export default function App() {
 
         {entered && game.phase !== 'results' ? <RarityScale /> : null}
       </div>
+      <PlusComingSoon open={plusSoonOpen} onClose={closePlusSoon} />
       <Analytics />
     </>
   )
