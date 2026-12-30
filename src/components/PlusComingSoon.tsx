@@ -65,7 +65,7 @@ export function PlusComingSoon({ open, onClose }: PlusComingSoonProps) {
           ×
         </button>
         <h2 id="plus-soon-title">TERRARUM+</h2>
-        <p className="plus-soon-kicker">Beyond borders.</p>
+        <p className="plus-soon-kicker">A world worth discovering.</p>
         <div className="plus-soon-marks" aria-hidden="true">
           {MARKS.map((sprite, index) => (
             <PixelSprite key={index} sprite={sprite} scale={2} />
