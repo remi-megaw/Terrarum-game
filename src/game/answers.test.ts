@@ -101,7 +101,7 @@ describe('expeditions', () => {
     for (const chapter of CHAPTERS) {
       expect(chapter.legs).toHaveLength(7)
       for (const leg of chapter.legs) {
-        const minimum = leg.id === 'flag-no-rwb' ? 1 : leg.id === 'jurassic-filmed' || leg.id === 'coral-triangle' || leg.id === 'rupee-currency' ? 6 : leg.id === 'borders-germany' || leg.id === 'wild-reindeer' ? 9 : 10
+        const minimum = leg.id === 'flag-no-rwb' ? 1 : leg.id === 'jurassic-filmed' || leg.id === 'coral-triangle' || leg.id === 'rupee-currency' ? 6 : leg.id === 'borders-germany' || leg.id === 'wild-reindeer' || leg.id === 'legoland-park' ? 9 : 10
         expect(leg.answers.length).toBeGreaterThanOrEqual(minimum)
         expect(leg.answers.some((answer) => answer.id === leg.exampleId)).toBe(true)
         const terrarum = leg.answers.filter((answer) => answer.tier === 4)
@@ -256,6 +256,13 @@ describe('expeditions', () => {
           'wild-ostrich',
           'indiana-jones-filmed',
           'medieval-castle',
+          'has-fjord',
+          'flag-one-star',
+          'oscar-best-picture-filmed',
+          'has-baobab',
+          'legoland-park',
+          'worlds-fair-host',
+          'grammy-winner',
         ])
         if (!placedByHand.has(leg.id)) {
           expect(odyssey).toBe(Math.max(0, Math.min(count - terrarumCount - 1, odysseyWanted)))
@@ -1576,6 +1583,117 @@ describe('expeditions', () => {
     expect(tier(6, 'BFA')).toBe(4)
     expect(day.legs[6].answers.find((answer) => answer.countryId === 'BFA')?.note).toBe(
       'The Ruins of Loropéni have laterite walls up to six metres high, and radiocarbon dates place the enclosure in the 11th century.',
+    )
+  })
+
+  it('builds the January 1 journey', () => {
+    const day = dailyChapter(new Date('2027-01-01T17:00:00-05:00'))
+    expect(day.legs.map((leg) => leg.prompt)).toEqual([
+      'Name a country that has a fjord.',
+      'Name a country with one star on its flag.',
+      'Name a country that was used to film an Oscar winning best picture.',
+      'Name a country that has Baobab trees.',
+      'Name a country with a LEGOLAND theme park.',
+      'Name a country that hosted a worlds fair.',
+      'Name a country that produced a Grammy award winning artist.',
+    ])
+    const tier = (leg: number, id: string) => day.legs[leg].answers.find((answer) => answer.countryId === id)?.tier
+    const has = (leg: number, id: string) => tier(leg, id) != null
+    const terrarum = day.legs.map((leg) =>
+      leg.answers
+        .filter((answer) => answer.tier === 4)
+        .map((answer) => answer.countryId)
+        .sort(),
+    )
+    expect(terrarum).toEqual([['NZL'], ['NRU'], ['MLT'], ['TGO'], ['DNK'], ['HTI'], ['CPV']])
+    expect(new Set(terrarum.flat()).size).toBe(7)
+    expect(day.legs[0].aside).toBe('A fjord is a sea inlet carved by glaciers. Bays and rias do not count.')
+    expect(day.legs[1].aside).toBe('The flag must show exactly one star. A star in the coat of arms counts.')
+    expect(day.legs[2].aside).toBeUndefined()
+    expect(day.legs[3].aside).toBe('Wild or long-naturalized baobabs count. A single planted tree does not.')
+    expect(day.legs[4].aside).toBeUndefined()
+    expect(day.legs[5].aside).toBe('The country must have hosted a world’s fair. Taking part does not count.')
+    expect(day.legs[6].aside).toBe('A Grammy win counts. A Latin Grammy alone does not.')
+    expect(day.legs[0].answers).toHaveLength(12)
+    expect(has(0, 'NZL')).toBe(true)
+    expect(has(0, 'ISL')).toBe(true)
+    expect(has(0, 'FRA')).toBe(false)
+    expect(tier(0, 'USA')).toBe(0)
+    expect(tier(0, 'CAN')).toBe(1)
+    expect(tier(0, 'SWE')).toBe(2)
+    expect(tier(0, 'NOR')).toBe(3)
+    expect(tier(0, 'ISL')).toBe(3)
+    expect(tier(0, 'NZL')).toBe(4)
+    expect(day.legs[0].answers.find((answer) => answer.countryId === 'NZL')?.note).toBe(
+      'Milford Sound, or Piopiotahi, is a fiord carved by glaciers and later flooded by the Tasman Sea.',
+    )
+    expect(day.legs[1].answers).toHaveLength(37)
+    expect(has(1, 'NRU')).toBe(true)
+    expect(has(1, 'USA')).toBe(false)
+    expect(tier(1, 'PAK')).toBe(0)
+    expect(tier(1, 'COD')).toBe(1)
+    expect(tier(1, 'SEN')).toBe(2)
+    expect(tier(1, 'MHL')).toBe(3)
+    expect(tier(1, 'NRU')).toBe(4)
+    expect(day.legs[1].answers.find((answer) => answer.countryId === 'NRU')?.note).toBe(
+      'Nauru’s flag has one twelve-pointed star below the line that marks the equator.',
+    )
+    expect(day.legs[2].answers).toHaveLength(31)
+    expect(has(2, 'MLT')).toBe(true)
+    expect(has(2, 'CHE')).toBe(false)
+    expect(tier(2, 'USA')).toBe(0)
+    expect(tier(2, 'ESP')).toBe(1)
+    expect(tier(2, 'MAR')).toBe(2)
+    expect(tier(2, 'JOR')).toBe(3)
+    expect(tier(2, 'MLT')).toBe(4)
+    expect(day.legs[2].answers.find((answer) => answer.countryId === 'MLT')?.note).toBe(
+      'Gladiator filmed the Rome and Colosseum scenes at Fort Ricasoli in Malta.',
+    )
+    expect(day.legs[3].answers).toHaveLength(43)
+    expect(has(3, 'TGO')).toBe(true)
+    expect(has(3, 'COM')).toBe(true)
+    expect(has(3, 'USA')).toBe(false)
+    expect(tier(3, 'IND')).toBe(0)
+    expect(tier(3, 'SOM')).toBe(1)
+    expect(tier(3, 'MLI')).toBe(2)
+    expect(tier(3, 'COM')).toBe(3)
+    expect(tier(3, 'TGO')).toBe(4)
+    expect(day.legs[3].answers.find((answer) => answer.countryId === 'TGO')?.note).toBe(
+      'African baobabs grow in the savannas of northern Togo, including around the Kéran prefecture.',
+    )
+    expect(day.legs[4].answers).toHaveLength(9)
+    expect(has(4, 'DNK')).toBe(true)
+    expect(has(4, 'FRA')).toBe(false)
+    expect(tier(4, 'USA')).toBe(0)
+    expect(tier(4, 'JPN')).toBe(1)
+    expect(tier(4, 'GBR')).toBe(2)
+    expect(tier(4, 'MYS')).toBe(3)
+    expect(tier(4, 'DNK')).toBe(4)
+    expect(day.legs[4].answers.find((answer) => answer.countryId === 'DNK')?.note).toBe(
+      'LEGOLAND Billund opened in Denmark in 1968 as the first LEGOLAND park.',
+    )
+    expect(day.legs[5].answers).toHaveLength(14)
+    expect(has(5, 'HTI')).toBe(true)
+    expect(has(5, 'SAU')).toBe(false)
+    expect(tier(5, 'USA')).toBe(0)
+    expect(tier(5, 'FRA')).toBe(1)
+    expect(tier(5, 'CAN')).toBe(2)
+    expect(tier(5, 'ARE')).toBe(3)
+    expect(tier(5, 'HTI')).toBe(4)
+    expect(day.legs[5].answers.find((answer) => answer.countryId === 'HTI')?.note).toBe(
+      'Haiti hosted Expo 1949 in Port-au-Prince, a world’s fair recognized by the BIE.',
+    )
+    expect(day.legs[6].answers).toHaveLength(67)
+    expect(has(6, 'CPV')).toBe(true)
+    expect(has(6, 'URY')).toBe(false)
+    expect(has(6, 'GHA')).toBe(false)
+    expect(tier(6, 'USA')).toBe(0)
+    expect(tier(6, 'AUS')).toBe(1)
+    expect(tier(6, 'IRL')).toBe(2)
+    expect(tier(6, 'BHS')).toBe(3)
+    expect(tier(6, 'CPV')).toBe(4)
+    expect(day.legs[6].answers.find((answer) => answer.countryId === 'CPV')?.note).toBe(
+      'Cesária Évora, born in Mindelo, won the 2004 Grammy for Best Contemporary World Music Album.',
     )
   })
 

@@ -136,6 +136,13 @@ import {
   WILD_OSTRICH,
   INDIANA_JONES_FILMED,
   MEDIEVAL_CASTLE,
+  HAS_FJORD,
+  FLAG_ONE_STAR,
+  OSCAR_BEST_PICTURE_FILMED,
+  HAS_BAOBAB,
+  LEGOLAND_PARK,
+  WORLDS_FAIR_HOST,
+  GRAMMY_WINNER,
 } from '../data/traits.ts'
 import { rarityByIndex } from './scoring.ts'
 import { TERRARUM_FACTS } from './terrarumFacts.ts'
@@ -3663,6 +3670,150 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
       },
     ],
   },
+  {
+    title: 'Journey',
+    legs: [
+      {
+        id: 'has-fjord',
+        prompt: 'Name a country that has a fjord.',
+        clue: 'A fjord.',
+        scope: 'A sea inlet carved by glaciers. Scottish sea lochs count for the United Kingdom. Greenland and the Faroe Islands count for Denmark. Bays and rias do not count.',
+        kind: 'country',
+        aside: 'A fjord is a sea inlet carved by glaciers. Bays and rias do not count.',
+        pick: (country) => HAS_FJORD.has(country.id),
+        tierOverrides: {
+          USA: 0, RUS: 0, GBR: 0,
+          CAN: 1, ARG: 1, CHL: 1,
+          SWE: 2, IRL: 2, DNK: 2,
+          NOR: 3, ISL: 3,
+          NZL: 4,
+        },
+        terrarumNotes: {
+          NZL: 'Milford Sound, or Piopiotahi, is a fiord carved by glaciers and later flooded by the Tasman Sea.',
+        },
+        fact: (country) => `${country.name} has a fjord.`,
+      },
+      {
+        id: 'flag-one-star',
+        prompt: 'Name a country with one star on its flag.',
+        clue: 'Exactly one star on the flag.',
+        scope: 'The national flag shows exactly one star. A star in the coat of arms counts.',
+        kind: 'country',
+        aside: 'The flag must show exactly one star. A star in the coat of arms counts.',
+        pick: (country) => FLAG_ONE_STAR.has(country.id),
+        tierOverrides: {
+          PAK: 0, TUR: 0, VNM: 0, ETH: 0, MAR: 0, DZA: 0, MYS: 0, GHA: 0, CUB: 0, CHL: 0, ISR: 0,
+          COD: 1, AGO: 1, AZE: 1, LBY: 1, PRK: 1, MMR: 1, SOM: 1, PRY: 1, TUN: 1, SSD: 1, JOR: 1,
+          SEN: 2, ZWE: 2, CMR: 2, MRT: 2, MOZ: 2, TLS: 2, BFA: 2, GNB: 2, TGO: 2, LBR: 2,
+          CAF: 3, DJI: 3, SUR: 3, MHL: 3,
+          NRU: 4,
+        },
+        terrarumNotes: {
+          NRU: 'Nauru’s flag has one twelve-pointed star below the line that marks the equator.',
+        },
+        fact: (country) => `${country.name} has one star on its flag.`,
+      },
+      {
+        id: 'oscar-best-picture-filmed',
+        prompt: 'Name a country that was used to film an Oscar winning best picture.',
+        clue: 'Filming for a Best Picture winner.',
+        scope: 'The film must have won Best Picture, and filming must have happened in the country. Switzerland is left out because sources disagree on Oppenheimer.',
+        kind: 'country',
+        pick: (country) => OSCAR_BEST_PICTURE_FILMED.has(country.id),
+        tierOverrides: {
+          IND: 0, CHN: 0, USA: 0, JPN: 0, MEX: 0, GBR: 0, FRA: 0, PAK: 0, ITA: 0,
+          ESP: 1, BGD: 1, TUR: 1, CAN: 1, PHL: 1, THA: 1, KOR: 1, KEN: 1, POL: 1,
+          MAR: 2, GRC: 2, ISR: 2, AUT: 2, IRL: 2, CZE: 2, TZA: 2, NZL: 2,
+          DOM: 3, LKA: 3, TUN: 3, JOR: 3,
+          MLT: 4,
+        },
+        terrarumNotes: {
+          MLT: 'Gladiator filmed the Rome and Colosseum scenes at Fort Ricasoli in Malta.',
+        },
+        fact: (country) => `${country.name} was used to film an Oscar winning best picture.`,
+      },
+      {
+        id: 'has-baobab',
+        prompt: 'Name a country that has Baobab trees.',
+        clue: 'Baobab trees.',
+        scope: 'Wild or long-naturalized baobabs count. A single planted tree does not.',
+        kind: 'country',
+        aside: 'Wild or long-naturalized baobabs count. A single planted tree does not.',
+        pick: (country) => HAS_BAOBAB.has(country.id),
+        tierOverrides: {
+          IND: 0, NGA: 0, ZAF: 0, AUS: 0, KEN: 0, ETH: 0, GHA: 0, TZA: 0, SDN: 0, COD: 0, YEM: 0, AGO: 0, LKA: 0,
+          SOM: 1, MDG: 1, SSD: 1, CIV: 1, SEN: 1, ZWE: 1, CMR: 1, OMN: 1, MRT: 1, MOZ: 1, ZMB: 1, NAM: 1, BWA: 1,
+          MLI: 2, NER: 2, MWI: 2, BFA: 2, GIN: 2, TCD: 2, COG: 2, GMB: 2, ERI: 2, BEN: 2, GNB: 2, SLE: 2,
+          COM: 3, GNQ: 3, CAF: 3, STP: 3,
+          TGO: 4,
+        },
+        terrarumNotes: {
+          TGO: 'African baobabs grow in the savannas of northern Togo, including around the Kéran prefecture.',
+        },
+        fact: (country) => `${country.name} has baobab trees.`,
+      },
+      {
+        id: 'legoland-park',
+        prompt: 'Name a country with a LEGOLAND theme park.',
+        clue: 'A LEGOLAND park.',
+        scope: 'A full LEGOLAND theme park. Discovery Centres do not count.',
+        kind: 'country',
+        minAnswers: 9,
+        pick: (country) => LEGOLAND_PARK.has(country.id),
+        tierOverrides: {
+          CHN: 0, USA: 0,
+          JPN: 1, DEU: 1,
+          GBR: 2, KOR: 2,
+          MYS: 3, ARE: 3,
+          DNK: 4,
+        },
+        terrarumNotes: {
+          DNK: 'LEGOLAND Billund opened in Denmark in 1968 as the first LEGOLAND park.',
+        },
+        fact: (country) => `${country.name} has a LEGOLAND theme park.`,
+      },
+      {
+        id: 'worlds-fair-host',
+        prompt: 'Name a country that hosted a worlds fair.',
+        clue: 'Hosted a world’s fair.',
+        scope: 'The country must have hosted a BIE World Expo. Taking part does not count. Specialised and horticultural expos are left out.',
+        kind: 'country',
+        aside: 'The country must have hosted a world’s fair. Taking part does not count.',
+        pick: (country) => WORLDS_FAIR_HOST.has(country.id),
+        tierOverrides: {
+          CHN: 0, USA: 0, JPN: 0, DEU: 0,
+          GBR: 1, FRA: 1, ITA: 1, ESP: 1,
+          CAN: 2, AUS: 2, BEL: 2,
+          AUT: 3, ARE: 3,
+          HTI: 4,
+        },
+        terrarumNotes: {
+          HTI: 'Haiti hosted Expo 1949 in Port-au-Prince, a world’s fair recognized by the BIE.',
+        },
+        fact: (country) => `${country.name} hosted a worlds fair.`,
+      },
+      {
+        id: 'grammy-winner',
+        prompt: 'Name a country that produced a Grammy award winning artist.',
+        clue: 'A Grammy-winning artist.',
+        scope: 'A Grammy win by an artist, group, producer, or other credited winner from the country. Latin Grammys alone do not count. Through the 2026 ceremony. Puerto Rico counts for the United States.',
+        kind: 'country',
+        aside: 'A Grammy win counts. A Latin Grammy alone does not.',
+        pick: (country) => GRAMMY_WINNER.has(country.id),
+        tierOverrides: {
+          IND: 0, CHN: 0, USA: 0, BRA: 0, JPN: 0, RUS: 0, MEX: 0, DEU: 0, NGA: 0, GBR: 0, FRA: 0, EGY: 0, PAK: 0, ITA: 0, ESP: 0, CAN: 0, VNM: 0, PHL: 0, IRN: 0, ZAF: 0,
+          AUS: 1, KOR: 1, ARG: 1, POL: 1, COL: 1, UKR: 1, MAR: 1, PER: 1, NLD: 1, MYS: 1, BEL: 1, CUB: 1, CHL: 1, CHE: 1, VEN: 1, PRT: 1, SWE: 1, ISR: 1, ROU: 1, AUT: 1,
+          IRL: 2, CZE: 2, DNK: 2, HUN: 2, NOR: 2, NZL: 2, FIN: 2, LBN: 2, DOM: 2, AZE: 2, TWN: 2, PAN: 2, JAM: 2, LUX: 2, SEN: 2, HTI: 2, KAZ: 2, ISL: 2, CMR: 2, MLI: 2,
+          MNG: 3, LVA: 3, BEN: 3, EST: 3, BHS: 3, BRB: 3,
+          CPV: 4,
+        },
+        terrarumNotes: {
+          CPV: 'Cesária Évora, born in Mindelo, won the 2004 Grammy for Best Contemporary World Music Album.',
+        },
+        fact: (country) => `${country.name} produced a Grammy award winning artist.`,
+      },
+    ],
+  },
 ]
 
 function withTier(answer: TableAnswer, tier: 0 | 1 | 2 | 3 | 4, aboutCapital: boolean): TableAnswer {
@@ -3740,6 +3891,7 @@ const MIXED_DAYS: readonly (readonly string[])[] = [
   ['royal-palace', 'tour-de-france', 'three-hemispheres', 'winter-olympics-host', 'starts-b', 'roman-amphitheater', 'ancient-pyramid'],
   ['danube', 'capital-p', 'g20-2025', 'megadiverse', 'flag-five-stars', 'wild-jaguar', 'coral-triangle'],
   ['rupee-currency', 'salt-flat', 'grows-dragon-fruit', 'ice-cave', 'wild-ostrich', 'indiana-jones-filmed', 'medieval-castle'],
+  ['has-fjord', 'flag-one-star', 'oscar-best-picture-filmed', 'has-baobab', 'legoland-park', 'worlds-fair-host', 'grammy-winner'],
 ]
 
 const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
@@ -3767,6 +3919,7 @@ const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
     'capital-island': ['GMB'],
     'peak-5000': ['TJK'],
   },
+  {},
   {},
   {},
   {},

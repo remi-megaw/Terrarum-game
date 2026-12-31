@@ -1382,3 +1382,69 @@ export const MEDIEVAL_CASTLE = setOf('medieval-castle', [
   'SAU', 'SRB', 'SVK', 'SVN', 'KOR', 'ESP', 'LKA', 'SWE', 'CHE', 'SYR', 'TUN', 'TUR',
   'UKR', 'GBR', 'UZB', 'VAT', 'VNM', 'YEM', 'ZWE',
 ])
+
+/**
+ * A sea inlet carved by glaciers. Bays and rias do not count.
+ * Scottish sea lochs count for the United Kingdom. Greenland and the Faroe Islands count for Denmark.
+ */
+export const HAS_FJORD = setOf('has-fjord', [
+  'USA', 'RUS', 'GBR', 'CAN', 'ARG', 'CHL', 'SWE', 'IRL', 'DNK', 'NOR', 'NZL', 'ISL',
+])
+
+/**
+ * The national flag shows exactly one star. A star in the coat of arms counts.
+ */
+export const FLAG_ONE_STAR = setOf('flag-one-star', [
+  'DZA', 'AGO', 'AZE', 'BFA', 'CMR', 'CAF', 'CHL', 'COD', 'CUB', 'DJI', 'ETH', 'GHA',
+  'GNB', 'ISR', 'JOR', 'LBR', 'LBY', 'MYS', 'MHL', 'MRT', 'MAR', 'MOZ', 'MMR', 'NRU',
+  'PRK', 'PAK', 'PRY', 'SEN', 'SOM', 'SSD', 'SUR', 'TLS', 'TGO', 'TUN', 'TUR', 'VNM', 'ZWE',
+])
+
+/**
+ * A country used to film an Oscar-winning Best Picture.
+ * Switzerland is left out because sources disagree on Oppenheimer.
+ */
+export const OSCAR_BEST_PICTURE_FILMED = setOf('oscar-best-picture-filmed', [
+  'USA', 'GBR', 'IRL', 'FRA', 'ESP', 'MAR', 'MLT', 'ITA', 'GRC', 'TUN', 'JOR', 'CAN',
+  'MEX', 'DOM', 'CZE', 'POL', 'ISR', 'IND', 'LKA', 'PHL', 'THA', 'JPN', 'PAK', 'BGD',
+  'CHN', 'KOR', 'NZL', 'AUT', 'KEN', 'TZA', 'TUR',
+])
+
+/**
+ * Wild or long-naturalized baobabs. A single planted tree does not count.
+ */
+export const HAS_BAOBAB = setOf('has-baobab', [
+  'IND', 'NGA', 'ZAF', 'AUS', 'KEN', 'ETH', 'GHA', 'TZA', 'SDN', 'COD', 'YEM', 'AGO',
+  'LKA', 'SOM', 'MDG', 'SSD', 'CIV', 'SEN', 'ZWE', 'CMR', 'OMN', 'MRT', 'MOZ', 'ZMB',
+  'NAM', 'BWA', 'MLI', 'NER', 'MWI', 'BFA', 'GIN', 'TCD', 'COG', 'GMB', 'ERI', 'BEN',
+  'GNB', 'SLE', 'TGO', 'GNQ', 'CAF', 'STP', 'COM',
+])
+
+/**
+ * A full LEGOLAND theme park. Discovery Centres do not count.
+ */
+export const LEGOLAND_PARK = setOf('legoland-park', [
+  'CHN', 'USA', 'JPN', 'DEU', 'GBR', 'KOR', 'MYS', 'ARE', 'DNK',
+])
+
+/**
+ * Hosted a BIE World Expo. Taking part does not count.
+ * Specialised and horticultural expos are left out. Saudi Expo 2030 has not opened.
+ */
+export const WORLDS_FAIR_HOST = setOf('worlds-fair-host', [
+  'CHN', 'USA', 'JPN', 'DEU', 'GBR', 'FRA', 'ITA', 'ESP', 'CAN', 'AUS', 'BEL', 'AUT', 'ARE', 'HTI',
+])
+
+/**
+ * A Grammy-winning artist, group, producer, or other credited winner from the country.
+ * Birthplace or the country the winner is identified with. Latin Grammys alone do not count.
+ * Through the 68th Grammys on February 1, 2026. Puerto Rico counts for the United States.
+ */
+export const GRAMMY_WINNER = setOf('grammy-winner', [
+  'USA', 'GBR', 'CAN', 'AUS', 'NZL', 'IRL', 'FRA', 'DEU', 'ITA', 'ESP', 'PRT', 'NLD',
+  'BEL', 'AUT', 'CHE', 'DNK', 'NOR', 'SWE', 'FIN', 'ISL', 'POL', 'CZE', 'HUN', 'ROU',
+  'EST', 'LVA', 'RUS', 'UKR', 'LUX', 'MEX', 'ARG', 'BRA', 'CHL', 'COL', 'PER', 'VEN',
+  'CUB', 'DOM', 'PAN', 'JAM', 'BRB', 'BHS', 'HTI', 'IND', 'CHN', 'JPN', 'KOR', 'PAK',
+  'IRN', 'MYS', 'PHL', 'VNM', 'TWN', 'KAZ', 'AZE', 'MNG', 'LBN', 'ISR', 'ZAF', 'NGA',
+  'SEN', 'MLI', 'BEN', 'CPV', 'CMR', 'MAR', 'EGY',
+])
