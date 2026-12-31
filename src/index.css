@@ -387,15 +387,12 @@ body[data-motion='off'] .cloud {
 
 .moon {
   position: absolute;
-  top: 20%;
-  left: 7%;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #f7f1e4;
-  -webkit-mask: radial-gradient(circle at 74% 42%, transparent 0 46%, #000 50%);
-  mask: radial-gradient(circle at 74% 42%, transparent 0 46%, #000 50%);
-  filter: drop-shadow(0 0 8px rgba(220, 228, 245, 0.7));
+  top: 18%;
+  left: 6%;
+  width: 40px;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
 
 .shooting-star {

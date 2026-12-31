@@ -193,7 +193,7 @@ export function SkyBackground({ theme, motion, rush = 0 }: SkyBackgroundProps) {
 
   return (
     <div ref={skyRef} className="sky" data-theme={theme} data-rush={String(rush)} aria-hidden="true">
-      {theme === 'night' ? <div className="moon" /> : <div className="sun" />}
+      {theme === 'night' ? <img className="moon" src="/moon.png" alt="" /> : <div className="sun" />}
       {theme === 'day' ? <div className="sun-glint" /> : null}
       {theme === 'night'
         ? STARS.map((star) => (
