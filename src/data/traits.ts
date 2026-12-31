@@ -1318,3 +1318,67 @@ export const WILD_FLAMINGO = setOf('wild-flamingo', [
   'SDN', 'SEN', 'SLE', 'SOM', 'SUR', 'SVN', 'SYC', 'SYR', 'TTO', 'TUN', 'TUR', 'TZA', 'TKM', 'UGA',
   'URY', 'USA', 'UZB', 'VEN', 'YEM', 'ZAF', 'ZMB', 'ZWE', 'LKA',
 ])
+
+/**
+ * A named natural salt flat, pan, salar, chott, or playa.
+ * A salt lake counts when it dries to a salt crust. Artificial salt works do not count.
+ */
+export const SALT_FLAT = setOf('salt-flat', [
+  'IND', 'CHN', 'USA', 'RUS', 'MEX', 'EGY', 'PAK', 'TUR', 'CAN',
+  'IRN', 'ZAF', 'AUS', 'ARG', 'KEN', 'ETH', 'SAU', 'PER', 'DZA',
+  'CHL', 'ARE', 'BOL', 'LBY', 'TUN', 'UZB', 'KAZ', 'OMN',
+  'NAM', 'BWA', 'MNG', 'ERI', 'DJI',
+])
+
+/**
+ * Dragon fruit grown as a crop, including greenhouse farms.
+ * Imported fruit and garden plants do not count. Réunion counts for France.
+ */
+export const GROWS_DRAGON_FRUIT = setOf('grows-dragon-fruit', [
+  'ARG', 'AUS', 'BGD', 'BOL', 'BRA', 'KHM', 'CAN', 'CHN', 'COL', 'CRI', 'CYP', 'DOM',
+  'ECU', 'SLV', 'FRA', 'GRC', 'GTM', 'HND', 'IND', 'IDN', 'ISR', 'ITA', 'JAM', 'JPN',
+  'KEN', 'LAO', 'MDG', 'MYS', 'MUS', 'MEX', 'MAR', 'MMR', 'NPL', 'NZL', 'NIC', 'NGA',
+  'PAK', 'PAN', 'PRY', 'PER', 'PHL', 'PRT', 'RWA', 'SAU', 'SGP', 'ZAF', 'KOR', 'ESP',
+  'LKA', 'TWN', 'TZA', 'THA', 'TLS', 'TUR', 'UGA', 'ARE', 'USA', 'VEN', 'VNM',
+])
+
+/**
+ * A natural cave that holds ice year-round. Glacier tunnels do not count.
+ */
+export const ICE_CAVE = setOf('ice-cave', [
+  'USA', 'CAN', 'ROU', 'SVK', 'AUT', 'ITA', 'ESP', 'RUS', 'DEU', 'JPN', 'ISL', 'FRA',
+  'CHE', 'POL', 'IRN', 'SVN', 'CHN', 'GEO', 'CZE', 'NOR', 'MNG', 'MNE', 'HRV', 'KGZ',
+])
+
+/**
+ * Wild ostriches. IUCN common ostrich native range, Somalia through the Somali ostrich,
+ * and introduced resident populations in Australia and Eswatini. Libya is extinct and left out.
+ * Farm birds do not count.
+ */
+export const WILD_OSTRICH = setOf('wild-ostrich', [
+  'DZA', 'AGO', 'BWA', 'BFA', 'CMR', 'CAF', 'TCD', 'DJI', 'EGY', 'ERI', 'ETH', 'KEN',
+  'MLI', 'MRT', 'MOZ', 'NAM', 'NER', 'NGA', 'SEN', 'ZAF', 'SSD', 'SDN', 'TZA', 'UGA',
+  'ZMB', 'ZWE', 'AUS', 'SWZ', 'SOM',
+])
+
+/**
+ * A country used to film an Indiana Jones movie.
+ * Macau counts for China. Nazca scenes filmed in California do not count for Peru.
+ */
+export const INDIANA_JONES_FILMED = setOf('indiana-jones-filmed', [
+  'USA', 'GBR', 'FRA', 'TUN', 'LKA', 'CHN', 'ESP', 'JOR', 'DEU', 'ITA', 'MAR', 'BRA', 'ARG',
+])
+
+/**
+ * At least one surviving castle originally built between 500 and 1500,
+ * including ruins, that served as a fortified residence or defensive stronghold.
+ */
+export const MEDIEVAL_CASTLE = setOf('medieval-castle', [
+  'AFG', 'ALB', 'DZA', 'AND', 'ARG', 'ARM', 'AUT', 'AZE', 'BLR', 'BEL', 'BIH', 'BGR',
+  'BFA', 'CHN', 'HRV', 'CYP', 'CZE', 'DNK', 'EGY', 'EST', 'FIN', 'FRA', 'GEO', 'DEU',
+  'GHA', 'GRC', 'HUN', 'IND', 'IRN', 'IRQ', 'IRL', 'ISR', 'ITA', 'JPN', 'JOR', 'UNK',
+  'LVA', 'LBN', 'LIE', 'LTU', 'LUX', 'MLT', 'MDA', 'MCO', 'MNE', 'MAR', 'MEX', 'MKD',
+  'NPL', 'NLD', 'NOR', 'OMN', 'PAK', 'PER', 'POL', 'PRT', 'PRK', 'ROU', 'RUS', 'SMR',
+  'SAU', 'SRB', 'SVK', 'SVN', 'KOR', 'ESP', 'LKA', 'SWE', 'CHE', 'SYR', 'TUN', 'TUR',
+  'UKR', 'GBR', 'UZB', 'VAT', 'VNM', 'YEM', 'ZWE',
+])

@@ -101,7 +101,7 @@ describe('expeditions', () => {
     for (const chapter of CHAPTERS) {
       expect(chapter.legs).toHaveLength(7)
       for (const leg of chapter.legs) {
-        const minimum = leg.id === 'flag-no-rwb' ? 1 : leg.id === 'jurassic-filmed' || leg.id === 'coral-triangle' ? 6 : leg.id === 'borders-germany' || leg.id === 'wild-reindeer' ? 9 : 10
+        const minimum = leg.id === 'flag-no-rwb' ? 1 : leg.id === 'jurassic-filmed' || leg.id === 'coral-triangle' || leg.id === 'rupee-currency' ? 6 : leg.id === 'borders-germany' || leg.id === 'wild-reindeer' ? 9 : 10
         expect(leg.answers.length).toBeGreaterThanOrEqual(minimum)
         expect(leg.answers.some((answer) => answer.id === leg.exampleId)).toBe(true)
         const terrarum = leg.answers.filter((answer) => answer.tier === 4)
@@ -249,6 +249,13 @@ describe('expeditions', () => {
           'flag-five-stars',
           'wild-jaguar',
           'coral-triangle',
+          'rupee-currency',
+          'salt-flat',
+          'grows-dragon-fruit',
+          'ice-cave',
+          'wild-ostrich',
+          'indiana-jones-filmed',
+          'medieval-castle',
         ])
         if (!placedByHand.has(leg.id)) {
           expect(odyssey).toBe(Math.max(0, Math.min(count - terrarumCount - 1, odysseyWanted)))
@@ -1450,6 +1457,125 @@ describe('expeditions', () => {
     expect(tier(6, 'TLS')).toBe(4)
     expect(day.legs[6].answers.find((answer) => answer.countryId === 'TLS')?.note).toBe(
       'Timor-Leste is part of the Coral Triangle, one of Earth’s richest regions for marine biodiversity.',
+    )
+  })
+
+  it('builds the December 31 journey', () => {
+    const day = dailyChapter(new Date('2026-12-31T17:00:00-05:00'))
+    expect(day.legs.map((leg) => leg.prompt)).toEqual([
+      'Name a country whose official currency is called a rupee.',
+      'Name a country with a salt flat.',
+      'Name a country that grows dragon fruit.',
+      'Name a country that has a naturally occurring ice cave.',
+      'Name a country that has wild ostriches.',
+      'Name a country used to film an Indiana Jones movie.',
+      'Name a country that has a medieval castle standing.',
+    ])
+    const tier = (leg: number, id: string) => day.legs[leg].answers.find((answer) => answer.countryId === id)?.tier
+    const has = (leg: number, id: string) => tier(leg, id) != null
+    const terrarum = day.legs.map((leg) =>
+      leg.answers
+        .filter((answer) => answer.tier === 4)
+        .map((answer) => answer.countryId)
+        .sort(),
+    )
+    expect(terrarum).toEqual([['SYC'], ['DJI'], ['MUS'], ['MNE'], ['ERI'], ['JOR'], ['BFA']])
+    expect(new Set(terrarum.flat()).size).toBe(7)
+    expect(day.legs[0].aside).toBeUndefined()
+    expect(day.legs[1].aside).toBeUndefined()
+    expect(day.legs[2].aside).toBe('The fruit must be grown in the country. Imported fruit does not count.')
+    expect(day.legs[3].aside).toBe('The cave must hold ice all year. Glacier tunnels do not count.')
+    expect(day.legs[4].aside).toBeUndefined()
+    expect(day.legs[5].aside).toBeUndefined()
+    expect(day.legs[6].aside).toBe('Castles originally built between 500 and 1500 AD count, including surviving ruins.')
+    expect(day.legs[0].answers).toHaveLength(6)
+    expect(has(0, 'IND')).toBe(true)
+    expect(has(0, 'IDN')).toBe(false)
+    expect(has(0, 'MDV')).toBe(false)
+    expect(has(0, 'BTN')).toBe(false)
+    expect(tier(0, 'IND')).toBe(0)
+    expect(tier(0, 'PAK')).toBe(1)
+    expect(tier(0, 'NPL')).toBe(2)
+    expect(tier(0, 'MUS')).toBe(3)
+    expect(tier(0, 'SYC')).toBe(4)
+    expect(day.legs[0].answers.find((answer) => answer.countryId === 'SYC')?.note).toBe(
+      'The Seychellois rupee has the ISO currency code SCR.',
+    )
+    expect(day.legs[1].answers).toHaveLength(31)
+    expect(has(1, 'BOL')).toBe(true)
+    expect(has(1, 'FRA')).toBe(false)
+    expect(tier(1, 'USA')).toBe(0)
+    expect(tier(1, 'CHL')).toBe(2)
+    expect(tier(1, 'ERI')).toBe(3)
+    expect(tier(1, 'DJI')).toBe(4)
+    expect(day.legs[1].answers.find((answer) => answer.countryId === 'DJI')?.note).toBe(
+      'Lake Assal has a crystallised salt flat of about 68 square kilometres beside the brine lake.',
+    )
+    expect(day.legs[2].answers).toHaveLength(59)
+    expect(has(2, 'MAR')).toBe(true)
+    expect(has(2, 'NGA')).toBe(true)
+    expect(has(2, 'ETH')).toBe(false)
+    expect(tier(2, 'NGA')).toBe(1)
+    expect(tier(2, 'PAK')).toBe(1)
+    expect(tier(2, 'BGD')).toBe(1)
+    expect(tier(2, 'PHL')).toBe(1)
+    expect(tier(2, 'ISR')).toBe(2)
+    expect(tier(2, 'MAR')).toBe(2)
+    expect(tier(2, 'MUS')).toBe(4)
+    expect(day.legs[2].answers.find((answer) => answer.countryId === 'MUS')?.note).toBe(
+      'Mauritius has grown dragon fruit commercially since 2007, and the fruit reached local supermarkets by 2009.',
+    )
+    expect(day.legs[3].answers).toHaveLength(24)
+    expect(has(3, 'MNE')).toBe(true)
+    expect(has(3, 'AUS')).toBe(false)
+    expect(tier(3, 'CHN')).toBe(0)
+    expect(tier(3, 'ISL')).toBe(2)
+    expect(tier(3, 'SVN')).toBe(3)
+    expect(tier(3, 'MNE')).toBe(4)
+    expect(day.legs[3].answers.find((answer) => answer.countryId === 'MNE')?.note).toBe(
+      'Ledena pećina on Durmitor keeps ice through the summer.',
+    )
+    expect(day.legs[4].answers).toHaveLength(29)
+    expect(has(4, 'SOM')).toBe(true)
+    expect(has(4, 'LBY')).toBe(false)
+    expect(tier(4, 'AUS')).toBe(0)
+    expect(tier(4, 'DJI')).toBe(3)
+    expect(tier(4, 'ERI')).toBe(4)
+    expect(day.legs[4].answers.find((answer) => answer.countryId === 'ERI')?.note).toBe(
+      'Wild ostriches live in Eritrea’s eastern lowlands, including the riverine forest at Mogotaib.',
+    )
+    expect(day.legs[5].answers).toHaveLength(13)
+    expect(has(5, 'JOR')).toBe(true)
+    expect(has(5, 'PER')).toBe(false)
+    expect(tier(5, 'USA')).toBe(0)
+    expect(tier(5, 'MAR')).toBe(2)
+    expect(tier(5, 'TUN')).toBe(3)
+    expect(tier(5, 'JOR')).toBe(4)
+    expect(day.legs[5].answers.find((answer) => answer.countryId === 'JOR')?.note).toBe(
+      'The Last Crusade filmed the Grail canyon scenes at Petra.',
+    )
+    expect(day.legs[6].answers).toHaveLength(79)
+    expect(has(6, 'JPN')).toBe(true)
+    expect(has(6, 'TWN')).toBe(false)
+    expect(tier(6, 'PAK')).toBe(1)
+    expect(tier(6, 'POL')).toBe(1)
+    expect(tier(6, 'UKR')).toBe(1)
+    expect(tier(6, 'MAR')).toBe(1)
+    expect(tier(6, 'PER')).toBe(1)
+    expect(tier(6, 'DZA')).toBe(1)
+    expect(tier(6, 'KOR')).toBe(1)
+    expect(tier(6, 'AZE')).toBe(2)
+    expect(tier(6, 'PRK')).toBe(2)
+    expect(tier(6, 'BGR')).toBe(2)
+    expect(tier(6, 'AFG')).toBe(2)
+    expect(tier(6, 'GHA')).toBe(2)
+    expect(tier(6, 'UNK')).toBe(3)
+    expect(tier(6, 'MDA')).toBe(3)
+    expect(tier(6, 'MLT')).toBe(3)
+    expect(tier(6, 'VAT')).toBe(3)
+    expect(tier(6, 'BFA')).toBe(4)
+    expect(day.legs[6].answers.find((answer) => answer.countryId === 'BFA')?.note).toBe(
+      'The Ruins of Loropéni have laterite walls up to six metres high, and radiocarbon dates place the enclosure in the 11th century.',
     )
   })
 

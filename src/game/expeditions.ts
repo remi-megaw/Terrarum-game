@@ -130,6 +130,12 @@ import {
   FLAG_FIVE_STARS,
   WILD_JAGUAR,
   CORAL_TRIANGLE,
+  SALT_FLAT,
+  GROWS_DRAGON_FRUIT,
+  ICE_CAVE,
+  WILD_OSTRICH,
+  INDIANA_JONES_FILMED,
+  MEDIEVAL_CASTLE,
 } from '../data/traits.ts'
 import { rarityByIndex } from './scoring.ts'
 import { TERRARUM_FACTS } from './terrarumFacts.ts'
@@ -3515,6 +3521,148 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
       },
     ],
   },
+  {
+    title: 'Journey',
+    legs: [
+      {
+        id: 'rupee-currency',
+        prompt: 'Name a country whose official currency is called a rupee.',
+        clue: 'The official currency is called a rupee.',
+        scope: 'The currency name must be rupee. Rupiah and rufiyaa do not count.',
+        kind: 'country',
+        minAnswers: 6,
+        pick: (country) => /\brupee\b/i.test(country.currency ?? ''),
+        tierOverrides: {
+          IND: 0,
+          PAK: 1,
+          NPL: 2, LKA: 2,
+          MUS: 3,
+          SYC: 4,
+        },
+        terrarumNotes: {
+          SYC: 'The Seychellois rupee has the ISO currency code SCR.',
+        },
+        fact: (country) => `${country.name}'s official currency is called a rupee.`,
+      },
+      {
+        id: 'salt-flat',
+        prompt: 'Name a country with a salt flat.',
+        clue: 'A natural salt flat.',
+        scope: 'A named natural salt flat, pan, salar, chott, or playa. A salt lake counts when it dries to a salt crust. Artificial salt works do not count.',
+        kind: 'country',
+        pick: (country) => SALT_FLAT.has(country.id),
+        tierOverrides: {
+          IND: 0, CHN: 0, USA: 0, RUS: 0, MEX: 0, EGY: 0, PAK: 0, TUR: 0, CAN: 0,
+          IRN: 1, ZAF: 1, AUS: 1, ARG: 1, KEN: 1, ETH: 1, SAU: 1, PER: 1, DZA: 1,
+          CHL: 2, ARE: 2, BOL: 2, LBY: 2, TUN: 2, UZB: 2, KAZ: 2, OMN: 2,
+          NAM: 3, BWA: 3, MNG: 3, ERI: 3,
+          DJI: 4,
+        },
+        terrarumNotes: {
+          DJI: 'Lake Assal has a crystallised salt flat of about 68 square kilometres beside the brine lake.',
+        },
+        fact: (country) => `${country.name} has a salt flat.`,
+      },
+      {
+        id: 'grows-dragon-fruit',
+        prompt: 'Name a country that grows dragon fruit.',
+        clue: 'Dragon fruit grown as a crop.',
+        scope: 'The fruit must be grown in the country. Imported fruit and garden plants do not count. Réunion counts for France.',
+        kind: 'country',
+        aside: 'The fruit must be grown in the country. Imported fruit does not count.',
+        pick: (country) => GROWS_DRAGON_FRUIT.has(country.id),
+        tierOverrides: {
+          IND: 0, CHN: 0, USA: 0, BRA: 0, JPN: 0, MEX: 0, IDN: 0, FRA: 0, ITA: 0, ESP: 0, TUR: 0, CAN: 0, VNM: 0, ZAF: 0,
+          THA: 1, AUS: 1, KOR: 1, ARG: 1, KEN: 1, COL: 1, SAU: 1, PER: 1, MYS: 1, GRC: 1, VEN: 1, PRT: 1, SGP: 1, ARE: 1, ECU: 1, NGA: 1, PAK: 1, BGD: 1, PHL: 1,
+          TZA: 2, NZL: 2, UGA: 2, BOL: 2, DOM: 2, CRI: 2, TWN: 2, PAN: 2, JAM: 2, MMR: 2, LKA: 2, MDG: 2, NPL: 2, PRY: 2, RWA: 2, KHM: 2, GTM: 2, ISR: 2, MAR: 2,
+          HND: 3, SLV: 3, NIC: 3, LAO: 3, TLS: 3, CYP: 3,
+          MUS: 4,
+        },
+        terrarumNotes: {
+          MUS: 'Mauritius has grown dragon fruit commercially since 2007, and the fruit reached local supermarkets by 2009.',
+        },
+        fact: (country) => `${country.name} grows dragon fruit.`,
+      },
+      {
+        id: 'ice-cave',
+        prompt: 'Name a country that has a naturally occurring ice cave.',
+        clue: 'A natural ice cave.',
+        scope: 'A natural cave that holds ice year-round. Glacier tunnels do not count.',
+        kind: 'country',
+        aside: 'The cave must hold ice all year. Glacier tunnels do not count.',
+        pick: (country) => ICE_CAVE.has(country.id),
+        tierOverrides: {
+          CHN: 0, USA: 0, JPN: 0, RUS: 0, DEU: 0, FRA: 0, ITA: 0,
+          ESP: 1, CAN: 1, IRN: 1, POL: 1, CHE: 1, ROU: 1, AUT: 1,
+          CZE: 2, NOR: 2, HRV: 2, ISL: 2, SVK: 2, GEO: 2,
+          KGZ: 3, MNG: 3, SVN: 3,
+          MNE: 4,
+        },
+        terrarumNotes: {
+          MNE: 'Ledena pećina on Durmitor keeps ice through the summer.',
+        },
+        fact: (country) => `${country.name} has a naturally occurring ice cave.`,
+      },
+      {
+        id: 'wild-ostrich',
+        prompt: 'Name a country that has wild ostriches.',
+        clue: 'Wild ostriches.',
+        scope: 'Wild ostriches, including the Somali ostrich and introduced resident populations. Farm birds do not count.',
+        kind: 'country',
+        pick: (country) => WILD_OSTRICH.has(country.id),
+        tierOverrides: {
+          NGA: 0, EGY: 0, ZAF: 0, AUS: 0, KEN: 0, ETH: 0, DZA: 0, TZA: 0, SDN: 0,
+          UGA: 1, AGO: 1, SOM: 1, SSD: 1, SEN: 1, ZWE: 1, CMR: 1, MRT: 1,
+          MOZ: 2, ZMB: 2, NAM: 2, BWA: 2, MLI: 2, NER: 2, BFA: 2, TCD: 2,
+          SWZ: 3, CAF: 3, DJI: 3,
+          ERI: 4,
+        },
+        terrarumNotes: {
+          ERI: 'Wild ostriches live in Eritrea’s eastern lowlands, including the riverine forest at Mogotaib.',
+        },
+        fact: (country) => `${country.name} has wild ostriches.`,
+      },
+      {
+        id: 'indiana-jones-filmed',
+        prompt: 'Name a country used to film an Indiana Jones movie.',
+        clue: 'An Indiana Jones filming location.',
+        scope: 'A country used to film an Indiana Jones movie. Macau counts for China.',
+        kind: 'country',
+        pick: (country) => INDIANA_JONES_FILMED.has(country.id),
+        tierOverrides: {
+          CHN: 0, USA: 0, BRA: 0, DEU: 0,
+          GBR: 1, FRA: 1, ITA: 1,
+          ESP: 2, ARG: 2, MAR: 2,
+          LKA: 3, TUN: 3,
+          JOR: 4,
+        },
+        terrarumNotes: {
+          JOR: 'The Last Crusade filmed the Grail canyon scenes at Petra.',
+        },
+        fact: (country) => `${country.name} was used to film an Indiana Jones movie.`,
+      },
+      {
+        id: 'medieval-castle',
+        prompt: 'Name a country that has a medieval castle standing.',
+        clue: 'A surviving medieval castle.',
+        scope: 'At least one surviving castle originally built between 500 and 1500, including ruins, that served as a fortified residence or defensive stronghold.',
+        kind: 'country',
+        aside: 'Castles originally built between 500 and 1500 AD count, including surviving ruins.',
+        pick: (country) => MEDIEVAL_CASTLE.has(country.id),
+        tierOverrides: {
+          IND: 0, CHN: 0, JPN: 0, RUS: 0, MEX: 0, DEU: 0, GBR: 0, FRA: 0, EGY: 0, ITA: 0, ESP: 0, TUR: 0, VNM: 0, IRN: 0, ARG: 0, IRQ: 0, SAU: 0,
+          NLD: 1, BEL: 1, GRC: 1, CHE: 1, PRT: 1, SWE: 1, ISR: 1, ROU: 1, AUT: 1, IRL: 1, CZE: 1, DNK: 1, HUN: 1, NOR: 1, FIN: 1, YEM: 1, LBN: 1, BLR: 1, SRB: 1, PAK: 1, POL: 1, UKR: 1, MAR: 1, PER: 1, DZA: 1, KOR: 1,
+          SYR: 2, HRV: 2, LKA: 2, NPL: 2, LUX: 2, TUN: 2, UZB: 2, JOR: 2, ALB: 2, ZWE: 2, OMN: 2, BIH: 2, SVK: 2, GEO: 2, CYP: 2, LTU: 2, ARM: 2, MCO: 2, SVN: 2, LVA: 2, AZE: 2, PRK: 2, BGR: 2, AFG: 2, GHA: 2,
+          EST: 3, MKD: 3, MNE: 3, AND: 3, LIE: 3, SMR: 3, UNK: 3, MDA: 3, MLT: 3, VAT: 3,
+          BFA: 4,
+        },
+        terrarumNotes: {
+          BFA: 'The Ruins of Loropéni have laterite walls up to six metres high, and radiocarbon dates place the enclosure in the 11th century.',
+        },
+        fact: (country) => `${country.name} has a medieval castle standing.`,
+      },
+    ],
+  },
 ]
 
 function withTier(answer: TableAnswer, tier: 0 | 1 | 2 | 3 | 4, aboutCapital: boolean): TableAnswer {
@@ -3591,6 +3739,7 @@ const MIXED_DAYS: readonly (readonly string[])[] = [
   ['jurassic-filmed', 'palme-dor', 'davis-cup', 'wild-gorilla', 'starts-m', 'rome-settlement', 'islands-1000'],
   ['royal-palace', 'tour-de-france', 'three-hemispheres', 'winter-olympics-host', 'starts-b', 'roman-amphitheater', 'ancient-pyramid'],
   ['danube', 'capital-p', 'g20-2025', 'megadiverse', 'flag-five-stars', 'wild-jaguar', 'coral-triangle'],
+  ['rupee-currency', 'salt-flat', 'grows-dragon-fruit', 'ice-cave', 'wild-ostrich', 'indiana-jones-filmed', 'medieval-castle'],
 ]
 
 const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
@@ -3618,6 +3767,7 @@ const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
     'capital-island': ['GMB'],
     'peak-5000': ['TJK'],
   },
+  {},
   {},
   {},
   {},
