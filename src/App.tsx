@@ -411,6 +411,8 @@ function ArchiveCalendar({
   onClose: () => void
 }) {
   const done = new Set(completed)
+  const [monthIndex, setMonthIndex] = useState(() => Math.max(0, months.length - 1))
+  const month = months[Math.min(monthIndex, Math.max(0, months.length - 1))]
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose()
@@ -419,44 +421,64 @@ function ArchiveCalendar({
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
 
+  if (!month) return null
+
   return (
     <div className="archive-calendar">
-      {months.map((month) => (
-        <section key={month.id}>
+      <section>
+        <div className="cal-month">
+          <button
+            type="button"
+            className="cal-arrow"
+            aria-label="Previous month"
+            disabled={monthIndex <= 0}
+            onClick={() => setMonthIndex((index) => Math.max(0, index - 1))}
+          >
+            ‹
+          </button>
           <h2>{month.label}</h2>
-          <div className="cal-weekdays" aria-hidden="true">
-            {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((name) => (
-              <span key={name}>{name}</span>
-            ))}
-          </div>
-          <div className="cal-grid">
-            {month.cells.map((cell, index) => {
-              if (!cell || !cell.chapterId) {
-                return (
-                  <span key={cell?.date ?? `blank-${index}`} className="cal-day" data-state={cell ? cell.state : 'blank'}>
-                    {cell?.day ?? ''}
-                  </span>
-                )
-              }
-              const finished = done.has(cell.date)
+          <button
+            type="button"
+            className="cal-arrow"
+            aria-label="Next month"
+            disabled={monthIndex >= months.length - 1}
+            onClick={() => setMonthIndex((index) => Math.min(months.length - 1, index + 1))}
+          >
+            ›
+          </button>
+        </div>
+        <div className="cal-weekdays" aria-hidden="true">
+          {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((name) => (
+            <span key={name}>{name}</span>
+          ))}
+        </div>
+        <div className="cal-grid">
+          {month.cells.map((cell, index) => {
+            if (!cell || !cell.chapterId) {
               return (
-                <button
-                  key={cell.date}
-                  type="button"
-                  className="cal-day"
-                  data-state={cell.state}
-                  data-done={finished ? 'yes' : 'no'}
-                  aria-label={`${formatJourneyDate(cell.date)}, ${finished ? 'finished' : 'not finished'}`}
-                  onClick={() => onPlay(cell)}
-                >
-                  <span>{cell.day}</span>
-                  <span className="cal-mark">{finished ? '✓' : ''}</span>
-                </button>
+                <span key={cell?.date ?? `blank-${index}`} className="cal-day" data-state={cell ? cell.state : 'blank'}>
+                  {cell?.day ?? ''}
+                </span>
               )
-            })}
-          </div>
-        </section>
-      ))}
+            }
+            const finished = done.has(cell.date)
+            return (
+              <button
+                key={cell.date}
+                type="button"
+                className="cal-day"
+                data-state={cell.state}
+                data-done={finished ? 'yes' : 'no'}
+                aria-label={`${formatJourneyDate(cell.date)}, ${finished ? 'finished' : 'not finished'}`}
+                onClick={() => onPlay(cell)}
+              >
+                <span>{cell.day}</span>
+                <span className="cal-mark">{finished ? '✓' : ''}</span>
+              </button>
+            )
+          })}
+        </div>
+      </section>
       <p className="cal-legend">
         <span data-done="yes">Finished</span>
         <span data-done="no">Not finished</span>

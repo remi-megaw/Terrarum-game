@@ -240,11 +240,49 @@ ol {
   box-shadow: 8px 8px 0 var(--stroke);
 }
 
-.archive-calendar h2 {
+.cal-month {
+  display: grid;
+  grid-template-columns: 36px 1fr 36px;
+  align-items: center;
+  gap: 8px;
   margin: 0 0 8px;
+}
+
+.archive-calendar h2 {
+  margin: 0;
   font-size: 16px;
   font-weight: 400;
   text-align: center;
+}
+
+.cal-arrow {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 2px solid var(--line);
+  background: #2a211c;
+  color: var(--ink);
+  box-shadow: 0 3px 0 #140e0c;
+  font: inherit;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cal-arrow:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+.cal-arrow:focus-visible {
+  outline: 4px solid var(--gold-deep);
+  outline-offset: 2px;
+}
+
+.cal-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+  box-shadow: none;
 }
 
 .cal-weekdays,
