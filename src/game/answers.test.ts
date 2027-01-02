@@ -263,6 +263,13 @@ describe('expeditions', () => {
           'legoland-park',
           'worlds-fair-host',
           'grammy-winner',
+          'fifa-world-cup-host',
+          'cricket-world-cup-host',
+          'grows-cocoa',
+          'produces-tea',
+          'nobel-literature',
+          'hard-rock-cafe',
+          'volcano-since-2000',
         ])
         if (!placedByHand.has(leg.id)) {
           expect(odyssey).toBe(Math.max(0, Math.min(count - terrarumCount - 1, odysseyWanted)))
@@ -1694,6 +1701,116 @@ describe('expeditions', () => {
     expect(tier(6, 'CPV')).toBe(4)
     expect(day.legs[6].answers.find((answer) => answer.countryId === 'CPV')?.note).toBe(
       'Cesária Évora, born in Mindelo, won the 2004 Grammy for Best Contemporary World Music Album.',
+    )
+  })
+
+  it('builds the January 2 journey', () => {
+    const day = dailyChapter(new Date('2027-01-02T17:00:00-05:00'))
+    expect(day.legs.map((leg) => leg.prompt)).toEqual([
+      'Name a country that has hosted the FIFA World Cup.',
+      'Name a country that has hosted the men’s Cricket World Cup.',
+      'Name a country that grows cocoa.',
+      'Name a country that produces tea.',
+      'Name a country that has produced a Nobel Prize winner in Literature.',
+      'Name a country that has a Hard Rock Cafe.',
+      'Name a country that has had a volcano erupt since 2000.',
+    ])
+    const tier = (leg: number, id: string) => day.legs[leg].answers.find((answer) => answer.countryId === id)?.tier
+    const has = (leg: number, id: string) => tier(leg, id) != null
+    const terrarum = day.legs.map((leg) =>
+      leg.answers
+        .filter((answer) => answer.tier === 4)
+        .map((answer) => answer.countryId)
+        .sort(),
+    )
+    expect(terrarum).toEqual([['CHL'], ['NLD'], ['FSM'], ['MUS'], ['LCA'], ['GUY'], ['CPV']])
+    expect(new Set(terrarum.flat()).size).toBe(7)
+    expect(day.legs[0].aside).toBe('Men’s World Cup hosts through 2026 count, including co-hosts.')
+    expect(day.legs[1].aside).toBe('Hosts count, including countries that staged official matches.')
+    expect(day.legs[2].aside).toBe('Commercial cocoa harvests count. A trial planting does not.')
+    expect(day.legs[3].aside).toBe('Commercial Camellia sinensis tea counts. Herbal tea does not.')
+    expect(day.legs[4].aside).toBeUndefined()
+    expect(day.legs[5].aside).toBeUndefined()
+    expect(day.legs[6].aside).toBe('A confirmed eruption since 2000 counts, including on a territory.')
+    expect(day.legs[0].answers).toHaveLength(19)
+    expect(has(0, 'CHL')).toBe(true)
+    expect(has(0, 'NLD')).toBe(false)
+    expect(tier(0, 'USA')).toBe(0)
+    expect(tier(0, 'FRA')).toBe(1)
+    expect(tier(0, 'ARG')).toBe(2)
+    expect(tier(0, 'QAT')).toBe(3)
+    expect(tier(0, 'CHL')).toBe(4)
+    expect(day.legs[0].answers.find((answer) => answer.countryId === 'CHL')?.note).toBe(
+      'Chile hosted the 1962 FIFA World Cup, and Brazil beat Czechoslovakia 3–1 in the final in Santiago.',
+    )
+    expect(day.legs[1].answers).toHaveLength(20)
+    expect(has(1, 'NLD')).toBe(true)
+    expect(has(1, 'USA')).toBe(false)
+    expect(tier(1, 'IND')).toBe(0)
+    expect(tier(1, 'NZL')).toBe(1)
+    expect(tier(1, 'LKA')).toBe(2)
+    expect(tier(1, 'GUY')).toBe(3)
+    expect(tier(1, 'NLD')).toBe(4)
+    expect(day.legs[1].answers.find((answer) => answer.countryId === 'NLD')?.note).toBe(
+      'The Netherlands staged a 1999 Cricket World Cup match, when South Africa beat Kenya at the VRA Ground in Amstelveen.',
+    )
+    expect(day.legs[2].answers).toHaveLength(64)
+    expect(has(2, 'FSM')).toBe(true)
+    expect(has(2, 'GBR')).toBe(false)
+    expect(tier(2, 'BRA')).toBe(0)
+    expect(tier(2, 'GHA')).toBe(0)
+    expect(tier(2, 'CIV')).toBe(1)
+    expect(tier(2, 'TGO')).toBe(2)
+    expect(tier(2, 'GRD')).toBe(3)
+    expect(tier(2, 'FSM')).toBe(4)
+    expect(day.legs[2].answers.find((answer) => answer.countryId === 'FSM')?.note).toBe(
+      'FAO still records commercial cocoa-bean harvests in Micronesia, including 31 tonnes in 2025.',
+    )
+    expect(day.legs[3].answers).toHaveLength(52)
+    expect(has(3, 'MUS')).toBe(true)
+    expect(has(3, 'MNE')).toBe(false)
+    expect(tier(3, 'IND')).toBe(0)
+    expect(tier(3, 'KEN')).toBe(1)
+    expect(tier(3, 'LKA')).toBe(2)
+    expect(tier(3, 'BTN')).toBe(3)
+    expect(tier(3, 'MUS')).toBe(4)
+    expect(day.legs[3].answers.find((answer) => answer.countryId === 'MUS')?.note).toBe(
+      'Bois Chéri has produced tea on Mauritius since the nineteenth century and still processes tea on the island.',
+    )
+    expect(day.legs[4].answers).toHaveLength(44)
+    expect(has(4, 'LCA')).toBe(true)
+    expect(has(4, 'CAN')).toBe(true)
+    expect(has(4, 'ISL')).toBe(true)
+    expect(has(4, 'NLD')).toBe(false)
+    expect(tier(4, 'USA')).toBe(0)
+    expect(tier(4, 'CAN')).toBe(1)
+    expect(tier(4, 'IRL')).toBe(2)
+    expect(tier(4, 'ISL')).toBe(3)
+    expect(tier(4, 'LCA')).toBe(4)
+    expect(day.legs[4].answers.find((answer) => answer.countryId === 'LCA')?.note).toBe(
+      'Derek Walcott of Saint Lucia won the Nobel Prize in Literature in 1992 for poetry of great luminosity.',
+    )
+    expect(day.legs[5].answers).toHaveLength(50)
+    expect(has(5, 'GUY')).toBe(true)
+    expect(has(5, 'IND')).toBe(false)
+    expect(has(5, 'SUR')).toBe(false)
+    expect(tier(5, 'USA')).toBe(0)
+    expect(tier(5, 'NLD')).toBe(1)
+    expect(tier(5, 'IRL')).toBe(2)
+    expect(tier(5, 'MLT')).toBe(3)
+    expect(tier(5, 'GUY')).toBe(4)
+    expect(day.legs[5].answers.find((answer) => answer.countryId === 'GUY')?.note).toBe(
+      'Hard Rock Cafe Guyana is listed as an operating cafe on the official Hard Rock Cafe locations page.',
+    )
+    expect(day.legs[6].answers).toHaveLength(39)
+    expect(has(6, 'CPV')).toBe(true)
+    expect(has(6, 'CAN')).toBe(false)
+    expect(tier(6, 'USA')).toBe(0)
+    expect(tier(6, 'ISL')).toBe(2)
+    expect(tier(6, 'TON')).toBe(3)
+    expect(tier(6, 'CPV')).toBe(4)
+    expect(day.legs[6].answers.find((answer) => answer.countryId === 'CPV')?.note).toBe(
+      'Fogo erupted in Cape Verde in 2014 and sent lava through the villages of Chã das Caldeiras.',
     )
   })
 

@@ -1448,3 +1448,79 @@ export const GRAMMY_WINNER = setOf('grammy-winner', [
   'IRN', 'MYS', 'PHL', 'VNM', 'TWN', 'KAZ', 'AZE', 'MNG', 'LBN', 'ISR', 'ZAF', 'NGA',
   'SEN', 'MLI', 'BEN', 'CPV', 'CMR', 'MAR', 'EGY',
 ])
+
+/**
+ * Hosted the men’s FIFA World Cup through 2026, including co-hosts.
+ */
+export const FIFA_WORLD_CUP_HOST = setOf('fifa-world-cup-host', [
+  'ARG', 'BRA', 'CAN', 'CHL', 'FRA', 'DEU', 'ITA', 'JPN', 'MEX', 'QAT',
+  'RUS', 'ZAF', 'KOR', 'ESP', 'SWE', 'CHE', 'GBR', 'USA', 'URY',
+])
+
+/**
+ * Hosted the men’s Cricket World Cup, including countries that staged official matches.
+ */
+export const CRICKET_WORLD_CUP_HOST = setOf('cricket-world-cup-host', [
+  'ATG', 'AUS', 'BGD', 'BRB', 'GRD', 'GUY', 'IND', 'IRL', 'JAM', 'KEN',
+  'NLD', 'NZL', 'PAK', 'KNA', 'LCA', 'ZAF', 'LKA', 'TTO', 'GBR', 'ZWE',
+])
+
+/**
+ * A commercial cocoa harvest. A trial planting does not count.
+ */
+export const GROWS_COCOA = setOf('grows-cocoa', [
+  'AGO', 'AUS', 'BLZ', 'BEN', 'BOL', 'BRA', 'CMR', 'CAF', 'CHN', 'COL',
+  'COM', 'COG', 'CRI', 'CUB', 'DMA', 'DOM', 'COD', 'ECU', 'SLV', 'GNQ',
+  'FJI', 'FRA', 'GAB', 'GHA', 'GRD', 'GTM', 'GIN', 'GUY', 'HTI', 'HND',
+  'IND', 'IDN', 'CIV', 'JAM', 'LBR', 'MDG', 'MYS', 'MEX', 'FSM', 'NIC',
+  'NGA', 'PAN', 'PNG', 'PER', 'PHL', 'LCA', 'VCT', 'WSM', 'STP', 'SLE',
+  'SLB', 'LKA', 'SUR', 'TWN', 'TZA', 'THA', 'TLS', 'TGO', 'TTO', 'UGA',
+  'USA', 'VUT', 'VEN', 'VNM',
+])
+
+/**
+ * Commercial Camellia sinensis tea. Herbal tea does not count.
+ * Montenegro is left out because its reported tea figure is herbal tea.
+ */
+export const PRODUCES_TEA = setOf('produces-tea', [
+  'ARG', 'AUS', 'AZE', 'BGD', 'BTN', 'BOL', 'BRA', 'BDI', 'CMR', 'CHN',
+  'COL', 'COD', 'ECU', 'SLV', 'ETH', 'FRA', 'GEO', 'GTM', 'IND', 'IDN',
+  'IRN', 'JPN', 'KEN', 'LAO', 'MDG', 'MWI', 'MYS', 'MLI', 'MUS', 'MOZ',
+  'MMR', 'NPL', 'NZL', 'PNG', 'PER', 'PRT', 'RUS', 'RWA', 'SLE', 'ZAF',
+  'KOR', 'LKA', 'TWN', 'TZA', 'THA', 'TUR', 'UGA', 'GBR', 'USA', 'VNM',
+  'ZMB', 'ZWE',
+])
+
+/**
+ * A Nobel Prize winner in Literature through the 2026 prize.
+ * Iceland counts because of Halldór Laxness. The 2026 prize counts for Canada.
+ */
+export const NOBEL_LITERATURE = setOf('nobel-literature', [
+  'AUS', 'AUT', 'BEL', 'BLR', 'BGR', 'CAN', 'CHL', 'CHN', 'COL', 'CZE',
+  'DNK', 'EGY', 'FIN', 'FRA', 'DEU', 'GRC', 'GTM', 'HUN', 'ISL', 'IND',
+  'IRL', 'ISR', 'ITA', 'JPN', 'MUS', 'MEX', 'NGA', 'NOR', 'PER', 'POL',
+  'PRT', 'ROU', 'RUS', 'LCA', 'ZAF', 'KOR', 'ESP', 'SWE', 'CHE', 'TZA',
+  'TTO', 'TUR', 'GBR', 'USA',
+])
+
+/**
+ * An operating Hard Rock Cafe on the official locations page.
+ * A Rock Shop alone does not count. India and Suriname are left out.
+ */
+export const HARD_ROCK_CAFE = setOf('hard-rock-cafe', [
+  'CAN', 'USA', 'MEX', 'PAN', 'DOM', 'KNA', 'ARG', 'BOL', 'BRA', 'CHL',
+  'COL', 'GUY', 'PRY', 'VEN', 'AUT', 'CYP', 'HRV', 'CZE', 'GBR', 'DEU',
+  'GRC', 'HUN', 'ISL', 'IRL', 'ITA', 'MLT', 'MNE', 'NLD', 'NOR', 'POL',
+  'PRT', 'ROU', 'SRB', 'ESP', 'SWE', 'EGY', 'ZAF', 'TUN', 'ARE', 'KHM',
+  'CHN', 'IDN', 'JPN', 'MYS', 'MDV', 'MNG', 'NPL', 'PHL', 'SGP', 'THA',
+])
+
+/**
+ * A confirmed volcanic eruption since 2000, including on a territory.
+ */
+export const VOLCANO_SINCE_2000 = setOf('volcano-since-2000', [
+  'ARG', 'AUS', 'CMR', 'CPV', 'CHL', 'COL', 'COM', 'COD', 'CRI', 'ECU',
+  'SLV', 'ERI', 'ETH', 'FRA', 'GRD', 'GTM', 'ISL', 'IND', 'IDN', 'ITA',
+  'JPN', 'MEX', 'NZL', 'NIC', 'PNG', 'PER', 'PHL', 'PRT', 'RUS', 'VCT',
+  'SLB', 'ZAF', 'ESP', 'TZA', 'TON', 'GBR', 'USA', 'VUT', 'YEM',
+])

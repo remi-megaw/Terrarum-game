@@ -143,6 +143,13 @@ import {
   LEGOLAND_PARK,
   WORLDS_FAIR_HOST,
   GRAMMY_WINNER,
+  FIFA_WORLD_CUP_HOST,
+  CRICKET_WORLD_CUP_HOST,
+  GROWS_COCOA,
+  PRODUCES_TEA,
+  NOBEL_LITERATURE,
+  HARD_ROCK_CAFE,
+  VOLCANO_SINCE_2000,
 } from '../data/traits.ts'
 import { rarityByIndex } from './scoring.ts'
 import { TERRARUM_FACTS } from './terrarumFacts.ts'
@@ -3814,6 +3821,107 @@ const CHAPTER_RECIPES: { title: string; legs: Recipe[] }[] = [
       },
     ],
   },
+  {
+    title: 'Journey',
+    legs: [
+      {
+        id: 'fifa-world-cup-host',
+        prompt: 'Name a country that has hosted the FIFA World Cup.',
+        clue: 'A FIFA World Cup host.',
+        scope: 'Men’s World Cup hosts through 2026 count, including co-hosts.',
+        kind: 'country',
+        aside: 'Men’s World Cup hosts through 2026 count, including co-hosts.',
+        pick: (country) => FIFA_WORLD_CUP_HOST.has(country.id),
+        tierOverrides: { CHL: 4 },
+        terrarumNotes: {
+          CHL: 'Chile hosted the 1962 FIFA World Cup, and Brazil beat Czechoslovakia 3–1 in the final in Santiago.',
+        },
+        fact: (country) => `${country.name} has hosted the FIFA World Cup.`,
+      },
+      {
+        id: 'cricket-world-cup-host',
+        prompt: 'Name a country that has hosted the men’s Cricket World Cup.',
+        clue: 'A men’s Cricket World Cup host.',
+        scope: 'Hosts count, including countries that staged official matches.',
+        kind: 'country',
+        aside: 'Hosts count, including countries that staged official matches.',
+        pick: (country) => CRICKET_WORLD_CUP_HOST.has(country.id),
+        tierOverrides: { NLD: 4 },
+        terrarumNotes: {
+          NLD: 'The Netherlands staged a 1999 Cricket World Cup match, when South Africa beat Kenya at the VRA Ground in Amstelveen.',
+        },
+        fact: (country) => `${country.name} has hosted the men’s Cricket World Cup.`,
+      },
+      {
+        id: 'grows-cocoa',
+        prompt: 'Name a country that grows cocoa.',
+        clue: 'Cocoa growers.',
+        scope: 'Commercial cocoa harvests count. A trial planting does not.',
+        kind: 'country',
+        aside: 'Commercial cocoa harvests count. A trial planting does not.',
+        pick: (country) => GROWS_COCOA.has(country.id),
+        tierOverrides: { FSM: 4 },
+        terrarumNotes: {
+          FSM: 'FAO still records commercial cocoa-bean harvests in Micronesia, including 31 tonnes in 2025.',
+        },
+        fact: (country) => `${country.name} grows cocoa.`,
+      },
+      {
+        id: 'produces-tea',
+        prompt: 'Name a country that produces tea.',
+        clue: 'Tea producers.',
+        scope: 'Commercial Camellia sinensis tea counts. Herbal tea does not. Montenegro is left out because its reported tea figure is herbal tea.',
+        kind: 'country',
+        aside: 'Commercial Camellia sinensis tea counts. Herbal tea does not.',
+        pick: (country) => PRODUCES_TEA.has(country.id),
+        tierOverrides: { MUS: 4 },
+        terrarumNotes: {
+          MUS: 'Bois Chéri has produced tea on Mauritius since the nineteenth century and still processes tea on the island.',
+        },
+        fact: (country) => `${country.name} produces tea.`,
+      },
+      {
+        id: 'nobel-literature',
+        prompt: 'Name a country that has produced a Nobel Prize winner in Literature.',
+        clue: 'A Nobel Prize in Literature.',
+        scope: 'A Nobel Prize winner in Literature through the 2026 prize. Iceland counts because of Halldór Laxness. The 2026 prize counts for Canada.',
+        kind: 'country',
+        pick: (country) => NOBEL_LITERATURE.has(country.id),
+        tierOverrides: { LCA: 4 },
+        terrarumNotes: {
+          LCA: 'Derek Walcott of Saint Lucia won the Nobel Prize in Literature in 1992 for poetry of great luminosity.',
+        },
+        fact: (country) => `${country.name} has produced a Nobel Prize winner in Literature.`,
+      },
+      {
+        id: 'hard-rock-cafe',
+        prompt: 'Name a country that has a Hard Rock Cafe.',
+        clue: 'A Hard Rock Cafe.',
+        scope: 'An operating cafe on the official locations page counts. A Rock Shop alone does not. India and Suriname are left out.',
+        kind: 'country',
+        pick: (country) => HARD_ROCK_CAFE.has(country.id),
+        tierOverrides: { GUY: 4 },
+        terrarumNotes: {
+          GUY: 'Hard Rock Cafe Guyana is listed as an operating cafe on the official Hard Rock Cafe locations page.',
+        },
+        fact: (country) => `${country.name} has a Hard Rock Cafe.`,
+      },
+      {
+        id: 'volcano-since-2000',
+        prompt: 'Name a country that has had a volcano erupt since 2000.',
+        clue: 'A volcanic eruption since 2000.',
+        scope: 'A confirmed eruption since 2000 counts, including on a territory.',
+        kind: 'country',
+        aside: 'A confirmed eruption since 2000 counts, including on a territory.',
+        pick: (country) => VOLCANO_SINCE_2000.has(country.id),
+        tierOverrides: { CPV: 4 },
+        terrarumNotes: {
+          CPV: 'Fogo erupted in Cape Verde in 2014 and sent lava through the villages of Chã das Caldeiras.',
+        },
+        fact: (country) => `${country.name} has had a volcano erupt since 2000.`,
+      },
+    ],
+  },
 ]
 
 function withTier(answer: TableAnswer, tier: 0 | 1 | 2 | 3 | 4, aboutCapital: boolean): TableAnswer {
@@ -3892,6 +4000,7 @@ const MIXED_DAYS: readonly (readonly string[])[] = [
   ['danube', 'capital-p', 'g20-2025', 'megadiverse', 'flag-five-stars', 'wild-jaguar', 'coral-triangle'],
   ['rupee-currency', 'salt-flat', 'grows-dragon-fruit', 'ice-cave', 'wild-ostrich', 'indiana-jones-filmed', 'medieval-castle'],
   ['has-fjord', 'flag-one-star', 'oscar-best-picture-filmed', 'has-baobab', 'legoland-park', 'worlds-fair-host', 'grammy-winner'],
+  ['fifa-world-cup-host', 'cricket-world-cup-host', 'grows-cocoa', 'produces-tea', 'nobel-literature', 'hard-rock-cafe', 'volcano-since-2000'],
 ]
 
 const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
@@ -3935,6 +4044,15 @@ const TERRARUM_PINS: readonly Record<string, readonly string[]>[] = [
   {},
   {},
   {},
+  {
+    'fifa-world-cup-host': ['CHL'],
+    'cricket-world-cup-host': ['NLD'],
+    'grows-cocoa': ['FSM'],
+    'produces-tea': ['MUS'],
+    'nobel-literature': ['LCA'],
+    'hard-rock-cafe': ['GUY'],
+    'volcano-since-2000': ['CPV'],
+  },
 ]
 
 const recipeById = new Map(CHAPTER_RECIPES.flatMap((chapter) => chapter.legs).map((recipe) => [recipe.id, recipe]))
